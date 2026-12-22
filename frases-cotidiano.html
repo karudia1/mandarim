@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Prático de Mandarim: Expressões, Diálogo e Quiz (30 Perguntas)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/frases-cotidiano.css">
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-container">
+      <a href="index.html" class="header-brand">
+        <div class="logo-icon">漢</div>
+        <div class="brand-text">
+          <header>
+            <h1>Guia Prático de Mandarim do Dia a Dia</h1>
+            <p class="subtitle">Saudações, perguntas, despedidas, cortesia, áudio em sequência, diálogo e quiz com 30 questões.</p>
+          </header>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button class="header-btn active" onclick="switchTab('comunicacao')" id="tabBtnComunicacao"><i class="fas fa-book-open"></i> Expressões</button>
+        <button class="header-btn" onclick="switchTab('flashcards')" id="tabBtnFlashcards"><i class="fas fa-layer-group"></i> Mini Diálogo</button>
+        <button class="header-btn" onclick="switchTab('quiz')" id="tabBtnQuiz"><i class="fas fa-gamepad"></i> Quiz (30 Perguntas)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="top-bar" id="visibilityBar">
+      <div class="visibility-toggles" id="visibilityToggles">
+        <button id="togglePinyinBtn" class="toggle-btn" type="button">Ocultar Pinyin</button>
+        <button id="toggleTranslationBtn" class="toggle-btn" type="button">Ocultar Tradução</button>
+      </div>
+    </div>
+
+    <div class="speed-bar" id="speedBar">
+      <span class="speed-label">Velocidade da pronúncia: <strong id="speedValueLabel">0.92x (Normal)</strong></span>
+      <div class="speed-buttons" role="group" aria-label="Velocidade da pronúncia">
+        <button type="button" class="speed-btn" data-rate="0.6" data-label="0.6x (Lenta)">0.6x Lenta</button>
+        <button type="button" class="speed-btn active" data-rate="0.92" data-label="0.92x (Normal)">0.92x Normal</button>
+        <button type="button" class="speed-btn" data-rate="1.2" data-label="1.2x (Rápida)">1.2x Rápida</button>
+      </div>
+    </div>
+
+    <div id="ttsNotice" class="tts-notice hidden"></div>
+
+    <!-- ABA 1: EXPRESSÕES -->
+    <section id="expressionsSection">
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Buscar por pinyin, hanzi, tradução ou resposta..." aria-label="Buscar expressões" />
+        <button class="filter-btn active" data-category="all">Todas</button>
+        <button class="filter-btn" data-category="cumprimentos">Cumprimentos</button>
+        <button class="filter-btn" data-category="como-vai">Como vai</button>
+        <button class="filter-btn" data-category="rotina">Rotina e encontro</button>
+        <button class="filter-btn" data-category="despedidas">Despedidas</button>
+        <button class="filter-btn" data-category="cortesia">Agradecimento e desculpas</button>
+      </div>
+
+      <main class="grid" id="cardsContainer">
+        <article class="card" data-category="como-vai">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Nǐ hǎo ma?</div>
+            <div class="card-right">
+              <div class="hanzi">你好吗？</div>
+              <button type="button" class="speak-btn" data-speak="你好吗？" aria-label="Ouvir pronúncia de 你好吗？">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Você está bem?</div>
+          <p class="note">Tradução mais literal de "você está bem?" / "como vai você?". Em mandarim, nativos costumam evitar usar essa frase solta no dia a dia, pois pode soar formal, de livro didático ou até preocupada/melancólica (como perguntar se alguém doente está bem).</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Wǒ hěn hǎo, xièxie. Nǐ ne?</strong> <span class="reply-hanzi">(我很好，谢谢。你呢？)</span> <span class="translation-text">— Estou bem, obrigado(a). E você?</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="我很好，谢谢。你呢？">🔊</button></li>
+              <li><strong class="pinyin-text">Hái hǎo, nǐ ne?</strong> <span class="reply-hanzi">(还好，你呢？)</span> <span class="translation-text">— Tudo bem / vou indo, e você? (mais natural e menos engessado)</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="还好，你呢？">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Como vai · Evitar uso solto casual</span>
+        </article>
+
+        <article class="card" data-category="como-vai">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Nǐ zěnmeyàng?</div>
+            <div class="card-right">
+              <div class="hanzi">你怎么样？</div>
+              <button type="button" class="speak-btn" data-speak="你怎么样？" aria-label="Ouvir pronúncia de 你怎么样？">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Como vai? / Como está indo?</div>
+          <p class="note">Pergunta direta e natural sobre como a pessoa está, como anda uma situação ou como foi determinada experiência.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Tǐng hǎo de!</strong> <span class="reply-hanzi">(挺好的！)</span> <span class="translation-text">— Bem tranquilo / tudo ótimo!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="挺好的！">🔊</button></li>
+              <li><strong class="pinyin-text">Hái kěyǐ / Hái xíng.</strong> <span class="reply-hanzi">(还可以 / 还行。)</span> <span class="translation-text">— Dá para levar / vai indo bem.</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="还可以">🔊</button></li>
+              <li><strong class="pinyin-text">Bùcuò, nǐ ne?</strong> <span class="reply-hanzi">(不错，你呢？)</span> <span class="translation-text">— Nada mal, e você?</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="不错，你呢？">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Como vai · Versátil</span>
+        </article>
+
+        <article class="card" data-category="como-vai">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Zuìjìn zěnmeyàng? ou Zuìjìn hái hǎo ma?</div>
+            <div class="card-right">
+              <div class="hanzi">最近怎么样？ / 最近还好吗？</div>
+              <button type="button" class="speak-btn" data-speak="最近怎么样？" aria-label="Ouvir pronúncia de 最近怎么样？">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">E aí, como tem passado ultimamente?</div>
+          <p class="note">Ótimo para amigos e conhecidos que você não vê há algum tempo, retomando o contato de forma leve.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Zuìjìn tǐng hǎo de, jiùshì yǒudiǎn máng.</strong> <span class="reply-hanzi">(最近挺好的，就是有点忙。)</span> <span class="translation-text">— Tudo ótimo ultimamente, só um pouco corrido.</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="最近挺好的，就是有点忙。">🔊</button></li>
+              <li><strong class="pinyin-text">Lǎo yàngzi!</strong> <span class="reply-hanzi">(老样子！)</span> <span class="translation-text">— Na mesma de sempre!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="老样子！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Como vai · Amigos e conhecidos</span>
+        </article>
+
+        <article class="card" data-category="rotina">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Nǐ chīle ma?</div>
+            <div class="card-right">
+              <div class="hanzi">你吃了吗？</div>
+              <button type="button" class="speak-btn" data-speak="你吃了吗？" aria-label="Ouvir pronúncia de 你吃了吗？">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Você já comeu?</div>
+          <p class="note">Saudação informal e acolhedora muito comum no dia a dia. Funciona como um "oi, tudo bem?" carregado de cuidado, embora nem sempre exija um relato detalhado da refeição.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Chīle, nǐ ne?</strong> <span class="reply-hanzi">(吃了，你呢？)</span> <span class="translation-text">— Já comi, e você? (resposta padrão mesmo quando é só cumprimento)</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="吃了，你呢？">🔊</button></li>
+              <li><strong class="pinyin-text">Hái méi ne, zhèng yào qù chī.</strong> <span class="reply-hanzi">(还没呢，正要去吃。)</span> <span class="translation-text">— Ainda não, estou indo comer agora.</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="还没呢，正要去吃。">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Rotina e encontro · Informal e acolhedor</span>
+        </article>
+
+        <article class="card" data-category="cumprimentos">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Hāi! ou Zǎoshang hǎo</div>
+            <div class="card-right">
+              <div class="hanzi">嗨！ / 早上好</div>
+              <button type="button" class="speak-btn" data-speak="早上好" aria-label="Ouvir pronúncia de 早上好">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Oi! / Bom dia</div>
+          <p class="note">Cumprimentos simples e diretos para abrir a conversa ("oi" ou "bom dia"). <em>Zǎoshang hǎo</em> é comum pela manhã; em conversas rápidas entre amigos, <em>Hāi!</em> ou só <em>Zǎo!</em> ("Bom!") soam bem naturais.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Hāi! / Hāluō!</strong> <span class="reply-hanzi">(嗨！ / 哈喽！)</span> <span class="translation-text">— Oi! / Alô!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="嗨！">🔊</button></li>
+              <li><strong class="pinyin-text">Zǎo! / Zǎoshang hǎo!</strong> <span class="reply-hanzi">(早！ / 早上好！)</span> <span class="translation-text">— Bom dia!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="早！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Cumprimentos · Abertura direta</span>
+        </article>
+
+        <article class="card" data-category="cumprimentos">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Xiàwǔ hǎo ou Wǎnshang hǎo</div>
+            <div class="card-right">
+              <div class="hanzi">下午好 / 晚上好</div>
+              <button type="button" class="speak-btn" data-speak="下午好" aria-label="Ouvir pronúncia de 下午好">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Boa tarde / Boa noite</div>
+          <p class="note">Cumprimentos de período do dia úteis em contextos neutros, atendimentos, apresentações ou mensagens educadas. Entre amigos próximos, costumam ser substituídos por expressões mais soltas.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Xiàwǔ hǎo! / Wǎnshang hǎo!</strong> <span class="reply-hanzi">(下午好！ / 晚上好！)</span> <span class="translation-text">— Boa tarde! / Boa noite! (repetir o cumprimento é o mais comum)</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="晚上好！">🔊</button></li>
+              <li><strong class="pinyin-text">Nǐ hǎo!</strong> <span class="reply-hanzi">(你好！)</span> <span class="translation-text">— Olá!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="你好！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Cumprimentos · Período do dia</span>
+        </article>
+
+        <article class="card" data-category="rotina">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Nǐ qù nǎlǐ?</div>
+            <div class="card-right">
+              <div class="hanzi">你去哪里？</div>
+              <button type="button" class="speak-btn" data-speak="你去哪里？" aria-label="Ouvir pronúncia de 你去哪里？">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Aonde você vai?</div>
+          <p class="note">Pergunta corriqueira ao cruzar com alguém na rua, no escritório ou no prédio. Não costuma soar invasiva entre conhecidos, funcionando quase como um cumprimento de passagem.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Wǒ chūqù yīxià.</strong> <span class="reply-hanzi">(我出去一下。)</span> <span class="translation-text">— Vou ali dar uma saída rápida. (vaga e educada)</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="我出去一下。">🔊</button></li>
+              <li><strong class="pinyin-text">Qù mǎi diǎn dōngxi / Qù shàngbān.</strong> <span class="reply-hanzi">(去买点东西 / 去上班。)</span> <span class="translation-text">— Vou comprar umas coisas / Vou trabalhar.</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="去买点东西">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Rotina e encontro · Encontros casuais</span>
+        </article>
+
+        <article class="card" data-category="rotina">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Zuìjìn máng ma?</div>
+            <div class="card-right">
+              <div class="hanzi">最近忙吗？</div>
+              <button type="button" class="speak-btn" data-speak="最近忙吗？" aria-label="Ouvir pronúncia de 最近忙吗？">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Está ocupado(a) ultimamente?</div>
+          <p class="note">Ótima alternativa a <em>Nǐ hǎo ma?</em> para puxar assunto com colegas, amigos ou conhecidos sobre trabalho, estudos ou correria do dia a dia.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Hái hǎo, bù tài máng.</strong> <span class="reply-hanzi">(还好，不太忙。)</span> <span class="translation-text">— Tranquilo, não muito ocupado(a).</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="还好，不太忙。">🔊</button></li>
+              <li><strong class="pinyin-text">Máng sǐ le!</strong> <span class="reply-hanzi">(忙死了！)</span> <span class="translation-text">— Ocupado(a) demais / correria total! (informal)</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="忙死了！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Rotina e encontro · Puxar assunto</span>
+        </article>
+
+        <article class="card" data-category="cumprimentos">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Hǎo jiǔ bù jiàn!</div>
+            <div class="card-right">
+              <div class="hanzi">好久不见！</div>
+              <button type="button" class="speak-btn" data-speak="好久不见！" aria-label="Ouvir pronúncia de 好久不见！">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Quanto tempo! / Há quanto tempo não nos vemos!</div>
+          <p class="note">Clássico para reencontros presenciais ou por mensagem após um bom período sem conversar.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Shì a, hǎo jiǔ bù jiàn! Zuìjìn zěnmeyàng?</strong> <span class="reply-hanzi">(是啊，好久不见！最近怎么样？)</span> <span class="translation-text">— Pois é, quanto tempo! Como tem passado ultimamente?</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="是啊，好久不见！最近怎么样？">🔊</button></li>
+              <li><strong class="pinyin-text">Zhēn de hǎo jiǔ bù jiàn le!</strong> <span class="reply-hanzi">(真的好久不见了！)</span> <span class="translation-text">— Faz muito tempo mesmo!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="真的好久不见了！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Cumprimentos · Reencontros</span>
+        </article>
+
+        <article class="card" data-category="despedidas">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Zàijiàn!</div>
+            <div class="card-right">
+              <div class="hanzi">再见！</div>
+              <button type="button" class="speak-btn" data-speak="再见！" aria-label="Ouvir pronúncia de 再见！">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Tchau! / Até logo!</div>
+          <p class="note">Literalmente "ver de novo". É a despedida padrão e neutra, mas em conversas informais do dia a dia entre amigos costuma soar um pouco mais formal ou definitiva do que expressões com "depois" ou "amanhã".</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Zàijiàn!</strong> <span class="reply-hanzi">(再见！)</span> <span class="translation-text">— Tchau! / Até logo!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="再见！">🔊</button></li>
+              <li><strong class="pinyin-text">Bàibài!</strong> <span class="reply-hanzi">(拜拜！)</span> <span class="translation-text">— Bye-bye! / Tchau! (bem casual e comum entre jovens e amigos)</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="拜拜！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Despedidas · Padrão e neutro</span>
+        </article>
+
+        <article class="card" data-category="despedidas">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Huítóu jiàn! ou Děnghuìr jiàn!</div>
+            <div class="card-right">
+              <div class="hanzi">回头见！ / 等会儿见！</div>
+              <button type="button" class="speak-btn" data-speak="回头见！" aria-label="Ouvir pronúncia de 回头见！">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">A gente se fala depois! / Até mais tarde!</div>
+          <p class="note">Muito naturais no dia a dia quando você vai rever a pessoa no mesmo dia ou em breve. <em>Huítóu jiàn</em> é bem coloquial; <em>děnghuìr jiàn</em> indica reencontro daqui a pouco.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Hǎo de, huítóu jiàn!</strong> <span class="reply-hanzi">(好的，回头见！)</span> <span class="translation-text">— Beleza, até mais!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="好的，回头见！">🔊</button></li>
+              <li><strong class="pinyin-text">Xíng, děnghuìr jiàn!</strong> <span class="reply-hanzi">(行，等会儿见！)</span> <span class="translation-text">— Fechado, até daqui a pouco!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="行，等会儿见！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Despedidas · Mesmo dia / casual</span>
+        </article>
+
+        <article class="card" data-category="despedidas">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Míngtiān jiàn! ou Xià cì jiàn!</div>
+            <div class="card-right">
+              <div class="hanzi">明天见！ / 下次见！</div>
+              <button type="button" class="speak-btn" data-speak="明天见！" aria-label="Ouvir pronúncia de 明天见！">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Até amanhã! / Até a próxima!</div>
+          <p class="note">Práticos para encerrar aulas, trabalho, encontros ou conversas com prazo definido ou previsão de novo encontro.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Míngtiān jiàn, wǎn'ān!</strong> <span class="reply-hanzi">(明天见，晚安！)</span> <span class="translation-text">— Até amanhã, boa noite!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="明天见，晚安！">🔊</button></li>
+              <li><strong class="pinyin-text">Hǎo de, xià cì jiàn!</strong> <span class="reply-hanzi">(好的，下次见！)</span> <span class="translation-text">— Combinado, até a próxima!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="好的，下次见！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Despedidas · Próximo encontro</span>
+        </article>
+
+        <article class="card" data-category="despedidas">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Màn zǒu! ou Lùshàng xiǎoxīn!</div>
+            <div class="card-right">
+              <div class="hanzi">慢走！ / 路上小心！</div>
+              <button type="button" class="speak-btn" data-speak="慢走！" aria-label="Ouvir pronúncia de 慢走！">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Vá com calma! / Cuidado no caminho!</div>
+          <p class="note">Expressões acolhedoras usadas quando alguém está indo embora a pé, de carro ou pegando transporte. <em>Màn zǒu</em> ("ande devagar") é super comum ao se despedir de visitas ou colegas.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Xièxie, nǐ yě shì!</strong> <span class="reply-hanzi">(谢谢，你也是！)</span> <span class="translation-text">— Obrigado(a), você também!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="谢谢，你也是！">🔊</button></li>
+              <li><strong class="pinyin-text">Hǎo de, zàijiàn!</strong> <span class="reply-hanzi">(好的，再见！)</span> <span class="translation-text">— Tá bom, tchau!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="好的，再见！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Despedidas · Cuidado e hospitalidade</span>
+        </article>
+
+        <article class="card" data-category="cortesia">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Xièxie! ou Duōxiè!</div>
+            <div class="card-right">
+              <div class="hanzi">谢谢！ / 多谢！</div>
+              <button type="button" class="speak-btn" data-speak="谢谢！" aria-label="Ouvir pronúncia de 谢谢！">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Obrigado(a)! / Muito obrigado(a)!</div>
+          <p class="note"><em>Xièxie</em> é o agradecimento padrão para qualquer situação. Entre amigos muito próximos, agradecimentos excessivos por favores pequenos podem soar distantes; às vezes basta um sorriso ou um elogio rápido.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Bù kèqi!</strong> <span class="reply-hanzi">(不客气！)</span> <span class="translation-text">— De nada! / Não há de quê!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="不客气！">🔊</button></li>
+              <li><strong class="pinyin-text">Méishìr! / Bùyòng xiè!</strong> <span class="reply-hanzi">(没事儿！ / 不用谢！)</span> <span class="translation-text">— Imagina, não precisa agradecer! (bem leve e cotidiano)</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="没事儿！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Agradecimento e desculpas · Uso geral</span>
+        </article>
+
+        <article class="card" data-category="cortesia">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Máfan nǐ le! ou Xīnkǔ le!</div>
+            <div class="card-right">
+              <div class="hanzi">麻烦你了！ / 辛苦了！</div>
+              <button type="button" class="speak-btn" data-speak="麻烦你了！" aria-label="Ouvir pronúncia de 麻烦你了！">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Desculpe o incômodo (obrigado pela ajuda)! / Bom trabalho (obrigado pelo esforço)!</div>
+          <p class="note">Expressões muito usadas na cultura chinesa para agradecer pelo esforço alheio. <em>Máfan nǐ le</em> serve ao pedir um favor; <em>xīnkǔ le</em> reconhece o cansaço ou dedicação de colegas, entregadores ou prestadores de serviço.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Bù máfan, yīnggāi de!</strong> <span class="reply-hanzi">(不麻烦，应该的！)</span> <span class="translation-text">— Incômodo nenhum, é o mínimo / faz parte!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="不麻烦，应该的！">🔊</button></li>
+              <li><strong class="pinyin-text">Bù xīnkǔ, méishìr!</strong> <span class="reply-hanzi">(不辛苦，没事儿！)</span> <span class="translation-text">— Não foi nada, tranquilo!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="不辛苦，没事儿！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Agradecimento e desculpas · Reconhecimento e favores</span>
+        </article>
+
+        <article class="card" data-category="cortesia">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Bù hǎoyìsi!</div>
+            <div class="card-right">
+              <div class="hanzi">不好意思！</div>
+              <button type="button" class="speak-btn" data-speak="不好意思！" aria-label="Ouvir pronúncia de 不好意思！">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Com licença / Foi mal / Desculpe o jeito</div>
+          <p class="note">Curinga social indispensável. Serve para pedir licença ao passar por alguém, chamar um garçom, interromper uma conversa ou pedir desculpas por um pequeno atraso ou gafe leve.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Méishìr, méishìr!</strong> <span class="reply-hanzi">(没事儿，没事儿！)</span> <span class="translation-text">— Sem problema, tranquilo!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="没事儿，没事儿！">🔊</button></li>
+              <li><strong class="pinyin-text">Méi guānxi!</strong> <span class="reply-hanzi">(没关系！)</span> <span class="translation-text">— Não tem problema!</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="没关系！">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Agradecimento e desculpas · Leve e cotidiano</span>
+        </article>
+
+        <article class="card" data-category="cortesia">
+          <div class="card-top">
+            <div class="phrase-main pinyin-text">Duìbuqǐ! ou Bàoqiàn!</div>
+            <div class="card-right">
+              <div class="hanzi">对不起！ / 抱歉！</div>
+              <button type="button" class="speak-btn" data-speak="对不起！" aria-label="Ouvir pronúncia de 对不起！">🔊 Ouvir</button>
+            </div>
+          </div>
+          <div class="meaning translation-text">Me desculpe! / Sinto muito!</div>
+          <p class="note">Reservado para erros mais sérios, quando você realmente pisou na bola, causou algum prejuízo ou precisa assumir responsabilidade. Para esbarrões leves, prefira <em>Bù hǎoyìsi</em>.</p>
+          <div class="replies">
+            <div class="replies-title">Respostas naturais</div>
+            <ul>
+              <li><strong class="pinyin-text">Méi guānxi, bié fàng zài xīnshàng.</strong> <span class="reply-hanzi">(没关系，别放在心上。)</span> <span class="translation-text">— Tudo bem, não se preocupe com isso.</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="没关系，别放在心上。">🔊</button></li>
+              <li><strong class="pinyin-text">Méishìr, xià cì zhùyì jiù hǎo.</strong> <span class="reply-hanzi">(没事儿，下次注意就好。)</span> <span class="translation-text">— Tudo certo, só tomar cuidado da próxima vez.</span> <button type="button" class="speak-btn mini-speak-btn" data-speak="没事儿，下次注意就好。">🔊</button></li>
+            </ul>
+          </div>
+          <span class="meta">Agradecimento e desculpas · Pedido de desculpas sério</span>
+        </article>
+      </main>
+    </section>
+
+    <!-- ABA 2: MINI DIÁLOGO PRÁTICO -->
+    <section id="dialogueSection" class="hidden">
+      <div class="dialogue-box">
+        <div class="dialogue-toolbar">
+          <div class="dialogue-playback-actions">
+            <button type="button" id="playAllDialogueBtn" class="play-all-btn">▶ Ouvir diálogo completo</button>
+            <button type="button" id="stopAllDialogueBtn" class="stop-all-btn hidden">⏹ Parar</button>
+          </div>
+          <div id="dialogueStatus" class="dialogue-status">Pronto para reproduzir em sequência</div>
+        </div>
+
+        <div class="dialogue-context">
+          <strong>Situação:</strong> Dois amigos, <strong>Lín (林)</strong> e <strong>Chén (陈)</strong>, esbarram-se por acaso na rua perto da hora do almoço. Ouça fala por fala ou reproduza o diálogo inteiro em sequência na velocidade selecionada.
+        </div>
+
+        <div class="turn">
+          <div class="turn-header">
+            <div class="speaker-label">Chén (陈)</div>
+            <button type="button" class="speak-btn" data-speak="哎呀，不好意思！哦，林！好久不见！">🔊 Ouvir</button>
+          </div>
+          <div class="line-hanzi">哎呀，不好意思！……哦，林！好久不见！</div>
+          <div class="line-pinyin pinyin-text">Āiyā, bù hǎoyìsi! …… Ó, Lín! Hǎo jiǔ bù jiàn!</div>
+          <div class="line-pt translation-text">Ai, desculpa / com licença! …… Oh, Lin! Quanto tempo!</div>
+        </div>
+
+        <div class="turn speaker-b">
+          <div class="turn-header">
+            <div class="speaker-label">Lín (林)</div>
+            <button type="button" class="speak-btn" data-speak="没事儿，没事儿！陈，真巧！你最近怎么样？">🔊 Ouvir</button>
+          </div>
+          <div class="line-hanzi">没事儿，没事儿！陈，真巧！你最近怎么样？</div>
+          <div class="line-pinyin pinyin-text">Méishìr, méishìr! Chén, zhēn qiǎo! Nǐ zuìjìn zěnmeyàng?</div>
+          <div class="line-pt translation-text">Sem problema, tranquilo! Chen, que coincidência! Como você tem passado ultimamente?</div>
+        </div>
+
+        <div class="turn">
+          <div class="turn-header">
+            <div class="speaker-label">Chén (陈)</div>
+            <button type="button" class="speak-btn" data-speak="挺好的，就是有点忙。你去哪里？吃了吗？">🔊 Ouvir</button>
+          </div>
+          <div class="line-hanzi">挺好的，就是有点忙。你去哪里？吃了吗？</div>
+          <div class="line-pinyin pinyin-text">Tǐng hǎo de, jiùshì yǒudiǎn máng. Nǐ qù nǎlǐ? Chīle ma?</div>
+          <div class="line-pt translation-text">Tudo ótimo, só um pouco corrido. Aonde você vai? Já comeu?</div>
+        </div>
+
+        <div class="turn speaker-b">
+          <div class="turn-header">
+            <div class="speaker-label">Lín (林)</div>
+            <button type="button" class="speak-btn" data-speak="还没呢，正要去买点东西吃。顺便帮同事带杯咖啡。">🔊 Ouvir</button>
+          </div>
+          <div class="line-hanzi">还没呢，正要去买点东西吃。顺便帮同事带杯咖啡。</div>
+          <div class="line-pinyin pinyin-text">Hái méi ne, zhèng yào qù mǎi diǎn dōngxi chī. Shùnbiàn bāng tóngshì dài bēi kāfēi.</div>
+          <div class="line-pt translation-text">Ainda não, estou indo comprar algo para comer. Aproveito para levar um café para um colega.</div>
+        </div>
+
+        <div class="turn">
+          <div class="turn-header">
+            <div class="speaker-label">Chén (陈)</div>
+            <button type="button" class="speak-btn" data-speak="辛苦了！对了，上次你借我的书，我明天带给你，麻烦你了！">🔊 Ouvir</button>
+          </div>
+          <div class="line-hanzi">辛苦了！对了，上次你借我的书，我明天带给你，麻烦你了！</div>
+          <div class="line-pinyin pinyin-text">Xīnkǔ le! Duìle, shàng cì nǐ jiè wǒ de shū, wǒ míngtiān dài gěi nǐ, máfan nǐ le!</div>
+          <div class="line-pt translation-text">Bom trabalho / que dedicação! Ah, o livro que você me emprestou da última vez, eu te entrego amanhã, obrigado pela ajuda!</div>
+        </div>
+
+        <div class="turn speaker-b">
+          <div class="turn-header">
+            <div class="speaker-label">Lín (林)</div>
+            <button type="button" class="speak-btn" data-speak="不麻烦，应该的！那我不耽误你了，回头见！">🔊 Ouvir</button>
+          </div>
+          <div class="line-hanzi">不麻烦，应该的！那我不耽误你了，回头见！</div>
+          <div class="line-pinyin pinyin-text">Bù máfan, yīnggāi de! Nà wǒ bù dānwù nǐ le, huítóu jiàn!</div>
+          <div class="line-pt translation-text">Incômodo nenhum, imagina! Então não vou mais te atrasar, a gente se fala depois!</div>
+        </div>
+
+        <div class="turn">
+          <div class="turn-header">
+            <div class="speaker-label">Chén (陈)</div>
+            <button type="button" class="speak-btn" data-speak="好的，慢走！明天见！">🔊 Ouvir</button>
+          </div>
+          <div class="line-hanzi">好的，慢走！明天见！</div>
+          <div class="line-pinyin pinyin-text">Hǎo de, màn zǒu! Míngtiān jiàn!</div>
+          <div class="line-pt translation-text">Beleza, vá com calma! Até amanhã!</div>
+        </div>
+
+        <div class="dialogue-summary">
+          <h3>Expressões da lista aplicadas no diálogo</h3>
+          <ul>
+            <li><strong>Desculpas e resposta:</strong> <span class="pinyin-text"><em>Bù hǎoyìsi!</em></span> (不好意思！) → <span class="pinyin-text"><em>Méishìr, méishìr!</em></span> (没事儿，没事儿！)</li>
+            <li><strong>Saudação e reencontro:</strong> <span class="pinyin-text"><em>Hǎo jiǔ bù jiàn!</em></span> (好久不见！) e <span class="pinyin-text"><em>Nǐ zuìjìn zěnmeyàng?</em></span> (你最近怎么样？)</li>
+            <li><strong>Rotina e encontro:</strong> <span class="pinyin-text"><em>Nǐ qù nǎlǐ?</em></span> (你去哪里？) e <span class="pinyin-text"><em>Chīle ma?</em></span> (吃了吗？) → <span class="pinyin-text"><em>Hái méi ne...</em></span> (还没呢……)</li>
+            <li><strong>Agradecimento e resposta:</strong> <span class="pinyin-text"><em>Xīnkǔ le!</em></span> (辛苦了！) e <span class="pinyin-text"><em>Máfan nǐ le!</em></span> (麻烦你了！) → <span class="pinyin-text"><em>Bù máfan, yīnggāi de!</em></span> (不麻烦，应该的！)</li>
+            <li><strong>Despedidas:</strong> <span class="pinyin-text"><em>Huítóu jiàn!</em></span> (回头见！), <span class="pinyin-text"><em>Màn zǒu!</em></span> (慢走！) e <span class="pinyin-text"><em>Míngtiān jiàn!</em></span> (明天见！)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: QUIZ RÁPIDO -->
+    <section id="quizSection" class="hidden">
+      <div class="quiz-box">
+        <div class="quiz-mode-bar">
+          <span class="quiz-mode-label">Modo do Quiz:</span>
+          <div class="quiz-mode-buttons">
+            <button type="button" class="mode-btn active" data-limit="30">Completo (30 perguntas)</button>
+            <button type="button" class="mode-btn" data-limit="10">Rodada rápida (10 aleatórias)</button>
+          </div>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+  </div>
+  
+  <script src="js/frases-cotidiano.js"></script>
+  
+</body>
+</html>

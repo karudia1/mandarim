@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Guia Completo de Radicais</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Folha de Estilos Externa -->
+    <link rel="stylesheet" href="css/dicionario.css">
+  </head>
+
+  <body>
+
+    <!-- Header Topo Padronizado -->
+    <header class="top-header">
+      <div class="header-content">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Dicionário Completo de Radicais e Mnemônicos</p>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button class="header-btn active" id="btnVocab" onclick="switchView('vocab')">
+            <i class="fas fa-book-open"></i> Vocabulário
+          </button>
+          <button class="header-btn" id="btnLateral" onclick="switchView('lateral')">
+            <i class="fas fa-columns"></i> Radicais Laterais
+          </button>
+          <button class="header-btn" id="btnFlashcard" onclick="switchView('flashcards')">
+            <i class="fas fa-layer-group"></i> Flashcards
+          </button>
+          <button class="header-btn" id="btnQuiz" onclick="switchView('quiz')">
+            <i class="fas fa-gamepad"></i> Quiz & Treino
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- ================= VISTA 1: VOCABULÁRIO COMPLETO ================= -->
+      <div id="viewVocab" class="view-section active">
+        <!-- Barra de Ferramentas -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Pesquisar Hanzi, Pinyin ou Significado...">
+          </div>
+
+          <div class="controls">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Velocidade:</span>
+            <div class="speed-options" id="speedOptions">
+              <span data-speed="0.5">0.5x</span>
+              <span data-speed="0.75">0.75x</span>
+              <span class="active" data-speed="1">1x Padrão</span>
+              <span data-speed="1.25">1.25x ⚡</span>
+            </div>
+          </div>
+
+          <button class="btn-star-filter" id="btnStarFilter" onclick="toggleStarFilter()">
+            <i class="fas fa-star" style="color: #f59e0b;"></i> Favoritos
+            <span id="starCount" style="background: #f1f5f9; padding: 2px 6px; border-radius: 10px; font-size: 0.75rem;">0</span>
+          </button>
+        </div>
+
+        <!-- Filtros por Categorias de Radicais -->
+        <div class="filter-pills" id="filterPills"></div>
+
+        <!-- Grid de Cards de Vocabulário -->
+        <div class="cards-grid" id="cardsGrid"></div>
+      </div>
+
+      <!-- ================= VISTA 2: RADICAIS LATERAIS (ESQUERDA E DIREITA) ================= -->
+      <div id="viewLateral" class="view-section">
+        <div class="section-title" style="color: #2980b9;">
+          <i class="fas fa-arrow-left"></i> Radicais Exclusivos do Lado Esquerdo
+        </div>
+        <div class="lateral-table-container" style="background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border-color); overflow-x: auto; margin-bottom: 30px;">
+          <table class="lateral-table" style="width: 100%; border-collapse: collapse; text-align: left; min-width: 700px;">
+            <thead>
+              <tr style="background: #f1f5f9;">
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Radical</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Pinyin</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Pronúncia Guia</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Significado</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Exemplos Hanzi</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Tradução dos Exemplos</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Ouvir</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rad-symbol" style="color: #2980b9; font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">亻</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>rén</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"jên" (j suave)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Pessoa</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">你, 他</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Você, Ele</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('你 他')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: #2980b9; font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">氵</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>shuǐ</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"chuei" (tchú-êi)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Água / Líquidos</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">河, 海</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Rio, Mar</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('河 海')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: #2980b9; font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">讠</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>yán</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"iên"</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Fala / Linguagem</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">语, 说</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Idioma, Falar</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('语 说')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: #2980b9; font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">扌</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>shǒu</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"chou" (tchôu)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Mão / Ação Manual</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">打, 抱</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Bater / Jogar, Abraçar</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('打 抱')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: #2980b9; font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">忄</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>xīn</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"chin" (como she)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Coração / Emoção</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">快, 怕</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Feliz / Rápido, Ter medo</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('快 怕')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: #2980b9; font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">犭</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>quǎn</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"tchuén"</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Animal / Cão</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">狗, 猫</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Cachorro, Gato</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('狗 猫')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: #2980b9; font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">彳</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>chì</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"tchí" (ch forte)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Passo / Movimento</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">行, 往</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Ir / Ok, Ir em direção a</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('行 往')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: #2980b9; font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">纟</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>sī</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"ssú" (sibilante)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Seda / Fios</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">红, 级</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Vermelho, Nível / Grau</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('红 级')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-title">
+          <i class="fas fa-arrow-right"></i> Radicais Exclusivos do Lado Direito
+        </div>
+        <div class="lateral-table-container" style="background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border-color); overflow-x: auto; margin-bottom: 30px;">
+          <table class="lateral-table" style="width: 100%; border-collapse: collapse; text-align: left; min-width: 700px;">
+            <thead>
+              <tr style="background: #f1f5f9;">
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Radical</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Pinyin</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Pronúncia Guia</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Significado</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Exemplos Hanzi</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Tradução dos Exemplos</th>
+                <th style="padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;">Ouvir</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rad-symbol" style="color: var(--primary-red); font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">刂</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>dāo</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"táo" (d soprado)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Faca / Corte / Lâmina</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">到, 别</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Chegar, Não / Outro</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('到 别')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: var(--primary-red); font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">阝</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>yì</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"î" (som curto)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Cidade / Lugar / Território</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">那, 邮</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Aquele, Correio</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('那 邮')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: var(--primary-red); font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">攵</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>pū</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"pû" (sopro forte)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Bater levemente / Ação</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">放, 做</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Soltar, Fazer</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('放 做')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: var(--primary-red); font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">页</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>yè</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"iê"</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Página / Cabeça</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">预, 题</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Prever, Tópico / Questão</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('预 题')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: var(--primary-red); font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">见</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>jiàn</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"tiên" (g com som de j/di)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Ver / Enxergar</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">观, 现</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Observar, Atual / Aparecer</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('观 现')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: var(--primary-red); font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">欠</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>qiàn</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"tchien" (tch bem marcado)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Falta / Bocejar</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">歌, 欢</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Música, Alegre / Feliz</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('歌 欢')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: var(--primary-red); font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">戈</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>gē</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"cô" (g tem som de c)</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Alabarda / Arma Antiga</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">战, 或</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Guerra / Luta, Ou / Talvez</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('战 或')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+              <tr>
+                <td class="rad-symbol" style="color: var(--primary-red); font-size: 1.8rem; font-weight: bold; text-align: center; padding: 14px 18px; border-bottom: 1px solid var(--border-color);">鸟</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><strong>niǎo</strong></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><em>"niáu"</em></td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Pássaro / Ave</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">鸡, 鸭</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);">Frango / Galinha, Pato</td>
+                <td style="padding: 14px 18px; border-bottom: 1px solid var(--border-color);"><button class="audio-btn" onclick="speakText('鸡 鸭')"><i class="fas fa-volume-up"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ================= VISTA 3: FLASHCARDS ================= -->
+      <div id="viewFlashcards" class="view-section">
+        <div class="flashcard-wrapper">
+          <div class="flashcard-counter" id="cardCounter">Cartão 1 de 1</div>
+
+          <div class="flashcard-container" onclick="flipCard()">
+            <div class="flashcard" id="flashcardElement">
+              <div class="card-face card-front">
+                <div class="fc-hanzi" id="frontHanzi">人</div>
+                <button class="fc-audio-btn" onclick="event.stopPropagation(); speakText(vocabData[currentFCIndex].word);" title="Ouvir pronúncia">
+                  <i class="fas fa-volume-up"></i>
+                </button>
+                <span class="hint"><i class="fas fa-sync-alt"></i> Clique para ver a tradução e a mnemônica</span>
+              </div>
+              <div class="card-face card-back">
+                <div class="fc-pinyin" id="backPinyin">rén</div>
+                <div class="fc-translation" id="backMeaning">Pessoa</div>
+                <div class="fc-memory" id="backMemory" style="margin-top: 12px; font-size: 0.95rem; color: #475569; background: #f1f5f9; padding: 8px 16px; border-radius: 20px;">👤 Mnemônico</div>
+                <span class="hint"><i class="fas fa-sync-alt"></i> Clique para voltar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-nav">
+            <button class="nav-btn" onclick="prevCard()"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="nav-btn primary" onclick="nextCard()">Seguinte <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VISTA 4: QUIZ & TREINO ================= -->
+      <div id="viewQuiz" class="view-section">
+        <div class="quiz-wrapper">
+          <div class="quiz-card" id="quizCardBox">
+            <div class="quiz-header-info">
+              <span id="questionCounter">Pergunta 1 de 10</span>
+              <div class="score-badge">Pontuação: <span id="currentScore">0</span></div>
+            </div>
+
+            <div class="question-box">
+              <div class="question-title">Qual é a tradução / significado correto para:</div>
+              <div class="question-target" id="targetHanzi">人口</div>
+              <button class="quiz-audio-btn" onclick="speakText(currentQuizQuestions[currentQuizIndex].word)" title="Ouvir pronúncia">
+                <i class="fas fa-volume-up"></i>
+              </button>
+            </div>
+
+            <div class="options-grid" id="optionsGrid"></div>
+
+            <button class="next-btn" id="nextBtn" onclick="nextQuizQuestion()">Seguinte <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="quiz-card results-box" id="resultsBox">
+            <h2><i class="fas fa-trophy" style="color: #f59e0b;"></i> Quiz Concluído!</h2>
+            <p id="finalScoreText">Você marcou 0 pontos!</p>
+            <button class="nav-btn primary" style="margin: 0 auto;" onclick="initQuiz()"><i class="fas fa-redo"></i> Jogar Novamente</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      // Dicionário Unificado de Radicais e Vocabulário
+      const vocabData = [
+        // 人 Pessoa
+        {
+          id: 1,
+          word: "人口",
+          pinyin: "rénkǒu",
+          meaning: "População",
+          memory: "👤👄 Quantas bocas existem numa região.",
+          category: "rén",
+          categoryName: "👤 Pessoa"
+        },
+        {
+          id: 2,
+          word: "人生",
+          pinyin: "rénshēng",
+          meaning: "Vida humana",
+          memory: "👤🛣️ Jornada da vida.",
+          category: "rén",
+          categoryName: "👤 Pessoa"
+        },
+        {
+          id: 3,
+          word: "人民",
+          pinyin: "rénmín",
+          meaning: "Povo",
+          memory: "👤👤 Muitas pessoas reunidas.",
+          category: "rén",
+          categoryName: "👤 Pessoa"
+        },
+        // 口 Boca
+        {
+          id: 4,
+          word: "入口",
+          pinyin: "rùkǒu",
+          meaning: "Entrada",
+          memory: "🚪➡️ Lugar por onde se entra.",
+          category: "kǒu",
+          categoryName: "👄 Boca"
+        },
+        {
+          id: 5,
+          word: "出口",
+          pinyin: "chūkǒu",
+          meaning: "Saída",
+          memory: "➡️🚪 Lugar por onde se sai.",
+          category: "kǒu",
+          categoryName: "👄 Boca"
+        },
+        {
+          id: 6,
+          word: "口水",
+          pinyin: "kǒushuǐ",
+          meaning: "Saliva",
+          memory: "👄💧 Água da boca.",
+          category: "kǒu",
+          categoryName: "👄 Boca"
+        },
+        {
+          id: 7,
+          word: "开口",
+          pinyin: "kāikǒu",
+          meaning: "Abrir a boca / falar",
+          memory: "👄💬 Abrir a boca para conversar.",
+          category: "kǒu",
+          categoryName: "👄 Boca"
+        },
+        {
+          id: 8,
+          word: "口味",
+          pinyin: "kǒuwèi",
+          meaning: "Sabor",
+          memory: "👄🍜 O gosto percebido pela boca.",
+          category: "kǒu",
+          categoryName: "👄 Boca"
+        },
+        {
+          id: 9,
+          word: "唱歌",
+          pinyin: "chànggē",
+          meaning: "Cantar",
+          memory: "👄🎵 Música saindo da boca.",
+          category: "kǒu",
+          categoryName: "👄 Boca"
+        },
+        {
+          id: 10,
+          word: "叫",
+          pinyin: "jiào",
+          meaning: "Chamar",
+          memory: "👄📣 Usar a voz para chamar alguém.",
+          category: "kǒu",
+          categoryName: "👄 Boca"
+        },
+        {
+          id: 11,
+          word: "问",
+          pinyin: "wèn",
+          meaning: "Perguntar",
+          memory: "❓👄 Fazer uma pergunta.",
+          category: "kǒu",
+          categoryName: "👄 Boca"
+        },
+        // 心/忄 Coração e Emoções
+        {
+          id: 12,
+          word: "放心",
+          pinyin: "fàngxīn",
+          meaning: "Ficar tranquilo",
+          memory: "❤️🕊️ Soltar o coração das preocupações.",
+          category: "xīn",
+          categoryName: "❤️ Coração/Emoções"
+        },
+        {
+          id: 13,
+          word: "小心",
+          pinyin: "xiǎoxīn",
+          meaning: "Cuidado",
+          memory: "❤️🔍 Atenção com o coração.",
+          category: "xīn",
+          categoryName: "❤️ Coração/Emoções"
+        },
+        {
+          id: 14,
+          word: "爱心",
+          pinyin: "àixīn",
+          meaning: "Bondade",
+          memory: "❤️❤️ Um coração cheio de amor.",
+          category: "xīn",
+          categoryName: "❤️ Coração/Emoções"
+        },
+        {
+          id: 15,
+          word: "快乐",
+          pinyin: "kuàilè",
+          meaning: "Feliz",
+          memory: "❤️😊 Um coração leve e alegre.",
+          category: "xīn",
+          categoryName: "❤️ Coração/Emoções"
+        },
+        {
+          id: 16,
+          word: "想",
+          pinyin: "xiǎng",
+          meaning: "Pensar / Sentir falta",
+          memory: "🧠❤️ Pensamento vindo do coração.",
+          category: "xīn",
+          categoryName: "❤️ Coração/Emoções"
+        },
+        {
+          id: 17,
+          word: "忙",
+          pinyin: "máng",
+          meaning: "Ocupado",
+          memory: "🏃❤️ Coração cheio de tarefas.",
+          category: "xīn",
+          categoryName: "❤️ Coração/Emoções"
+        },
+        // 手/扌 Mão e Ações
+        {
+          id: 18,
+          word: "手机",
+          pinyin: "shǒujī",
+          meaning: "Celular",
+          memory: "✋📱 Máquina na mão.",
+          category: "shǒu",
+          categoryName: "✋ Mão/Ações"
+        },
+        {
+          id: 19,
+          word: "手表",
+          pinyin: "shǒubiǎo",
+          meaning: "Relógio",
+          memory: "✋⌚ Relógio usado na mão.",
+          category: "shǒu",
+          categoryName: "✋ Mão/Ações"
+        },
+        {
+          id: 20,
+          word: "洗手",
+          pinyin: "xǐshǒu",
+          meaning: "Lavar as mãos",
+          memory: "🚿✋ Limpar as mãos.",
+          category: "shǒu",
+          categoryName: "✋ Mão/Ações"
+        },
+        {
+          id: 21,
+          word: "打",
+          pinyin: "dǎ",
+          meaning: "Bater / Fazer",
+          memory: "✋➡️ Uma ação feita com a mão.",
+          category: "shǒu",
+          categoryName: "✋ Mão/Ações"
+        },
+        {
+          id: 22,
+          word: "找",
+          pinyin: "zhǎo",
+          meaning: "Procurar",
+          memory: "🔍✋ Procurar usando as mãos.",
+          category: "shǒu",
+          categoryName: "✋ Mão/Ações"
+        },
+        {
+          id: 23,
+          word: "拿",
+          pinyin: "ná",
+          meaning: "Pegar",
+          memory: "✋📦 Segurar algo.",
+          category: "shǒu",
+          categoryName: "✋ Mão/Ações"
+        },
+        // 木 Madeira
+        {
+          id: 24,
+          word: "树",
+          pinyin: "shù",
+          meaning: "Árvore",
+          memory: "🌳 A forma mais comum de árvore.",
+          category: "mù",
+          categoryName: "🌳 Madeira"
+        },
+        {
+          id: 25,
+          word: "木头",
+          pinyin: "mùtou",
+          meaning: "Madeira",
+          memory: "🌳➡️🪵 Árvore transformada em madeira.",
+          category: "mù",
+          categoryName: "🌳 Madeira"
+        },
+        {
+          id: 26,
+          word: "树林",
+          pinyin: "shùlín",
+          meaning: "Bosque",
+          memory: "🌳🌳 Muitas árvores.",
+          category: "mù",
+          categoryName: "🌳 Madeira"
+        },
+        {
+          id: 27,
+          word: "森林",
+          pinyin: "sēnlín",
+          meaning: "Floresta",
+          memory: "🌳🌳🌳 Floresta densa.",
+          category: "mù",
+          categoryName: "🌳 Madeira"
+        },
+        // 水/氵 Água e Líquidos
+        {
+          id: 28,
+          word: "水果",
+          pinyin: "shuǐguǒ",
+          meaning: "Fruta",
+          memory: "💧🍎 Frutas são cheias de água.",
+          category: "shuǐ",
+          categoryName: "💧 Água"
+        },
+        {
+          id: 29,
+          word: "水杯",
+          pinyin: "shuǐbēi",
+          meaning: "Copo",
+          memory: "💧🥤 Recipiente para água.",
+          category: "shuǐ",
+          categoryName: "💧 Água"
+        },
+        {
+          id: 30,
+          word: "喝水",
+          pinyin: "hē shuǐ",
+          meaning: "Beber água",
+          memory: "🥤💧 Hidratação diária.",
+          category: "shuǐ",
+          categoryName: "💧 Água"
+        },
+        {
+          id: 31,
+          word: "河",
+          pinyin: "hé",
+          meaning: "Rio",
+          memory: "💧🏞️ Grande corrente de água.",
+          category: "shuǐ",
+          categoryName: "💧 Água"
+        },
+        {
+          id: 32,
+          word: "海",
+          pinyin: "hǎi",
+          meaning: "Mar",
+          memory: "💧🌊 Imensa quantidade de água.",
+          category: "shuǐ",
+          categoryName: "💧 Água"
+        },
+        {
+          id: 33,
+          word: "洗",
+          pinyin: "xǐ",
+          meaning: "Lavar",
+          memory: "💧🧼 Limpeza usando água.",
+          category: "shuǐ",
+          categoryName: "💧 Água"
+        },
+        // 火/灬 Fogo
+        {
+          id: 34,
+          word: "火车",
+          pinyin: "huǒchē",
+          meaning: "Trem",
+          memory: "🔥🚂 Os primeiros trens a fogo e vapor.",
+          category: "huǒ",
+          categoryName: "🔥 Fogo"
+        },
+        {
+          id: 35,
+          word: "火山",
+          pinyin: "huǒshān",
+          meaning: "Vulcão",
+          memory: "🔥⛰️ Uma montanha cheia de fogo.",
+          category: "huǒ",
+          categoryName: "🔥 Fogo"
+        },
+        {
+          id: 36,
+          word: "大火",
+          pinyin: "dàhuǒ",
+          meaning: "Incêndio",
+          memory: "🔥🔥 Um fogo muito grande.",
+          category: "huǒ",
+          categoryName: "🔥 Fogo"
+        },
+        {
+          id: 37,
+          word: "热",
+          pinyin: "rè",
+          meaning: "Quente",
+          memory: "🔥🌡️ Sensação produzida pelo fogo.",
+          category: "huǒ",
+          categoryName: "🔥 Fogo"
+        },
+        {
+          id: 38,
+          word: "照",
+          pinyin: "zhào",
+          meaning: "Iluminar",
+          memory: "💡🔥 Luz produzida pelo fogo.",
+          category: "huǒ",
+          categoryName: "🔥 Fogo"
+        },
+        {
+          id: 39,
+          word: "黑",
+          pinyin: "hēi",
+          meaning: "Preto",
+          memory: "🔥🖤 Cor deixada pela fumaça.",
+          category: "huǒ",
+          categoryName: "🔥 Fogo"
+        },
+        // 日/月 Sol e Lua
+        {
+          id: 40,
+          word: "生日",
+          pinyin: "shēngrì",
+          meaning: "Aniversário",
+          memory: "🎂☀️ O dia em que você nasceu.",
+          category: "rì_yuè",
+          categoryName: "☀️ Sol & Lua"
+        },
+        {
+          id: 41,
+          word: "今日",
+          pinyin: "jīnrì",
+          meaning: "Hoje",
+          memory: "☀️📅 O dia atual.",
+          category: "rì_yuè",
+          categoryName: "☀️ Sol & Lua"
+        },
+        {
+          id: 42,
+          word: "日期",
+          pinyin: "rìqī",
+          meaning: "Data",
+          memory: "📆☀️ Dia do calendário.",
+          category: "rì_yuè",
+          categoryName: "☀️ Sol & Lua"
+        },
+        {
+          id: 43,
+          word: "月亮",
+          pinyin: "yuèliang",
+          meaning: "Lua",
+          memory: "🌙 O astro que ilumina a noite.",
+          category: "rì_yuè",
+          categoryName: "☀️ Sol & Lua"
+        },
+        {
+          id: 44,
+          word: "月份",
+          pinyin: "yuèfèn",
+          meaning: "Mês",
+          memory: "🌙📅 Segue os ciclos da lua.",
+          category: "rì_yuè",
+          categoryName: "☀️ Sol & Lua"
+        },
+        // 电 Tecnologia
+        {
+          id: 45,
+          word: "电脑",
+          pinyin: "diànnǎo",
+          meaning: "Computador",
+          memory: "⚡🧠 Um cérebro elétrico.",
+          category: "diàn",
+          categoryName: "⚡ Tecnologia"
+        },
+        {
+          id: 46,
+          word: "电话",
+          pinyin: "diànhuà",
+          meaning: "Telefone",
+          memory: "⚡🗣️ Fala por eletricidade.",
+          category: "diàn",
+          categoryName: "⚡ Tecnologia"
+        },
+        {
+          id: 47,
+          word: "电梯",
+          pinyin: "diàntī",
+          meaning: "Elevador",
+          memory: "⚡🛗 Escada elétrica.",
+          category: "diàn",
+          categoryName: "⚡ Tecnologia"
+        },
+        {
+          id: 48,
+          word: "电视",
+          pinyin: "diànshì",
+          meaning: "Televisão",
+          memory: "⚡📺 Visão pela eletricidade.",
+          category: "diàn",
+          categoryName: "⚡ Tecnologia"
+        },
+        // 女/子 Mulher e Família
+        {
+          id: 49,
+          word: "女孩",
+          pinyin: "nǚhái",
+          meaning: "Menina",
+          memory: "👩👧 Mulher jovem.",
+          category: "nǚ",
+          categoryName: "👩 Mulher e Família"
+        },
+        {
+          id: 50,
+          word: "妈妈",
+          pinyin: "māma",
+          meaning: "Mãe",
+          memory: "👩❤️ Figura materna.",
+          category: "nǚ",
+          categoryName: "👩 Mulher e Família"
+        },
+        {
+          id: 51,
+          word: "孩子",
+          pinyin: "háizi",
+          meaning: "Criança",
+          memory: "🧒 Pessoa em crescimento.",
+          category: "nǚ",
+          categoryName: "👩 Mulher e Família"
+        },
+        {
+          id: 52,
+          word: "儿子",
+          pinyin: "érzi",
+          meaning: "Filho",
+          memory: "👦 Filho da família.",
+          category: "nǚ",
+          categoryName: "👩 Mulher e Família"
+        },
+        // 门 Porta
+        {
+          id: 53,
+          word: "门口",
+          pinyin: "ménkǒu",
+          meaning: "Entrada",
+          memory: "🚪👄 A boca da porta.",
+          category: "mén",
+          categoryName: "🚪 Porta"
+        },
+        {
+          id: 54,
+          word: "开门",
+          pinyin: "kāimén",
+          meaning: "Abrir a porta",
+          memory: "🚪➡️ Abrir o caminho.",
+          category: "mén",
+          categoryName: "🚪 Porta"
+        },
+        {
+          id: 55,
+          word: "关门",
+          pinyin: "guānmén",
+          meaning: "Fechar a porta",
+          memory: "🚪⬅️ Encerrar o acesso.",
+          category: "mén",
+          categoryName: "🚪 Porta"
+        },
+        // 言/讠/话 Fala
+        {
+          id: 56,
+          word: "语言",
+          pinyin: "yǔyán",
+          meaning: "Idioma",
+          memory: "🗣️🌍 Sistema para comunicação.",
+          category: "yán",
+          categoryName: "🗣️ Fala"
+        },
+        {
+          id: 57,
+          word: "说话",
+          pinyin: "shuōhuà",
+          meaning: "Falar",
+          memory: "🗣️💬 Transformar pensamentos em palavras.",
+          category: "yán",
+          categoryName: "🗣️ Fala"
+        },
+        {
+          id: 58,
+          word: "普通话",
+          pinyin: "pǔtōnghuà",
+          meaning: "Mandarim padrão",
+          memory: "🇨🇳🗣️ A fala comum da China.",
+          category: "yán",
+          categoryName: "🗣️ Fala"
+        },
+        // 车 Veículo
+        {
+          id: 59,
+          word: "汽车",
+          pinyin: "qìchē",
+          meaning: "Automóvel",
+          memory: "🚗 Veículo para transporte.",
+          category: "chē",
+          categoryName: "🚗 Veículos"
+        },
+        {
+          id: 60,
+          word: "开车",
+          pinyin: "kāichē",
+          meaning: "Dirigir",
+          memory: "🚗➡️ Colocar o carro em movimento.",
+          category: "chē",
+          categoryName: "🚗 Veículos"
+        },
+        {
+          id: 61,
+          word: "自行车",
+          pinyin: "zìxíngchē",
+          meaning: "Bicicleta",
+          memory: "🚲 Veículo movido por você.",
+          category: "chē",
+          categoryName: "🚗 Veículos"
+        },
+        // 马 Cavalo
+        {
+          id: 62,
+          word: "马上",
+          pinyin: "mǎshàng",
+          meaning: "Imediatamente",
+          memory: "🐴 Já montado no cavalo pronto pra partir.",
+          category: "mǎ",
+          categoryName: "🐴 Cavalo"
+        },
+        {
+          id: 63,
+          word: "马虎",
+          pinyin: "mǎhu",
+          meaning: "Descuidado",
+          memory: "🐴🐯 Desenho confuso entre cavalo e tigre.",
+          category: "mǎ",
+          categoryName: "🐴 Cavalo"
+        },
+        // 目 Visão e Nariz/Língua
+        {
+          id: 64,
+          word: "目的",
+          pinyin: "mùdì",
+          meaning: "Objetivo",
+          memory: "👁️🎯 Olho fixado no alvo.",
+          category: "mù",
+          categoryName: "👁️ Visão & Corpo"
+        },
+        {
+          id: 65,
+          word: "眼睛",
+          pinyin: "yǎnjing",
+          meaning: "Olhos",
+          memory: "👁️👁️ Órgão da visão.",
+          category: "mù",
+          categoryName: "👁️ Visão & Corpo"
+        },
+        {
+          id: 66,
+          word: "鼻子",
+          pinyin: "bízi",
+          meaning: "Nariz",
+          memory: "👃 O próprio nariz.",
+          category: "mù",
+          categoryName: "👁️ Visão & Corpo"
+        },
+        {
+          id: 67,
+          word: "舌头",
+          pinyin: "shétou",
+          meaning: "Língua",
+          memory: "👅 Músculo usado para falar e provar.",
+          category: "mù",
+          categoryName: "👁️ Visão & Corpo"
+        },
+        // 肉/月 Corpo e Comida
+        {
+          id: 68,
+          word: "身体",
+          pinyin: "shēntǐ",
+          meaning: "Corpo",
+          memory: "🧍 O corpo físico completo.",
+          category: "ròu",
+          categoryName: "🥩 Corpo & Alimento"
+        },
+        {
+          id: 69,
+          word: "肌肉",
+          pinyin: "jīròu",
+          meaning: "Músculo",
+          memory: "💪 Carne usada para movimentar.",
+          category: "ròu",
+          categoryName: "🥩 Corpo & Alimento"
+        },
+        {
+          id: 70,
+          word: "食物",
+          pinyin: "shíwù",
+          meaning: "Alimento",
+          memory: "🍚 Tudo aquilo consumível.",
+          category: "ròu",
+          categoryName: "🥩 Corpo & Alimento"
+        },
+        // 雨 Chuva e Céu
+        {
+          id: 71,
+          word: "下雨",
+          pinyin: "xiàyǔ",
+          meaning: "Chover",
+          memory: "🌧️⬇️ A água cai do céu.",
+          category: "yǔ",
+          categoryName: "🌧️ Chuva & Clima"
+        },
+        {
+          id: 72,
+          word: "雨伞",
+          pinyin: "yǔsǎn",
+          meaning: "Guarda-chuva",
+          memory: "🌧️☂️ Proteção contra chuva.",
+          category: "yǔ",
+          categoryName: "🌧️ Chuva & Clima"
+        },
+        {
+          id: 73,
+          word: "天气",
+          pinyin: "tiānqì",
+          meaning: "Clima",
+          memory: "☁️🌡️ Como está o céu hoje?",
+          category: "yǔ",
+          categoryName: "🌧️ Chuva & Clima"
+        },
+        // 贝/钱 Dinheiro
+        {
+          id: 74,
+          word: "买",
+          pinyin: "mǎi",
+          meaning: "Comprar",
+          memory: "💰🛒 Trocar dinheiro por algo.",
+          category: "qián",
+          categoryName: "💰 Dinheiro"
+        },
+        {
+          id: 75,
+          word: "卖",
+          pinyin: "mài",
+          meaning: "Vender",
+          memory: "🏪💰 Receber dinheiro por algo.",
+          category: "qián",
+          categoryName: "💰 Dinheiro"
+        },
+        {
+          id: 76,
+          word: "赚钱",
+          pinyin: "zhuànqián",
+          meaning: "Ganhar dinheiro",
+          memory: "💼💰 Transformar trabalho em dinheiro.",
+          category: "qián",
+          categoryName: "💰 Dinheiro"
+        },
+        // 艹 Plantas
+        {
+          id: 77,
+          word: "花",
+          pinyin: "huā",
+          meaning: "Flor",
+          memory: "🌿🌸 Flor que brota da planta.",
+          category: "cǎo",
+          categoryName: "🌿 Plantas"
+        },
+        {
+          id: 78,
+          word: "草",
+          pinyin: "cǎo",
+          meaning: "Grama",
+          memory: "🌿🌱 O próprio radical da planta.",
+          category: "cǎo",
+          categoryName: "🌿 Plantas"
+        },
+        {
+          id: 79,
+          word: "茶",
+          pinyin: "chá",
+          meaning: "Chá",
+          memory: "🍵🌿 Folhas colhidas da planta.",
+          category: "cǎo",
+          categoryName: "🌿 Plantas"
+        },
+        // 宀 Casa
+        {
+          id: 80,
+          word: "家",
+          pinyin: "jiā",
+          meaning: "Casa / Família",
+          memory: "🏠❤️ Pessoas sob o mesmo teto.",
+          category: "mián",
+          categoryName: "🏠 Casa"
+        },
+        {
+          id: 81,
+          word: "安",
+          pinyin: "ān",
+          meaning: "Paz / Calma",
+          memory: "🏠😌 Tranquilidade em casa.",
+          category: "mián",
+          categoryName: "🏠 Casa"
+        },
+        // 土/山/石 Natureza
+        {
+          id: 82,
+          word: "土地",
+          pinyin: "tǔdì",
+          meaning: "Terreno",
+          memory: "🌍📍 Pedaço de terra.",
+          category: "natureza",
+          categoryName: "⛰️ Terra/Montanha/Pedra"
+        },
+        {
+          id: 83,
+          word: "高山",
+          pinyin: "gāoshān",
+          meaning: "Montanha Alta",
+          memory: "⛰️⬆️ Pico elevado.",
+          category: "natureza",
+          categoryName: "⛰️ Terra/Montanha/Pedra"
+        },
+        {
+          id: 84,
+          word: "石头",
+          pinyin: "shítou",
+          meaning: "Pedra",
+          memory: "🪨 A própria pedra.",
+          category: "natureza",
+          categoryName: "⛰️ Terra/Montanha/Pedra"
+        },
+        // 金 Metal
+        {
+          id: 85,
+          word: "黄金",
+          pinyin: "huángjīn",
+          meaning: "Ouro",
+          memory: "🥇✨ Metal precioso.",
+          category: "jīn",
+          categoryName: "🥇 Metal & Ouro"
+        },
+        {
+          id: 86,
+          word: "现金",
+          pinyin: "xiànjīn",
+          meaning: "Dinheiro vivo",
+          memory: "💰🥇 Dinheiro em espécie.",
+          category: "jīn",
+          categoryName: "🥇 Metal & Ouro"
+        },
+        // 纟 Fios e Tecidos
+        {
+          id: 87,
+          word: "红",
+          pinyin: "hóng",
+          meaning: "Vermelho",
+          memory: "🧵🔴 Cor tradicional de tecidos.",
+          category: "sī",
+          categoryName: "🧵 Fios"
+        },
+        {
+          id: 88,
+          word: "纸",
+          pinyin: "zhǐ",
+          meaning: "Papel",
+          memory: "📄🧵 Feito de fibras vegetais.",
+          category: "sī",
+          categoryName: "🧵 Fios"
+        },
+        // 足/力 Pés e Força
+        {
+          id: 89,
+          word: "足球",
+          pinyin: "zúqiú",
+          meaning: "Futebol",
+          memory: "👣⚽ Bola com os pés.",
+          category: "zú_lì",
+          categoryName: "👣 Pés & Força"
+        },
+        {
+          id: 90,
+          word: "努力",
+          pinyin: "nǔlì",
+          meaning: "Esforçar-se",
+          memory: "💪🔥 Aplicar energia.",
+          category: "zú_lì",
+          categoryName: "👣 Pés & Força"
+        },
+        // 犭/虫/鸟/鱼/牛/羊 Animais
+        {
+          id: 91,
+          word: "狗",
+          pinyin: "gǒu",
+          meaning: "Cachorro",
+          memory: "🐕 Cão doméstico.",
+          category: "animais",
+          categoryName: "🐾 Fauna"
+        },
+        {
+          id: 92,
+          word: "猫",
+          pinyin: "māo",
+          meaning: "Gato",
+          memory: "🐈 Felino.",
+          category: "animais",
+          categoryName: "🐾 Fauna"
+        },
+        {
+          id: 93,
+          word: "蝴蝶",
+          pinyin: "húdié",
+          meaning: "Borboleta",
+          memory: "🦋 Inseto colorido.",
+          category: "animais",
+          categoryName: "🐾 Fauna"
+        },
+        {
+          id: 94,
+          word: "小鸟",
+          pinyin: "xiǎoniǎo",
+          meaning: "Passarinho",
+          memory: "🐦 Pequena ave.",
+          category: "animais",
+          categoryName: "🐾 Fauna"
+        },
+        {
+          id: 95,
+          word: "金鱼",
+          pinyin: "jīnyú",
+          meaning: "Peixe Dourado",
+          memory: "🐟 Peixe ornamental.",
+          category: "animais",
+          categoryName: "🐾 Fauna"
+        },
+        {
+          id: 96,
+          word: "牛奶",
+          pinyin: "niúnǎi",
+          meaning: "Leite",
+          memory: "🐄🥛 Leite de vaca.",
+          category: "animais",
+          categoryName: "🐾 Fauna"
+        },
+        {
+          id: 97,
+          word: "羊肉",
+          pinyin: "yángròu",
+          meaning: "Carne de cordeiro",
+          memory: "🐑🍖 Carne de ovelha.",
+          category: "animais",
+          categoryName: "🐾 Fauna"
+        },
+        // 米/竹 Arroz e Bambu
+        {
+          id: 98,
+          word: "米饭",
+          pinyin: "mǐfàn",
+          meaning: "Arroz Cozido",
+          memory: "🍚 Base alimentar.",
+          category: "mǐ_zhú",
+          categoryName: "🌾 Arroz & Bambu"
+        },
+        {
+          id: 99,
+          word: "竹子",
+          pinyin: "zhúzi",
+          meaning: "Bambu",
+          memory: "🎍 Planta flexível.",
+          category: "mǐ_zhú",
+          categoryName: "🌾 Arroz & Bambu"
+        },
+        // 衣/刀/广 Vestuário e Estruturas
+        {
+          id: 100,
+          word: "衣服",
+          pinyin: "yīfu",
+          meaning: "Roupa",
+          memory: "👕 Vestimenta.",
+          category: "yī_dāo",
+          categoryName: "👕 Roupa / Lâmina / Prédios"
+        },
+        {
+          id: 101,
+          word: "刀子",
+          pinyin: "dāozi",
+          meaning: "Faca",
+          memory: "🔪 Ferramenta de corte.",
+          category: "yī_dāo",
+          categoryName: "👕 Roupa / Lâmina / Prédios"
+        },
+        {
+          id: 102,
+          word: "广场",
+          pinyin: "guǎngchǎng",
+          meaning: "Praça",
+          memory: "🏢🟦 Espaço aberto.",
+          category: "yī_dāo",
+          categoryName: "👕 Roupa / Lâmina / Prédios"
+        },
+        // 走/辶/见/页/风 Movimento e Sentidos
+        {
+          id: 103,
+          word: "走路",
+          pinyin: "zǒulù",
+          meaning: "Caminhar",
+          memory: "🚶🛣️ Andar pela estrada.",
+          category: "movimento",
+          categoryName: "🚶 Movimento & Visão"
+        },
+        {
+          id: 104,
+          word: "看见",
+          pinyin: "kànjiàn",
+          meaning: "Ver",
+          memory: "👀 Encontrar com os olhos.",
+          category: "movimento",
+          categoryName: "🚶 Movimento & Visão"
+        },
+        {
+          id: 105,
+          word: "网页",
+          pinyin: "wǎngyè",
+          meaning: "Página Web",
+          memory: "🌐📄 Página da internet.",
+          category: "movimento",
+          categoryName: "🚶 Movimento & Visão"
+        },
+        {
+          id: 106,
+          word: "风景",
+          pinyin: "fēngjǐng",
+          meaning: "Paisagem",
+          memory: "🌬️🏞️ Beleza soprada pelo vento.",
+          category: "movimento",
+          categoryName: "🚶 Movimento & Visão"
+        },
+        // 文/书/网/学 Estudo e Cultura
+        {
+          id: 107,
+          word: "中文",
+          pinyin: "Zhōngwén",
+          meaning: "Língua Chinesa",
+          memory: "🇨🇳✍️ Escrita da China.",
+          category: "estudo",
+          categoryName: "📚 Cultura & Estudos"
+        },
+        {
+          id: 108,
+          word: "书店",
+          pinyin: "shūdiàn",
+          meaning: "Livraria",
+          memory: "📖🏪 Loja de livros.",
+          category: "estudo",
+          categoryName: "📚 Cultura & Estudos"
+        },
+        {
+          id: 109,
+          word: "上网",
+          pinyin: "shàngwǎng",
+          meaning: "Navegar na Internet",
+          memory: "💻🌐 Entrar na rede.",
+          category: "estudo",
+          categoryName: "📚 Cultura & Estudos"
+        },
+        {
+          id: 110,
+          word: "学生",
+          pinyin: "xuésheng",
+          meaning: "Estudante",
+          memory: "📚👦 Pessoa que aprende.",
+          category: "estudo",
+          categoryName: "📚 Cultura & Estudos"
+        },
+        // 星/工/疒 Trabalho e Saúde
+        {
+          id: 111,
+          word: "星期",
+          pinyin: "xīngqī",
+          meaning: "Semana",
+          memory: "⭐📅 Dias organizados pelos astros.",
+          category: "trabalho_saude",
+          categoryName: "🏭 Trabalho & Saúde"
+        },
+        {
+          id: 112,
+          word: "工作",
+          pinyin: "gōngzuò",
+          meaning: "Trabalho",
+          memory: "🏭💼 Atividade profissional.",
+          category: "trabalho_saude",
+          categoryName: "🏭 Trabalho & Saúde"
+        },
+        {
+          id: 113,
+          word: "看病",
+          pinyin: "kànbìng",
+          meaning: "Consultar médico",
+          memory: "👨‍⚕️🏥 Procurar tratamento.",
+          category: "trabalho_saude",
+          categoryName: "🏭 Trabalho & Saúde"
+        }
+      ]; 
+    
+    </script>
+	<script src="js/mandarim-core.js"></script>
+  </body>
+
+</html>

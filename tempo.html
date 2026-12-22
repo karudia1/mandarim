@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Estações do Ano e Tempo</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Folha de Estilos Padronizada -->
+    <link rel="stylesheet" href="css/tempo.css">
+  </head>
+
+  <body>
+
+    <!-- 1. HEADER SUPERIOR VERMELHO PADRONIZADO -->
+    <header class="top-header">
+      <div class="header-content">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - Estações do Ano e Tempo</p>
+          </div>
+        </a>
+
+        <nav class="header-actions">
+          <button id="nav-vocab" onclick="switchView('vocab')" class="header-btn active">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Vocabulário / Geral</span>
+          </button>
+          <button id="nav-flashcards" onclick="switchView('flashcards')" class="header-btn">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+          </button>
+          <button id="nav-quiz" onclick="switchView('quiz')" class="header-btn">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>Quiz & Treino</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- 2. BARRA DE CONTROLE E FILTROS -->
+      <div class="toolbar">
+        <!-- Busca em tempo real -->
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" oninput="handleSearch()" placeholder="Buscar hanzi, pinyin ou tradução...">
+        </div>
+
+        <!-- Controles (Velocidade e Favoritos) -->
+        <div class="controls">
+          <i class="fa-solid fa-globe"></i>
+          <span>Velocidade:</span>
+          <div class="speed-options" id="speed-selector">
+            <span onclick="setSpeed(0.5)">0.5x</span>
+            <span onclick="setSpeed(0.75)">0.75x</span>
+            <span onclick="setSpeed(1.0)" class="active">1x Padrão</span>
+            <span onclick="setSpeed(1.25)">1.25x ⚡</span>
+          </div>
+        </div>
+
+        <!-- Botão Favoritos -->
+        <button id="fav-filter-btn" onclick="toggleFavFilter()" class="btn-star-filter">
+          <i class="fa-solid fa-star" style="color: #ffc107;"></i>
+          <span>Favoritos</span>
+          <span id="fav-count" style="background: var(--badge-bg); padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; font-weight: bold;">0</span>
+        </button>
+      </div>
+
+      <!-- Linha Inferior de Filtros de Categoria (Estações + Tempo) -->
+      <div class="filter-pills" id="category-filters">
+        <button onclick="filterCategory('todos')" class="pill active">
+          <i class="fa-solid fa-globe"></i> Todos
+        </button>
+        <button onclick="filterCategory('primavera')" class="pill">
+          <i class="fa-solid fa-seedling" style="color: #10b981;"></i> Primavera (春天)
+        </button>
+        <button onclick="filterCategory('verao')" class="pill">
+          <i class="fa-solid fa-sun" style="color: #f59e0b;"></i> Verão (夏天)
+        </button>
+        <button onclick="filterCategory('outono')" class="pill">
+          <i class="fa-solid fa-leaf" style="color: #f97316;"></i> Outono (秋天)
+        </button>
+        <button onclick="filterCategory('inverno')" class="pill">
+          <i class="fa-solid fa-snowflake" style="color: #0ea5e9;"></i> Inverno (冬天)
+        </button>
+        <button onclick="filterCategory('tempo')" class="pill">
+          <i class="fa-solid fa-clock" style="color: #6366f1;"></i> Tempo (时间)
+        </button>
+      </div>
+
+      <!-- CONTEÚDO PRINCIPAL (Troca conforme abas) -->
+      <main>
+        <!-- VISÃO 1: VOCABULÁRIO (CARDS) -->
+        <section id="view-vocab" class="view-section active">
+          <div id="cards-container" class="cards-grid">
+            <!-- Inserido dinamicamente via JS -->
+          </div>
+
+          <div id="no-results" style="display: none; text-align: center; padding: 40px; background: #fff; border-radius: 12px; border: 1px solid var(--border-color);">
+            <i class="fa-solid fa-search" style="font-size: 2.5rem; color: #ccc; margin-bottom: 12px;"></i>
+            <p style="color: var(--text-sub);">Nenhuma expressão encontrada para a busca realizada.</p>
+            <button onclick="resetFilters()" style="margin-top: 12px; background: none; border: none; color: var(--primary-red); font-weight: 600; cursor: pointer; text-decoration: underline;">Limpar filtros</button>
+          </div>
+        </section>
+
+        <!-- VISÃO 2: FLASHCARDS -->
+        <section id="view-flashcards" class="view-section">
+          <div class="flashcard-wrapper">
+            <div style="text-align: center; margin-bottom: 20px;">
+              <h2 style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 4px;">Prática com Flashcards</h2>
+              <p class="flashcard-counter">Ouça a pronúncia e clique no cartão para revelar a tradução</p>
+            </div>
+
+            <!-- Card Flip -->
+            <div class="flashcard-container" onclick="flipCard()">
+              <div id="flashcard-inner" class="flashcard">
+                <!-- Frente (Categoria + Hanzi & Pinyin) -->
+                <div class="card-face">
+                  <!-- Badge da Categoria com Pronúncia -->
+                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; background: #ffebee; border: 1px solid #ffcdd2; padding: 4px 12px; border-radius: 20px;">
+                    <span id="fc-season-badge" class="category-badge" style="color: var(--primary-red);"></span>
+                    <span id="fc-season-pinyin" class="pinyin" style="margin-bottom: 0; font-size: 0.85rem;"></span>
+                    <button onclick="event.stopPropagation(); speakCurrentSeason();" class="audio-btn" style="width: 24px; height: 24px; font-size: 0.75rem;" title="Ouvir pronúncia">
+                      <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                  </div>
+
+                  <!-- Hanzi da Expressão -->
+                  <div id="fc-hanzi" class="fc-hanzi"></div>
+
+                  <!-- Pinyin da Expressão -->
+                  <div id="fc-pinyin" class="fc-pinyin"></div>
+
+                  <!-- Botão Áudio Expressão (Frente) -->
+                  <button onclick="event.stopPropagation(); speakCurrentFc();" class="fc-audio-btn" style="width: auto; height: auto; border-radius: 20px; padding: 6px 16px; font-size: 0.85rem; display: flex; gap: 8px;">
+                    <i class="fa-solid fa-volume-high"></i> Ouvir Expressão
+                  </button>
+
+                  <span class="hint"><i class="fa-solid fa-rotate"></i> Clique para revelar a tradução</span>
+                </div>
+
+                <!-- Verso (Tradução e Áudio) -->
+                <div class="card-face card-back" style="background: var(--primary-red); color: white;">
+                  <span style="font-size: 0.8rem; text-transform: uppercase; color: #ffcdd2; margin-bottom: 8px;">Tradução em Português</span>
+                  <div id="fc-translation" class="fc-translation" style="color: white; margin-bottom: 20px;"></div>
+
+                  <div style="display: flex; gap: 10px;">
+                    <button onclick="event.stopPropagation(); speakCurrentFc();" class="nav-btn" style="background: rgba(255,255,255,0.2); color: white; border-color: rgba(255,255,255,0.4); font-size: 0.85rem;">
+                      <i class="fa-solid fa-volume-high"></i> Ouvir Expressão
+                    </button>
+                    <button onclick="event.stopPropagation(); speakCurrentSeason();" class="nav-btn" style="background: rgba(255,255,255,0.1); color: #ffebee; border-color: rgba(255,255,255,0.2); font-size: 0.85rem;">
+                      <i class="fa-solid fa-volume-high"></i> Ouvir Categoria
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controles de Navegação Flashcard -->
+            <div class="controls-nav">
+              <button onclick="prevFlashcard()" class="nav-btn">
+                <i class="fa-solid fa-arrow-left"></i> Anterior
+              </button>
+              <span id="fc-counter" class="flashcard-counter" style="margin-bottom: 0; align-self: center;">1 / 25</span>
+              <button onclick="nextFlashcard()" class="nav-btn primary">
+                Próximo <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISÃO 3: QUIZ & TREINO -->
+        <section id="view-quiz" class="view-section">
+          <div class="quiz-wrapper">
+            <div id="quiz-start-screen" class="quiz-card">
+              <div style="width: 60px; height: 60px; background: #ffebee; color: var(--primary-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 15px;">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <h2 style="font-size: 1.6rem; color: var(--text-main); margin-bottom: 10px;">Desafio de Mandarim: Estações e Tempo</h2>
+              <p style="color: var(--text-sub); font-size: 0.95rem; margin-bottom: 20px;">
+                Teste seus conhecimentos identificando as frases em Mandarim, Pinyin e suas traduções corretas.
+              </p>
+              <button onclick="startQuiz()" class="nav-btn primary" style="width: auto; display: inline-flex; padding: 12px 30px;">
+                <i class="fa-solid fa-play"></i> Iniciar Quiz
+              </button>
+            </div>
+
+            <div id="quiz-body" class="quiz-card" style="display: none;">
+              <!-- Progresso -->
+              <div class="quiz-header-info">
+                <span id="quiz-progress-text" style="color: var(--primary-red); font-weight: bold; text-transform: uppercase;">Pergunta 1 de 5</span>
+                <span id="quiz-score-text" class="score-badge">Pontuação: 0</span>
+              </div>
+
+              <!-- Pergunta -->
+              <div class="question-box">
+                <span id="quiz-category-tag" class="category-badge"></span>
+                <h3 id="quiz-question" class="question-target" style="margin-top: 15px; margin-bottom: 5px;"></h3>
+                <p id="quiz-subquestion" class="pinyin"></p>
+              </div>
+
+              <!-- Opções de Resposta -->
+              <div id="quiz-options" class="options-grid">
+                <!-- Gerado via JS -->
+              </div>
+
+              <!-- Feedback & Próxima -->
+              <div id="quiz-feedback" style="display: none; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-weight: 600;"></div>
+              <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="next-btn" style="width: 100%;">
+                Próxima Pergunta <i class="fa-solid fa-chevron-right" style="margin-left: 6px;"></i>
+              </button>
+            </div>
+
+            <div id="quiz-result-screen" class="quiz-card results-box">
+              <i class="fa-solid fa-trophy" style="font-size: 3rem; color: #ffc107; margin-bottom: 15px;"></i>
+              <h2>Quiz Concluído!</h2>
+              <p id="quiz-final-score"></p>
+              <button onclick="startQuiz()" class="nav-btn primary" style="width: auto; display: inline-flex; margin: 0 auto;">
+                <i class="fa-solid fa-rotate-right"></i> Tentar Novamente
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="background: #263238; color: #b0bec5; font-size: 0.8rem; padding: 24px 0; text-align: center; margin-top: 40px; border-top: 1px solid #37474f;">
+      <div class="container" style="padding-top: 0; padding-bottom: 0;">
+        <p style="margin-bottom: 6px;">© Mandarim Diário - Estações do Ano e Tempo</p>
+        <p style="color: #78909c;">Desenvolvido para estudo prático de Mandarim básico e frases do cotidiano.</p>
+      </div>
+    </footer>
+
+    <script src="js\tempo.js"></script>
+
+  </body>
+
+</html>

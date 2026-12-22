@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Hábitos e Rotina</title>
+    <!-- Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/rotina.css">
+  </head>
+
+  <body>
+
+    <!-- Cabeçalho Topo Padronizado -->
+    <header class="top-header">
+      <div class="header-container">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - Rotina Diária</p>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button class="header-btn active" id="btnVocab" onclick="switchView('vocab')"><i class="fas fa-book-open"></i> Vocabulário / Rotina</button>
+          <button class="header-btn" id="btnFlashcard" onclick="switchView('flashcards')"><i class="fas fa-layer-group"></i> Flashcards</button>
+          <button class="header-btn" id="btnQuiz" onclick="switchView('quiz')"><i class="fas fa-gamepad"></i> Quiz & Treino</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- ================= VISTA 1: VOCABULÁRIO ================= -->
+      <div id="viewVocab" class="view-section active">
+        <!-- Barra de Ferramentas e Busca -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar hanzi, pinyin ou tradução...">
+          </div>
+
+          <div class="controls">
+            <i class="fas fa-globe"></i>
+            <span>Velocidade:</span>
+            <div class="speed-options" id="speedOptions">
+              <span data-speed="0.5">0.5x</span>
+              <span data-speed="0.75">0.75x</span>
+              <span class="active" data-speed="1">1x Padrão</span>
+              <span data-speed="1.25">1.25x ⚡</span>
+            </div>
+          </div>
+
+          <button class="btn-star-filter" id="btnStarFilter">
+            <i class="fas fa-star" style="color: #ffc107;"></i> Favoritos <span id="starCount" style="background: #f0f0f0; padding: 2px 6px; border-radius: 10px; font-size: 0.75rem;">0</span>
+          </button>
+        </div>
+
+        <!-- Filtros por Categoria -->
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-category="todas"><i class="fas fa-globe"></i> Todos</button>
+          <button class="pill" data-category="manha"><i class="fas fa-sun"></i> Manhã</button>
+          <button class="pill" data-category="casa"><i class="fas fa-home"></i> Casa & Cuidados</button>
+          <button class="pill" data-category="trabalho"><i class="fas fa-briefcase"></i> Trabalho & Refeições</button>
+          <button class="pill" data-category="noite"><i class="fas fa-moon"></i> Lazer & Noite</button>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+          <!-- 1. Acordar -->
+          <div class="card" data-category="manha">
+            <div>
+              <div class="card-header"><span class="category-badge">Manhã</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">起床</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('起床')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">qǐ chuáng</div>
+                <div class="translation">Acordar (Levantar da cama)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Lavar o rosto -->
+          <div class="card" data-category="manha">
+            <div>
+              <div class="card-header"><span class="category-badge">Manhã</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">洗脸</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('洗脸')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xǐ liǎn</div>
+                <div class="translation">Lavar o rosto</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Tomar banho -->
+          <div class="card" data-category="casa">
+            <div>
+              <div class="card-header"><span class="category-badge">Casa</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">洗澡</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('洗澡')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xǐ zǎo</div>
+                <div class="translation">Tomar banho</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Vestir-se -->
+          <div class="card" data-category="manha">
+            <div>
+              <div class="card-header"><span class="category-badge">Manhã</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">穿衣服</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('穿衣服')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chuān yī fu</div>
+                <div class="translation">Vestir-se (Vestir roupa)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Tomar café da manhã -->
+          <div class="card" data-category="trabalho">
+            <div>
+              <div class="card-header"><span class="category-badge">Trabalho</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">吃早餐</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('吃早餐')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chī zǎo cān</div>
+                <div class="translation">Tomar café da manhã</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Beber café -->
+          <div class="card" data-category="trabalho">
+            <div>
+              <div class="card-header"><span class="category-badge">Trabalho</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">喝咖啡</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('喝咖啡')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hē kā fēi</div>
+                <div class="translation">Beber café</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Ir trabalhar -->
+          <div class="card" data-category="trabalho">
+            <div>
+              <div class="card-header"><span class="category-badge">Trabalho</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">去上班</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('去上班')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">qù shàng bān</div>
+                <div class="translation">Ir trabalhar / Ir para o trabalho</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Almoçar -->
+          <div class="card" data-category="trabalho">
+            <div>
+              <div class="card-header"><span class="category-badge">Trabalho</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">吃午餐</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('吃午餐')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chī wǔ cān</div>
+                <div class="translation">Almoçar (Fazer almoço)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Trabalhar -->
+          <div class="card" data-category="trabalho">
+            <div>
+              <div class="card-header"><span class="category-badge">Trabalho</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">工作</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('工作')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gōng zuò</div>
+                <div class="translation">Trabalhar</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10. Exercitar-se -->
+          <div class="card" data-category="casa">
+            <div>
+              <div class="card-header"><span class="category-badge">Casa</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">运动</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('运动')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yùn dòng</div>
+                <div class="translation">Exercitar-se / Praticar exercícios</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11. Cozinhar -->
+          <div class="card" data-category="casa">
+            <div>
+              <div class="card-header"><span class="category-badge">Casa</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">做饭</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('做饭')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zuò fàn</div>
+                <div class="translation">Cozinhar</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12. Jantar -->
+          <div class="card" data-category="noite">
+            <div>
+              <div class="card-header"><span class="category-badge">Noite</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">吃晚餐</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('吃晚餐')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chī wǎn cān</div>
+                <div class="translation">Jantar (Tomar jantar)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 13. Assistir YouTube -->
+          <div class="card" data-category="noite">
+            <div>
+              <div class="card-header"><span class="category-badge">Noite</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">看 YouTube</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('看 YouTube')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">kàn YouTube</div>
+                <div class="translation">Assistir YouTube / Vídeos</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 14. Comer petiscos -->
+          <div class="card" data-category="noite">
+            <div>
+              <div class="card-header"><span class="category-badge">Noite</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">吃零食</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('吃零食')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chī líng shí</div>
+                <div class="translation">Comer petiscos / Lanches</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 15. Ler livros -->
+          <div class="card" data-category="noite">
+            <div>
+              <div class="card-header"><span class="category-badge">Noite</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">看书</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('看书')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">kàn shū</div>
+                <div class="translation">Ler livros</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 16. Dormir -->
+          <div class="card" data-category="noite">
+            <div>
+              <div class="card-header"><span class="category-badge">Noite</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">睡觉</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('睡觉')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shuì jiào</div>
+                <div class="translation">Dormir</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VISTA 2: FLASHCARDS ================= -->
+      <div id="viewFlashcards" class="view-section">
+        <div class="flashcard-wrapper">
+          <div class="flashcard-counter" id="cardCounter">Cartão 1 de 16</div>
+
+          <div class="flashcard-container" onclick="flipCard()">
+            <div class="flashcard" id="flashcardElement">
+              <div class="card-face card-front">
+                <div class="fc-hanzi" id="frontHanzi">起床</div>
+                <button class="fc-audio-btn" onclick="event.stopPropagation(); speakText(vocabulary[currentFCIndex].hanzi);" title="Ouvir áudio">
+                  <i class="fas fa-volume-up"></i>
+                </button>
+                <span class="hint"><i class="fas fa-sync-alt"></i> Clique no cartão para ver a tradução</span>
+              </div>
+              <div class="card-face card-back">
+                <div class="fc-pinyin" id="backPinyin">qǐ chuáng</div>
+                <div class="fc-translation" id="backTranslation">Acordar</div>
+                <span class="hint"><i class="fas fa-sync-alt"></i> Clique para voltar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-nav">
+            <button class="nav-btn" onclick="prevCard()"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="nav-btn primary" onclick="nextCard()">Seguinte <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VISTA 3: QUIZ & TREINO ================= -->
+      <div id="viewQuiz" class="view-section">
+        <div class="quiz-wrapper">
+          <div class="quiz-card" id="quizCardBox">
+            <div class="quiz-header-info">
+              <span id="questionCounter">Pergunta 1 de 10</span>
+              <div class="score-badge">Pontuação: <span id="currentScore">0</span></div>
+            </div>
+
+            <div class="question-box">
+              <div class="question-title">Qual é a tradução correta para:</div>
+              <div class="question-target" id="targetHanzi">起床</div>
+              <button class="quiz-audio-btn" onclick="speakText(currentQuizQuestions[currentQuizIndex].hanzi)" title="Ouvir pronúncia"><i class="fas fa-volume-up"></i></button>
+            </div>
+
+            <div class="options-grid" id="optionsGrid"></div>
+
+            <button class="next-btn" id="nextBtn" onclick="nextQuizQuestion()">Seguinte <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="quiz-card results-box" id="resultsBox">
+            <h2><i class="fas fa-trophy" style="color: #ffc107;"></i> Quiz Concluído!</h2>
+            <p id="finalScoreText">Acertou 0 de 10 perguntas.</p>
+            <button class="next-btn" style="display: inline-block;" onclick="initQuiz()"><i class="fas fa-redo"></i> Recomeçar Quiz</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Script de controle padronizado (Pode apontar para um arquivo js separado ou o script abaixo) -->
+    <script src="js/rotina.js"></script>
+  </body>
+
+</html>

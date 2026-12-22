@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK 1 - Preparatório Completo e Exercícios | Mandarin Diário</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font Inter & Noto Serif SC -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/exercicios.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              hanzi: ['"Noto Serif SC"', 'serif'],
+            },
+            colors: {
+              brand: {
+                50: '#fff1f2',
+                100: '#ffe4e6',
+                500: '#f43f5e',
+                600: '#e11d48',
+                700: '#be123c',
+                800: '#9f1239',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+  </head>
+
+  <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header Navbar Padronizado -->
+    <header class="bg-gradient-to-r from-red-600 to-red-700 text-white shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center space-x-3">
+          <a href="#" class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-yellow-400 text-red-700 font-bold flex items-center justify-center text-xl shadow-inner font-hanzi">
+              漢
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-bold leading-tight">Mandarin Diário</h1>
+              <p class="text-xs text-red-100">HSK 1 Master - Banco Unificado e Completo</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Global Controls & Score -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-4 w-full sm:w-auto justify-between sm:justify-end">
+          <div class="flex items-center bg-red-800/40 p-0.5 rounded-lg border border-red-500/30 text-xs font-semibold text-white">
+            <span class="px-1.5 text-red-100 hidden md:inline flex items-center gap-1">
+              <i class="fa-solid fa-gauge-high"></i> Vel
+            </span>
+            <button onclick="setSpeed(0.5)" id="speed-btn-0.5" class="speed-btn px-2 py-1 rounded-md transition-all text-red-100 hover:text-white">0.5x</button>
+            <button onclick="setSpeed(0.75)" id="speed-btn-0.75" class="speed-btn px-2 py-1 rounded-md transition-all text-red-100 hover:text-white">0.75x</button>
+            <button onclick="setSpeed(1.0)" id="speed-btn-1.0" class="speed-btn px-2 py-1 rounded-md transition-all bg-white text-red-700 shadow-sm font-bold">1x</button>
+            <button onclick="setSpeed(1.25)" id="speed-btn-1.25" class="speed-btn px-2 py-1 rounded-md transition-all text-red-100 hover:text-white">1.25x</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="toggle-pinyin-btn" onclick="togglePinyin()" class="px-2.5 py-1 rounded-lg bg-white text-red-700 text-xs font-semibold shadow-sm transition-all flex items-center gap-1">
+              <i class="fa-solid fa-eye"></i> Pinyin: <span id="pinyin-status">ON</span>
+            </button>
+            <button id="toggle-trans-btn" onclick="toggleTrans()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-1">
+              <i class="fa-solid fa-language"></i> Tradução: <span id="trans-status">ON</span>
+            </button>
+            <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-2.5 py-1 rounded-lg text-xs font-bold flex items-center space-x-1 shadow-sm">
+              <i class="fa-solid fa-trophy text-amber-500"></i>
+              <span><span id="global-score">0</span> pts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- Navigation Tabs -->
+      <div class="flex overflow-x-auto gap-2 mb-6 border-b border-slate-200 pb-3 no-scrollbar">
+        <button onclick="switchTab('l1')" id="tab-l1" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm transition-all flex items-center space-x-1.5 bg-brand-600 text-white shadow-sm">
+          <i class="fa-solid fa-headphones"></i>
+          <span>Listening P1 (22)</span>
+        </button>
+        <button onclick="switchTab('l2')" id="tab-l2" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm transition-all flex items-center space-x-1.5 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          <i class="fa-solid fa-comments"></i>
+          <span>Listening P2 (27)</span>
+        </button>
+        <button onclick="switchTab('r1')" id="tab-r1" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm transition-all flex items-center space-x-1.5 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          <i class="fa-solid fa-check-double"></i>
+          <span>Reading P1 (22)</span>
+        </button>
+        <button onclick="switchTab('r2')" id="tab-r2" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm transition-all flex items-center space-x-1.5 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          <i class="fa-solid fa-link"></i>
+          <span>Reading P2 (22)</span>
+        </button>
+        <button onclick="switchTab('r3')" id="tab-r3" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm transition-all flex items-center space-x-1.5 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Reading P3 (22)</span>
+        </button>
+        <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm transition-all flex items-center space-x-1.5 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          <i class="fa-solid fa-book"></i>
+          <span>Vocabulário</span>
+        </button>
+        <button onclick="switchTab('exam')" id="tab-exam" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm transition-all flex items-center space-x-1.5 bg-amber-500 text-white hover:bg-amber-600 shadow-sm">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Simulado Prova</span>
+        </button>
+      </div>
+
+      <section id="sec-l1" class="tab-content active space-y-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-headphones text-brand-600"></i> Listening - Parte 1: Verdadeiro ou Falso
+          </h2>
+          <p class="text-slate-500 text-xs mt-1">Ouça o áudio pronunciado em chinês e julgue se o ícone/conceito corresponde ao que foi falado.</p>
+        </div>
+        <div id="l1-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <section id="sec-l2" class="tab-content space-y-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-comments text-brand-600"></i> Listening - Parte 2: Múltipla Escolha / Diálogos
+          </h2>
+          <p class="text-slate-500 text-xs mt-1">Ouça a frase ou diálogo em chinês e escolha a alternativa correta.</p>
+        </div>
+        <div id="l2-container" class="space-y-4"></div>
+      </section>
+
+      <section id="sec-r1" class="tab-content space-y-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-check-double text-brand-600"></i> Reading - Parte 1: Verdadeiro ou Falso
+          </h2>
+          <p class="text-slate-500 text-xs mt-1">Leia os caracteres Hanzi e verifique se correspondem à imagem/conceito.</p>
+        </div>
+        <div id="r1-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <section id="sec-r2" class="tab-content space-y-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-link text-brand-600"></i> Reading - Parte 2: Associação de Frases
+          </h2>
+          <p class="text-slate-500 text-xs mt-1">Leia a frase em chinês e selecione a tradução ou resposta correta.</p>
+        </div>
+        <div id="r2-container" class="space-y-4"></div>
+      </section>
+
+      <section id="sec-r3" class="tab-content space-y-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square text-brand-600"></i> Reading - Parte 3: Preencher Lacunas
+          </h2>
+          <p class="text-slate-500 text-xs mt-1">Escolha a palavra adequada do vocabulário HSK 1 para completar a frase.</p>
+        </div>
+        <div id="r3-container" class="space-y-4"></div>
+      </section>
+
+      <section id="sec-vocab" class="tab-content space-y-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-book text-brand-600"></i> Vocabulário HSK 1
+            </h2>
+            <p class="text-slate-500 text-xs mt-1">Lista completa de estudo com áudio pronunciado em mandarim.</p>
+          </div>
+          <input type="text" id="vocab-search" oninput="searchVocab()" placeholder="Buscar palavras..." class="w-full sm:w-64 px-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+        </div>
+        <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+      </section>
+
+      <section id="sec-exam" class="tab-content space-y-6">
+        <div id="exam-start-card" class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center max-w-xl mx-auto my-6 space-y-4">
+          <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto text-2xl font-bold">
+            <i class="fa-solid fa-stopwatch"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900">Simulado do Exame HSK 1</h2>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            O simulado sorteia <strong>20 questões aleatórias e balanceadas</strong> do banco geral unificado. Possui cronômetro de 15 minutos e relatório de resultado.
+          </p>
+          <button onclick="startExam()" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl shadow transition-all text-sm">
+            Iniciar Simulado Agora
+          </button>
+        </div>
+
+        <div id="exam-active-card" class="hidden space-y-6">
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex justify-between items-center sticky top-20 z-40">
+            <div class="font-semibold text-xs text-slate-700">
+              Questão <span id="exam-current-idx">1</span> de <span id="exam-total-count">20</span>
+            </div>
+            <div class="text-xs bg-amber-50 text-amber-700 font-medium px-3 py-1 rounded-full border border-amber-200 flex items-center gap-1.5">
+              <i class="fa-regular fa-clock"></i> Tempo: <span id="exam-timer">15:00</span>
+            </div>
+          </div>
+          <div id="exam-question-box" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6"></div>
+          <div class="flex justify-between items-center pt-2">
+            <button id="exam-prev-btn" onclick="prevExamQuestion()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium text-xs rounded-xl transition-all">Anterior</button>
+            <button id="exam-next-btn" onclick="nextExamQuestion()" class="px-6 py-2 bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs rounded-xl transition-all shadow">Próxima</button>
+          </div>
+        </div>
+
+        <div id="exam-result-card" class="hidden bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center max-w-xl mx-auto space-y-6">
+          <div id="exam-result-badge" class="w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl font-bold"></div>
+          <div>
+            <h2 id="exam-result-title" class="text-2xl font-bold text-slate-900"></h2>
+            <p id="exam-result-sub" class="text-slate-500 text-xs mt-1"></p>
+          </div>
+          <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl">
+            <div class="p-3 bg-white rounded-lg border border-slate-100 shadow-sm">
+              <div class="text-xs text-slate-400 font-medium">Pontuação</div>
+              <div id="exam-score-percent" class="text-2xl font-bold text-slate-800 mt-1">0%</div>
+            </div>
+            <div class="p-3 bg-white rounded-lg border border-slate-100 shadow-sm">
+              <div class="text-xs text-slate-400 font-medium">Acertos</div>
+              <div id="exam-score-count" class="text-2xl font-bold text-slate-800 mt-1">0 / 20</div>
+            </div>
+          </div>
+          <button onclick="startExam()" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-xl text-sm transition-all shadow">
+            Refazer Simulado
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-500">
+      <div class="max-w-7xl mx-auto px-4 space-y-1">
+        <p>Mandarin Diário - Preparatório Unificado HSK 1 com Áudio Sintetizado.</p>
+        <p class="text-slate-400">Conteúdo baseado no programa oficial do exame HSK (Hanban / Chinese Testing International).</p>
+      </div>
+    </footer>
+    <script src="js/exercicios.js"></script>
+  </body>
+
+</html>

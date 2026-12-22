@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mandarim Diário - Portal de Estudos</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/index.css"> 
+</head>
+<body>
+
+    <!-- Cabeçalho Topo Padronizado -->
+    <header class="top-header">
+        <div class="header-container">
+            <a href="index.html" class="header-brand">
+                <div class="logo-icon chinese-text">漢</div>
+                <div class="brand-text">
+                    <h1>Mandarim Diário</h1>
+                    <p>Trilha Progressiva de Estudos • Do Zero ao Avançado</p>
+                </div>
+            </a>
+
+            <div class="header-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Buscar aula, fase ou arquivo..." oninput="filterModules()">
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- Painel de Boas-Vindas -->
+        <section class="hero-panel">
+            <div>
+                <h2>Central de Estudos de Mandarim</h2>
+                <p>Todos os módulos organizados na ordem ideal de aprendizagem, divididos em 7 fases progressivas mais ferramentas de apoio, simulados e mapas mentais.</p>
+            </div>
+        </section>
+
+        <!-- Barra de Filtros por Fase -->
+        <nav class="filter-bar" aria-label="Filtrar por fase">
+            <button class="filter-btn active" data-topic="all" onclick="selectTopic('all', this)">
+                <i class="fas fa-th-large"></i> Toda a Trilha 
+            </button>
+            <button class="filter-btn" data-topic="fase1" onclick="selectTopic('fase1', this)">
+                <i class="fas fa-volume-up"></i> Fase 1: Sons 
+            </button>
+            <button class="filter-btn" data-topic="fase2" onclick="selectTopic('fase2', this)">
+                <i class="fas fa-project-diagram"></i> Fase 2: Estrutura 
+            </button>
+            <button class="filter-btn" data-topic="fase3" onclick="selectTopic('fase3', this)">
+                <i class="fas fa-pen-nib"></i> Fase 3: Ideogramas
+            </button>
+            <button class="filter-btn" data-topic="fase4" onclick="selectTopic('fase4', this)">
+                <i class="fas fa-book-open"></i> Fase 4: Frases &amp; Rotina 
+            </button>
+           
+            <button class="filter-btn" data-topic="fase6" onclick="selectTopic('fase6', this)">
+                <i class="fas fa-briefcase"></i> Fase 6: Trabalho &amp; Fala
+            </button>
+         
+            <button class="filter-btn" data-topic="apoio" onclick="selectTopic('apoio', this)">
+                <i class="fas fa-tools"></i> Apoio &amp; Imersão
+            </button>
+           
+        </nav>
+
+        <!-- FASE 1: FUNDAMENTOS DE SOM E PRIMEIRAS INTERAÇÕES (5 arquivos) -->
+        <section class="topic-section" data-topic="fase1" style="--accent:#0284c7; --accent-soft:#f0f9ff;">
+            <div class="topic-header">
+                <div class="topic-icon" style="background:#0284c7;"><i class="fas fa-volume-up"></i></div>
+                <div class="topic-title-wrap">
+                    <h3>Fase 1: Fundamentos de Som e Primeiras Interações</h3>
+                    <p>Base fonética do Pinyin, domínio dos tons e primeiros recursos para iniciar diálogos</p>
+                </div>
+                <span class="topic-count">5 arquivos</span>
+            </div>
+
+            <div class="cards-grid">
+                <a href="consoantes.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">声母</span> 
+                        </div>
+                        <h4>Consoantes</h4>
+                        <p>Consoantes iniciais do Pinyin e articulação sonora.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="vogais.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">韵母</span> 
+                        </div>
+                        <h4>Vogais e Finais</h4>
+                        <p>Finais vocálicas do Pinyin e combinações sonoras.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+				 <a href="apresentacao_sons.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">韵母</span> 
+                        </div>
+                        <h4>Apresentando as Famílias de Sons Iniciais</h4>
+                        <p>Mapa interativo das consoantes iniciais (Shēngmǔ) e semivogais do Pinyin.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="flashcards-tons.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">声调</span> 
+                        </div>
+                        <h4>Flashcards de Tons</h4>
+                        <p>Prática de reconhecimento e memorização dos tons.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="tone_practice.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">练调</span> 
+                        </div>
+                        <h4>Prática de Tons</h4>
+                        <p>Treino auditivo e de pronúncia dos tons do mandarim.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="comunicacao.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">沟通</span> 
+                        </div>
+                        <h4>Comunicação</h4>
+                        <p>Interação, diálogo e recursos de comunicação.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- FASE 2: ESTRUTURA DA LÍNGUA E SOBREVIVÊNCIA IMEDIATA (6 arquivos) -->
+        <section class="topic-section" data-topic="fase2" style="--accent:#c1121f; --accent-soft:#fef2f2;">
+            <div class="topic-header">
+                <div class="topic-icon" style="background:#c1121f;"><i class="fas fa-project-diagram"></i></div>
+                <div class="topic-title-wrap">
+                    <h3>Fase 2: Estrutura da Língua e Sobrevivência Imediata</h3>
+                    <p>Como o mandarim organiza frases, nomes, pronomes e primeiras expressões práticas</p>
+                </div>
+                <span class="topic-count">6 arquivos</span>
+            </div>
+
+            <div class="cards-grid">
+                <a href="classe.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">词类</span> 
+                        </div>
+                        <h4>Classes Gramaticais</h4>
+                        <p>Classificação das palavras e categorias gramaticais.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="estrutura-frases.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">句式</span> 
+                        </div>
+                        <h4>Estrutura de Frases</h4>
+                        <p>Construção e ordem sintática das orações.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="substantivo.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">名词</span> 
+                        </div>
+                        <h4>Substantivos</h4>
+                        <p>Nomes, categorias e uso de substantivos em mandarim.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="pronomes.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">代词</span> 
+                        </div>
+                        <h4>Pronomes</h4>
+                        <p>Pronomes pessoais, demonstrativos, possessivos e interrogativos.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="frases-do-dia-a-dia.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">常用句</span> 
+                        </div>
+                        <h4>Frases do Dia a Dia</h4>
+                        <p>Frases práticas para conversação diária.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="frases-cotidiano.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">日常句</span> 
+                        </div>
+                        <h4>Frases do Cotidiano</h4>
+                        <p>Frases práticas e frequentes para situações cotidianas.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- FASE 3: INTRODUÇÃO AOS IDEOGRAMAS E VOCABULÁRIO NUCLEAR (7 arquivos) -->
+        <section class="topic-section" data-topic="fase3" style="--accent:#d97706; --accent-soft:#fffbeb;">
+            <div class="topic-header">
+                <div class="topic-icon" style="background:#d97706;"><i class="fas fa-pen-nib"></i></div>
+                <div class="topic-title-wrap">
+                    <h3>Fase 3: Introdução aos Ideogramas (Hànzì) e Vocabulário Nuclear</h3>
+                    <p>Radicais, estrutura visual, memorização e vocabulário básico para apresentações</p>
+                </div>
+                <span class="topic-count">7 arquivos</span>
+            </div>
+
+            <div class="cards-grid">
+                <a href="radical.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">部首</span> 
+                        </div>
+                        <h4>Radical</h4>
+                        <p>Referência de radicais fundamentais dos caracteres chineses.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="radicais-animados.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">部首动画</span> 
+                        </div>
+                        <h4>Radicais Animados</h4>
+                        <p>Visualização animada dos radicais e suas funções.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="estrutura_caracter.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">字构</span> 
+                        </div>
+                        <h4>Estrutura do Caractere</h4>
+                        <p>Composição, proporção e organização interna dos hànzì.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="mnemonicos_animados.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">联想</span> 
+                        </div>
+                        <h4>Mnemônicos Animados</h4>
+                        <p>Associações visuais animadas para memorizar caracteres.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="familia.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">家人</span> 
+                        </div>
+                        <h4>Família</h4>
+                        <p>Vocabulário de parentesco e relações familiares.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="paises.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">国家</span> 
+                        </div>
+                        <h4>Países</h4>
+                        <p>Nomes de países, nacionalidades e idiomas.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="tempo.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">时间</span> 
+                        </div>
+                        <h4>Tempo</h4>
+                        <p>Expressões de tempo, períodos e referências temporais.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- FASE 4: CONSTRUÇÃO DE FRASES COMPLETAS E ROTINA (6 arquivos) -->
+        <section class="topic-section" data-topic="fase4" style="--accent:#16a34a; --accent-soft:#f0fdf4;">
+            <div class="topic-header">
+                <div class="topic-icon" style="background:#16a34a;"><i class="fas fa-book-open"></i></div>
+                <div class="topic-title-wrap">
+                    <h3>Fase 4: Construção de Frases Completas e Rotina</h3>
+                    <p>Classificadores, adjetivos, descrição do dia a dia e expansão rápida de vocabulário</p>
+                </div>
+                <span class="topic-count">6 arquivos</span>
+            </div>
+
+            <div class="cards-grid">
+                <a href="classificador.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">量词</span> 
+                        </div>
+                        <h4>Classificadores</h4>
+                        <p>Palavras de medida para contagem e referência.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="adjetivos.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">形容词</span> 
+                        </div>
+                        <h4>Adjetivos</h4>
+                        <p>Uso e gradação de adjetivos em mandarim.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="rotina.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">作息</span> 
+                        </div>
+                        <h4>Rotina</h4>
+                        <p>Atividades diárias, horários e hábitos cotidianos.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="saladeaula.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">教室</span> 
+                        </div>
+                        <h4>Sala de Aula</h4>
+                        <p>Expressões e vocabulário do ambiente escolar.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="300-palavras.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">三百词</span> 
+                        </div>
+                        <h4>300 Palavras</h4>
+                        <p>Lista essencial de vocabulário frequente em mandarim.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="opostos.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">反义</span> 
+                        </div>
+                        <h4>Opostos</h4>
+                        <p>Pares de palavras com sentidos opostos.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+            </div>
+        </section>
+ 
+
+        <!-- FASE 6: AMBIENTE PROFISSIONAL E REFINAMENTO DA FALA (6 arquivos) -->
+        <section class="topic-section" data-topic="fase6" style="--accent:#0f766e; --accent-soft:#f0fdfa;">
+            <div class="topic-header">
+                <div class="topic-icon" style="background:#0f766e;"><i class="fas fa-briefcase"></i></div>
+                <div class="topic-title-wrap">
+                    <h3>Fase 6: Ambiente Profissional e Refinamento da Fala</h3>
+                    <p>Vocabulário corporativo, níveis de formalidade, ênfase e fala natural</p>
+                </div>
+                <span class="topic-count">6 arquivos</span>
+            </div>
+
+            <div class="cards-grid">
+                <a href="profissao.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">职业</span> 
+                        </div>
+                        <h4>Profissão</h4>
+                        <p>Nomes de profissões, áreas de atuação e cargos.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="apresentacao_trabalho.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">职场</span> 
+                        </div>
+                        <h4>Apresentação no Trabalho</h4>
+                        <p>Vocabulário e falas para ambiente profissional.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="deslocamento.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">移位</span> 
+                        </div>
+                        <h4>Deslocamento</h4>
+                        <p>Deslocamento de termos para ênfase ou topicalização.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="expressoes_niveis_diferentes.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">表达</span> 
+                        </div>
+                        <h4>Expressões em Níveis Diferentes</h4>
+                        <p>Variações de registro e formalidade nas expressões.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="expressoes-fortes.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">强烈</span> 
+                        </div>
+                        <h4>Expressões Fortes</h4>
+                        <p>Expressões enfáticas ou de maior intensidade.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="contracoes.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">合音</span> 
+                        </div>
+                        <h4>Contrações</h4>
+                        <p>Formas contraídas e junções sonoras na fala.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+            </div>
+        </section>
+
+         
+        <!-- FERRAMENTAS DE APOIO & IMERSÃO (Use em paralelo) -->
+        <section class="topic-section" data-topic="apoio" style="--accent:#475569; --accent-soft:#f8fafc;">
+            <div class="topic-header">
+                <div class="topic-icon" style="background:#475569;"><i class="fas fa-tools"></i></div>
+                <div class="topic-title-wrap">
+                    <h3>Ferramentas de Apoio &amp; Imersão (Uso Contínuo)</h3>
+                    <p>Consulta rápida, revisão prática e rotina audiovisual para usar em paralelo com todas as fases</p>
+                </div>
+                <span class="topic-count">3 arquivos</span>
+            </div>
+
+            <div class="cards-grid">
+                <a href="dicionario.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">词典</span> 
+                        </div>
+                        <h4>Dicionário</h4>
+                        <p>Consulta rápida de termos, caracteres e significados.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="exercicios.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">练习</span> 
+                        </div>
+                        <h4>Exercícios</h4>
+                        <p>Atividades práticas para fixação do conteúdo.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+
+                <a href="guia_estudo_netflix_youtube.html" class="module-card">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-hanzi-badge chinese-text">影音</span> 
+                        </div>
+                        <h4>Guia Netflix, YouTube &amp; Language Reactor</h4>
+                        <p>Configuração, rotina de escuta, canais e séries para iniciantes.</p>
+                    </div>
+                    <div class="card-footer"><span>Abrir página</span><i class="fas fa-arrow-right"></i></div>
+                </a>
+            </div>
+        </section>
+  
+        <!-- Estado vazio da busca -->
+        <div class="empty-state" id="emptyState">
+            <i class="fas fa-search" style="font-size: 2rem; color: #94a3b8; margin-bottom: 10px;"></i>
+            <h4>Nenhum arquivo encontrado</h4>
+            <p>Tente buscar por outro termo ou nome de arquivo.</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <strong>Mandarim Diário</strong> • Plataforma de Estudo de Chinês
+    </footer>
+    <script src="js/index.js"></script> 
+
+</body>
+</html>

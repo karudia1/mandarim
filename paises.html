@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Países Completos</title>
+    <!-- Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+ 
+    <link rel="stylesheet" href="css/paises.css"> 
+  </head>
+
+  <body>
+
+    <!-- Cabeçalho Topo Padronizado -->
+    <header class="top-header">
+      <div class="header-container">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - Países</p>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button class="header-btn active" id="btnVocab" onclick="switchView('vocab')"><i class="fas fa-book-open"></i> Vocabulário</button>
+          <button class="header-btn" id="btnFlashcard" onclick="switchView('flashcards')"><i class="fas fa-layer-group"></i> Flashcards</button>
+          <button class="header-btn" id="btnQuiz" onclick="switchView('quiz')"><i class="fas fa-gamepad"></i> Quiz & Treino</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- ================= VISTA 1: VOCABULÁRIO ================= -->
+      <div id="viewVocab" class="view-section active">
+        <!-- Barra de Ferramentas e Busca -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar hanzi, pinyin, país ou significado...">
+          </div>
+
+          <div class="controls">
+            <i class="fas fa-globe"></i>
+            <span>Velocidade:</span>
+            <div class="speed-options" id="speedOptions">
+              <span data-speed="0.5">0.5x</span>
+              <span data-speed="0.75">0.75x</span>
+              <span class="active" data-speed="1">1x Padrão</span>
+              <span data-speed="1.25">1.25x ⚡</span>
+            </div>
+          </div>
+
+          <button class="btn-star-filter" id="btnStarFilter">
+            <i class="fas fa-star" style="color: #ffc107;"></i> Favoritos <span id="starCount" style="background: #f0f0f0; padding: 2px 6px; border-radius: 10px; font-size: 0.75rem;">0</span>
+          </button>
+        </div>
+
+        <!-- Filtros por Continente -->
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-category="todas"><i class="fas fa-globe"></i> Todos (100)</button>
+          <button class="pill" data-category="asia"><i class="fas fa-globe-asia"></i> Ásia</button>
+          <button class="pill" data-category="europa"><i class="fas fa-globe-europe"></i> Europa</button>
+          <button class="pill" data-category="africa"><i class="fas fa-globe-africa"></i> África</button>
+          <button class="pill" data-category="americanorte"><i class="fas fa-globe-americas"></i> América do Norte</button>
+          <button class="pill" data-category="americasul"><i class="fas fa-globe-americas"></i> América do Sul</button>
+          <button class="pill" data-category="oceania"><i class="fas fa-water"></i> Oceania</button>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+          <!-- Renderizado via Javascript para alta performance e sincronização total -->
+        </div>
+      </div>
+
+      <!-- ================= VISTA 2: FLASHCARDS ================= -->
+      <div id="viewFlashcards" class="view-section">
+        <div class="flashcard-wrapper">
+          <div class="flashcard-counter" id="cardCounter">Cartão 1 de 100</div>
+
+          <div class="flashcard-container" onclick="flipCard()">
+            <div class="flashcard" id="flashcardElement">
+              <div class="card-face card-front">
+                <div class="fc-hanzi" id="frontHanzi">中国</div>
+                <button class="fc-audio-btn" onclick="event.stopPropagation(); speakText(vocabulary[currentFCIndex].hanzi);" title="Ouvir áudio">
+                  <i class="fas fa-volume-up"></i>
+                </button>
+                <span class="hint"><i class="fas fa-sync-alt"></i> Clique no cartão para ver a tradução</span>
+              </div>
+              <div class="card-face card-back">
+                <div class="fc-pinyin" id="backPinyin">Zhōngguó</div>
+                <div class="fc-translation" id="backTranslation">China</div>
+                <div class="fc-etymology" id="backEtymology">中 (meio) + 国 (país) - "Reino do Meio"</div>
+                <span class="hint"><i class="fas fa-sync-alt"></i> Clique para voltar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-nav">
+            <button class="nav-btn" onclick="prevCard()"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="nav-btn primary" onclick="nextCard()">Seguinte <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VISTA 3: QUIZ & TREINO ================= -->
+      <div id="viewQuiz" class="view-section">
+        <div class="quiz-wrapper">
+          <div class="quiz-card" id="quizCardBox">
+            <div class="quiz-header-info">
+              <span id="questionCounter">Pergunta 1 de 10</span>
+              <div class="score-badge">Pontuação: <span id="currentScore">0</span></div>
+            </div>
+
+            <div class="question-box">
+              <div class="question-title">Qual é a tradução correta para:</div>
+              <div class="question-target" id="targetHanzi">中国</div>
+              <button class="quiz-audio-btn" onclick="speakText(currentQuizQuestions[currentQuizIndex].hanzi)" title="Ouvir pronúncia"><i class="fas fa-volume-up"></i></button>
+            </div>
+
+            <div class="options-grid" id="optionsGrid"></div>
+
+            <button class="next-btn" id="nextBtn" onclick="nextQuizQuestion()">Seguinte <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="quiz-card results-box" id="resultsBox">
+            <h2><i class="fas fa-trophy" style="color: #ffc107;"></i> Quiz Concluído!</h2>
+            <p id="finalScoreText">Acertou 0 de 10 perguntas.</p>
+            <button class="next-btn" style="display: inline-block;" onclick="initQuiz()"><i class="fas fa-redo"></i> Recomeçar Quiz</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+ 
+	<script src="js/paises.js"></script>
+  </body>
+
+</html>

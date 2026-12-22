@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full bg-slate-50">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprenda Mandarim: Frases Essenciais do Dia a Dia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter para Pinyin/Português e Noto Serif SC para Hanzi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css\frases-do-dia-a-dia.css">
+  </head>
+
+  <body class="h-full flex flex-col text-slate-800 antialiased selection:bg-red-500 selection:text-white">
+
+    <!-- Header Navbar Padronizado -->
+    <header class="top-header">
+      <div class="header-content">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon font-hanzi">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - Frases Essenciais do Dia a Dia</p>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button onclick="switchTab('dictionary')" id="tab-dictionary" class="header-btn active">
+            <i class="fa-solid fa-book-open"></i> Frases (<span id="totalPhrasesCount">0</span>)
+          </button>
+          <button onclick="switchTab('flashcards')" id="tab-flashcards" class="header-btn">
+            <i class="fa-solid fa-layer-group"></i> Flashcards
+          </button>
+          <button onclick="switchTab('quiz')" id="tab-quiz" class="header-btn">
+            <i class="fa-solid fa-gamepad"></i> Quiz & Treino
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- Controls Bar: Search, Audio Speed, Favorites Toggle -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6 flex flex-col md:flex-row gap-4 justify-between items-center">
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Buscar hanzi, pinyin ou português..." class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all font-medium">
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between w-full md:w-auto gap-3">
+          <!-- Audio Speed Selector -->
+          <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <span class="text-xs font-semibold text-slate-500 px-2 flex items-center gap-1">
+              <i class="fa-solid fa-gauge-high"></i> Velocidade:
+            </span>
+            <button onclick="setSpeechRate(0.5)" id="rate-05" class="rate-btn px-2.5 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-800 transition flex items-center gap-1">
+              0.5x
+            </button>
+            <button onclick="setSpeechRate(0.75)" id="rate-075" class="rate-btn px-2.5 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-800 transition">
+              0.75x
+            </button>
+            <button onclick="setSpeechRate(1.0)" id="rate-10" class="rate-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition">
+              1x Padrão
+            </button>
+            <button onclick="setSpeechRate(1.25)" id="rate-125" class="rate-btn px-2.5 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-800 transition flex items-center gap-1">
+              1.25x <i class="fa-solid fa-bolt"></i>
+            </button>
+          </div>
+
+          <!-- Favorites Filter Toggle -->
+          <button onclick="toggleFavoritesFilter()" id="favoritesToggleBtn" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-sm font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-star text-amber-400" id="favToggleIcon"></i>
+            <span id="favToggleText">Todos</span>
+            <span id="favCount" class="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 1: DICTIONARY / PHRASE LIST VIEW -->
+      <section id="view-dictionary" class="space-y-6">
+        <!-- Category Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="categoriesContainer">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- Phrases Grid -->
+        <div id="phrasesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+          <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-3"></i>
+          <h3 class="text-lg font-semibold text-slate-600">Nenhuma frase encontrada</h3>
+          <p class="text-sm text-slate-400">Tente ajustar seus termos de pesquisa ou alterar o filtro de categoria.</p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FLASHCARDS VIEW -->
+      <section id="view-flashcards" class="hidden flex flex-col items-center justify-center py-4">
+        <div class="w-full max-w-lg">
+
+          <!-- Progress & Category Indicator -->
+          <div class="flex justify-between items-center mb-4 px-2">
+            <span id="flashcardCategory" class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-100">
+              Categoria
+            </span>
+            <span id="flashcardCounter" class="text-xs font-semibold text-slate-500">
+              Card 1 de 1
+            </span>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div onclick="flipCard()" class="perspective-1000 w-full h-88 sm:h-80 cursor-pointer group">
+            <div id="flashcardInner" class="relative w-full h-full duration-500 transform-style-3d shadow-xl rounded-3xl border border-slate-200/80 bg-white">
+
+              <!-- Front Side (Hanzi + Pinyin) -->
+              <div class="absolute inset-0 w-full h-full rounded-3xl p-6 flex flex-col justify-between items-center backface-hidden bg-gradient-to-b from-white via-slate-50/50 to-slate-100/60">
+                <div class="w-full flex justify-between items-center">
+                  <span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
+                    <i class="fa-solid fa-rotate mr-1"></i> Virar
+                  </span>
+                  <button onclick="event.stopPropagation(); playCurrentCardAudio();" class="w-11 h-11 rounded-full bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-volume-high text-lg"></i>
+                  </button>
+                </div>
+
+                <div class="text-center my-auto px-2">
+                  <div id="cardFrontHanzi" class="font-hanzi text-5xl sm:text-6xl font-bold text-slate-900 mb-3 tracking-wider">
+                    你好
+                  </div>
+                  <div id="cardFrontPinyin" class="text-2xl font-bold text-red-600 tracking-wide">
+                    nǐ hǎo
+                  </div>
+                </div>
+
+                <div class="text-xs font-semibold text-slate-400">Toque em qualquer lugar para ver a tradução</div>
+              </div>
+
+              <!-- Back Side (Translation + Literal Breakdown) -->
+              <div class="absolute inset-0 w-full h-full rounded-3xl p-6 flex flex-col justify-between items-center backface-hidden rotate-y-180 bg-slate-900 text-white">
+                <div class="w-full flex justify-between items-center">
+                  <span class="text-xs font-semibold text-slate-400 bg-slate-800 px-2.5 py-1 rounded-full">Tradução & Gramática</span>
+                  <button onclick="event.stopPropagation(); playCurrentCardAudio();" class="w-11 h-11 rounded-full bg-slate-800 text-red-400 hover:bg-red-600 hover:text-white transition flex items-center justify-center">
+                    <i class="fa-solid fa-volume-high text-lg"></i>
+                  </button>
+                </div>
+
+                <div class="text-center my-auto px-2 w-full">
+                  <h3 id="cardBackTranslation" class="text-2xl sm:text-3xl font-extrabold text-yellow-400 mb-3">
+                    Olá
+                  </h3>
+
+                  <div class="bg-slate-800/90 rounded-2xl p-3 border border-slate-700 w-full max-w-sm mx-auto mb-2">
+                    <span class="text-[11px] uppercase text-slate-400 block mb-1 font-bold tracking-wider">Decomposição:</span>
+                    <div id="cardBackLiteral" class="text-sm font-medium text-slate-200">
+                      你 (você) + 好 (bom)
+                    </div>
+                  </div>
+
+                  <div id="cardBackDica" class="text-xs text-slate-300 italic max-w-xs mx-auto">
+                    <!-- Dynamic tips -->
+                  </div>
+                </div>
+
+                <div class="text-xs font-medium text-slate-400">Toque para voltar aos caracteres</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Navigation Controls -->
+          <div class="flex items-center justify-between mt-6">
+            <button onclick="prevFlashcard()" class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold hover:bg-slate-50 transition shadow-sm flex items-center gap-2">
+              <i class="fa-solid fa-arrow-left"></i> Anterior
+            </button>
+            <button onclick="shuffleFlashcards()" title="Embaralhar" class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center">
+              <i class="fa-solid fa-shuffle"></i>
+            </button>
+            <button onclick="nextFlashcard()" class="px-5 py-2.5 rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 transition shadow-sm flex items-center gap-2">
+              Próximo <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VIEW 3: QUIZ VIEW -->
+      <section id="view-quiz" class="hidden flex flex-col items-center justify-center py-4">
+        <div class="w-full max-w-xl bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+
+          <!-- Quiz Header Info -->
+          <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-800">Prática & Fixação</h2>
+              <p class="text-xs font-medium text-slate-500" id="quizModeIndicator">Modo: Múltipla Escolha</p>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-400 font-semibold">Pontuação</div>
+              <div class="text-xl font-black text-red-600" id="quizScore">0 pts</div>
+            </div>
+          </div>
+
+          <!-- Question Container -->
+          <div id="quizQuestionBox" class="text-center py-6 px-4 bg-slate-50 rounded-2xl border border-slate-200/80 mb-6 relative">
+            <div class="flex justify-center mb-2">
+              <button onclick="playQuizAudio()" class="w-12 h-12 rounded-full bg-red-600 text-white hover:bg-red-700 transition shadow-md flex items-center justify-center transform active:scale-95">
+                <i class="fa-solid fa-volume-high text-xl"></i>
+              </button>
+            </div>
+            <span class="text-xs text-slate-400 block mb-2 font-medium">Toque para ouvir a pronúncia</span>
+            <h3 id="quizHanzi" class="font-hanzi text-4xl sm:text-5xl font-bold text-slate-900 mb-1 tracking-wide">
+              谢谢
+            </h3>
+            <p id="quizPinyin" class="text-lg font-bold text-red-600">
+              xiè xie
+            </p>
+          </div>
+
+          <!-- Options Grid -->
+          <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+            <!-- Injected dynamically -->
+          </div>
+
+          <!-- Quiz Feedback Message -->
+          <div id="quizFeedback" class="hidden p-3 rounded-xl text-center text-sm font-semibold mb-4"></div>
+
+          <!-- Quiz Controls -->
+          <div class="flex justify-end">
+            <button onclick="nextQuizQuestion()" id="nextQuizBtn" class="px-6 py-2.5 rounded-xl bg-slate-800 text-white font-bold hover:bg-slate-900 transition flex items-center gap-2">
+              Próxima Pergunta <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Base de dados completa contendo todas as frases originais e as novas adicionadas -->
+
+    <script src="js/frases_do_dia_a_dia.js"></script>
+  </body>
+
+</html>

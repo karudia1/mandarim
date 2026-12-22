@@ -1,0 +1,3704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>300 Palavras Essenciais de Mandarim</title>
+    <!-- Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/300-palavras.css">
+    
+  </head>
+
+  <body>
+    <!-- Cabeçalho Topo Padronizado -->
+    <header class="top-header">
+      <div class="header-content">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Aprenda o vocabulário fundamental de forma prática e mnemônica</p>
+          </div>
+        </a>
+
+        <!-- Navegação alinhada à direita igual à referência -->
+		
+        <div class="header-nav-right">
+          <button class="nav-btn active" id="btnCards" onclick="switchMode('cards')"> <i class="fas fa-layer-group"></i> Vocabulário / Cartões</button>
+          <button class="nav-btn" id="btnQuiz" onclick="switchMode('quiz')"> <i class="fas fa-gamepad"></i> Quiz & Treino</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+
+      <!-- Seção de Cartões e Filtros -->
+      <div id="cards-view">
+        <div class="control-card">
+          <div class="controls search-row">
+            <input id="searchBox" type="text" placeholder="🔍 Buscar hanzi, pinyin ou português...">
+          </div>
+
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+            <div class="block-menu">
+              <button onclick="showAllBlocks()">Todos</button>
+              <button onclick="showBlock('bloco1')">⭐ 1. Fundamentos</button>
+              <button onclick="showBlock('bloco2')">🔥 2. Vida Diária</button>
+              <button onclick="showBlock('bloco3')">📈 3. Conversação</button>
+            </div>
+
+            <div class="study-controls">
+              <button onclick="flipAll()">Mostrar Respostas</button>
+              <button onclick="resetCards()">Ocultar Respostas</button>
+              <button onclick="restoreOrder()">Ordem Original</button>
+              <button onclick="shuffleCards()">🔀 Embaralhar</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="flashcard-container">
+          <section id="bloco1" data-category="basico">
+            <h2 class="section-title">⭐ Bloco 1 - Fundamentos do Mandarim</h2>
+            <div class="grid">
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">1</div>
+                    <div class="hanzi">我</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">wǒ</div>
+                    <div class="translation">Eu</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">2</div>
+                    <div class="hanzi">你</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">nǐ</div>
+                    <div class="translation">Você</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">3</div>
+                    <div class="hanzi">他</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tā</div>
+                    <div class="translation">Ele</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">4</div>
+                    <div class="hanzi">她</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tā</div>
+                    <div class="translation">Ela</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">5</div>
+                    <div class="hanzi">它</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tā</div>
+                    <div class="translation">Objeto / Animal</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">6</div>
+                    <div class="hanzi">我们</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">wǒmen</div>
+                    <div class="translation">Nós</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">7</div>
+                    <div class="hanzi">你们</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">nǐmen</div>
+                    <div class="translation">Vocês</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">8</div>
+                    <div class="hanzi">他们</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tāmen</div>
+                    <div class="translation">Eles</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">9</div>
+                    <div class="hanzi">她们</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tāmen</div>
+                    <div class="translation">Elas</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">10</div>
+                    <div class="hanzi">这</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhè</div>
+                    <div class="translation">Este / Isto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">11</div>
+                    <div class="hanzi">那</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">nà</div>
+                    <div class="translation">Aquele</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">12</div>
+                    <div class="hanzi">哪</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">nǎ</div>
+                    <div class="translation">Qual</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">13</div>
+                    <div class="hanzi">谁</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shéi</div>
+                    <div class="translation">Quem</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">14</div>
+                    <div class="hanzi">什么</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shénme</div>
+                    <div class="translation">O que</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">15</div>
+                    <div class="hanzi">多少</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">duōshao</div>
+                    <div class="translation">Quanto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">16</div>
+                    <div class="hanzi">几</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jǐ</div>
+                    <div class="translation">Quantos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">17</div>
+                    <div class="hanzi">怎么</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zěnme</div>
+                    <div class="translation">Como</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">18</div>
+                    <div class="hanzi">怎么样</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zěnmeyàng</div>
+                    <div class="translation">Que tal</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">19</div>
+                    <div class="hanzi">每</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">měi</div>
+                    <div class="translation">Cada</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">20</div>
+                    <div class="hanzi">别</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bié</div>
+                    <div class="translation">Não faça</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">21</div>
+                    <div class="hanzi">一</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yī</div>
+                    <div class="translation">Um</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">22</div>
+                    <div class="hanzi">二</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">èr</div>
+                    <div class="translation">Dois</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">23</div>
+                    <div class="hanzi">三</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">sān</div>
+                    <div class="translation">Três</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">24</div>
+                    <div class="hanzi">四</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">sì</div>
+                    <div class="translation">Quatro</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">25</div>
+                    <div class="hanzi">五</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">wǔ</div>
+                    <div class="translation">Cinco</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">26</div>
+                    <div class="hanzi">六</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">liù</div>
+                    <div class="translation">Seis</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">27</div>
+                    <div class="hanzi">七</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">qī</div>
+                    <div class="translation">Sete</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">28</div>
+                    <div class="hanzi">八</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bā</div>
+                    <div class="translation">Oito</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">29</div>
+                    <div class="hanzi">九</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jiǔ</div>
+                    <div class="translation">Nove</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">30</div>
+                    <div class="hanzi">十</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shí</div>
+                    <div class="translation">Dez</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">31</div>
+                    <div class="hanzi">零</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">líng</div>
+                    <div class="translation">Zero</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">32</div>
+                    <div class="hanzi">百</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bǎi</div>
+                    <div class="translation">Cem</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">33</div>
+                    <div class="hanzi">千</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">qiān</div>
+                    <div class="translation">Mil</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">34</div>
+                    <div class="hanzi">第一</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dìyī</div>
+                    <div class="translation">Primeiro</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">35</div>
+                    <div class="hanzi">个</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">gè</div>
+                    <div class="translation">Classificador geral</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">36</div>
+                    <div class="hanzi">岁</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">suì</div>
+                    <div class="translation">Anos de idade</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">37</div>
+                    <div class="hanzi">本</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">běn</div>
+                    <div class="translation">Classificador para livros</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">38</div>
+                    <div class="hanzi">些</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiē</div>
+                    <div class="translation">Alguns</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">39</div>
+                    <div class="hanzi">块</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">kuài</div>
+                    <div class="translation">Pedaço / Yuan</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">40</div>
+                    <div class="hanzi">只</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhī</div>
+                    <div class="translation">Animais</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">41</div>
+                    <div class="hanzi">条</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tiáo</div>
+                    <div class="translation">Objetos longos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">42</div>
+                    <div class="hanzi">张</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhāng</div>
+                    <div class="translation">Objetos planos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">43</div>
+                    <div class="hanzi">件</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jiàn</div>
+                    <div class="translation">Roupas / assuntos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">44</div>
+                    <div class="hanzi">双</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shuāng</div>
+                    <div class="translation">Par</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">45</div>
+                    <div class="hanzi">不</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bù</div>
+                    <div class="translation">Não</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">46</div>
+                    <div class="hanzi">没</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">méi</div>
+                    <div class="translation">Não ter</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">47</div>
+                    <div class="hanzi">很</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">hěn</div>
+                    <div class="translation">Muito</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">48</div>
+                    <div class="hanzi">太</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tài</div>
+                    <div class="translation">Demais</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">49</div>
+                    <div class="hanzi">都</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dōu</div>
+                    <div class="translation">Todos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">50</div>
+                    <div class="hanzi">非常</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">fēicháng</div>
+                    <div class="translation">Extremamente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">51</div>
+                    <div class="hanzi">也</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yě</div>
+                    <div class="translation">Também</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">52</div>
+                    <div class="hanzi">和</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">hé</div>
+                    <div class="translation">E</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">53</div>
+                    <div class="hanzi">因为</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yīnwèi</div>
+                    <div class="translation">Porque</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">54</div>
+                    <div class="hanzi">所以</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">suǒyǐ</div>
+                    <div class="translation">Portanto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">55</div>
+                    <div class="hanzi">但是</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dànshì</div>
+                    <div class="translation">Mas</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">56</div>
+                    <div class="hanzi">最</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zuì</div>
+                    <div class="translation">O mais</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">57</div>
+                    <div class="hanzi">真</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhēn</div>
+                    <div class="translation">Realmente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">58</div>
+                    <div class="hanzi">一起</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yìqǐ</div>
+                    <div class="translation">Juntos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">59</div>
+                    <div class="hanzi">再</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zài</div>
+                    <div class="translation">Novamente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">60</div>
+                    <div class="hanzi">比较</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bǐjiào</div>
+                    <div class="translation">Relativamente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">61</div>
+                    <div class="hanzi">是</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shì</div>
+                    <div class="translation">Ser</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">62</div>
+                    <div class="hanzi">有</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yǒu</div>
+                    <div class="translation">Ter</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">63</div>
+                    <div class="hanzi">看</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">kàn</div>
+                    <div class="translation">Ver</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">64</div>
+                    <div class="hanzi">听</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tīng</div>
+                    <div class="translation">Ouvir</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">65</div>
+                    <div class="hanzi">说话</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shuōhuà</div>
+                    <div class="translation">Falar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">66</div>
+                    <div class="hanzi">读</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dú</div>
+                    <div class="translation">Ler</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">67</div>
+                    <div class="hanzi">写</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiě</div>
+                    <div class="translation">Escrever</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">68</div>
+                    <div class="hanzi">叫</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jiào</div>
+                    <div class="translation">Chamar-se</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">69</div>
+                    <div class="hanzi">来</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">lái</div>
+                    <div class="translation">Vir</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">70</div>
+                    <div class="hanzi">去</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">qù</div>
+                    <div class="translation">Ir</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">71</div>
+                    <div class="hanzi">回</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">huí</div>
+                    <div class="translation">Voltar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">72</div>
+                    <div class="hanzi">吃</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">chī</div>
+                    <div class="translation">Comer</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">73</div>
+                    <div class="hanzi">喝</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">hē</div>
+                    <div class="translation">Beber</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">74</div>
+                    <div class="hanzi">买</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">mǎi</div>
+                    <div class="translation">Comprar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">75</div>
+                    <div class="hanzi">卖</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">mài</div>
+                    <div class="translation">Vender</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">76</div>
+                    <div class="hanzi">开</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">kāi</div>
+                    <div class="translation">Abrir</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">77</div>
+                    <div class="hanzi">坐</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zuò</div>
+                    <div class="translation">Sentar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">78</div>
+                    <div class="hanzi">住</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhù</div>
+                    <div class="translation">Morar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">79</div>
+                    <div class="hanzi">学习</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xuéxí</div>
+                    <div class="translation">Estudar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">80</div>
+                    <div class="hanzi">工作</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">gōngzuò</div>
+                    <div class="translation">Trabalhar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">81</div>
+                    <div class="hanzi">睡觉</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shuìjiào</div>
+                    <div class="translation">Dormir</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">82</div>
+                    <div class="hanzi">做</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zuò</div>
+                    <div class="translation">Fazer</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">83</div>
+                    <div class="hanzi">想</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiǎng</div>
+                    <div class="translation">Pensar / Querer</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">84</div>
+                    <div class="hanzi">喜欢</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xǐhuan</div>
+                    <div class="translation">Gostar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">85</div>
+                    <div class="hanzi">爱</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">ài</div>
+                    <div class="translation">Amar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">86</div>
+                    <div class="hanzi">会</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">huì</div>
+                    <div class="translation">Saber fazer</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">87</div>
+                    <div class="hanzi">能</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">néng</div>
+                    <div class="translation">Poder</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">88</div>
+                    <div class="hanzi">可以</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">kěyǐ</div>
+                    <div class="translation">Ser permitido</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">89</div>
+                    <div class="hanzi">请</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">qǐng</div>
+                    <div class="translation">Por favor</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">90</div>
+                    <div class="hanzi">谢谢</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xièxie</div>
+                    <div class="translation">Obrigado</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">91</div>
+                    <div class="hanzi">再见</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zàijiàn</div>
+                    <div class="translation">Tchau</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">92</div>
+                    <div class="hanzi">对不起</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">duìbuqǐ</div>
+                    <div class="translation">Desculpe</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">93</div>
+                    <div class="hanzi">没关系</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">méi guānxi</div>
+                    <div class="translation">Não tem problema</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">94</div>
+                    <div class="hanzi">欢迎</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">huānyíng</div>
+                    <div class="translation">Bem-vindo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">95</div>
+                    <div class="hanzi">帮</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bāng</div>
+                    <div class="translation">Ajudar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">96</div>
+                    <div class="hanzi">玩</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">wán</div>
+                    <div class="translation">Brincar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">97</div>
+                    <div class="hanzi">给</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">gěi</div>
+                    <div class="translation">Dar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">98</div>
+                    <div class="hanzi">等</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">děng</div>
+                    <div class="translation">Esperar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">99</div>
+                    <div class="hanzi">洗</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xǐ</div>
+                    <div class="translation">Lavar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">100</div>
+                    <div class="hanzi">觉得</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">juéde</div>
+                    <div class="translation">Achar / Sentir</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="bloco2" data-category="intermediario">
+            <h2 class="section-title">🔥 Bloco 2 - Vida Diária </h2>
+            <div class="grid">
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">101</div>
+                    <div class="hanzi">知道</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhīdào</div>
+                    <div class="translation">Saber (informação)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">102</div>
+                    <div class="hanzi">认识</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">rènshi</div>
+                    <div class="translation">Conhecer pessoas</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">103</div>
+                    <div class="hanzi">走</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zǒu</div>
+                    <div class="translation">Andar / Caminhar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">104</div>
+                    <div class="hanzi">进</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jìn</div>
+                    <div class="translation">Entrar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">105</div>
+                    <div class="hanzi">出</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">chū</div>
+                    <div class="translation">Sair</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">106</div>
+                    <div class="hanzi">穿</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">chuān</div>
+                    <div class="translation">Vestir</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">107</div>
+                    <div class="hanzi">笑</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiào</div>
+                    <div class="translation">Sorrir / Rir</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">108</div>
+                    <div class="hanzi">回答</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">huídá</div>
+                    <div class="translation">Responder</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">109</div>
+                    <div class="hanzi">告诉</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">gàosu</div>
+                    <div class="translation">Informar / Contar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">110</div>
+                    <div class="hanzi">准备</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhǔnbèi</div>
+                    <div class="translation">Preparar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">111</div>
+                    <div class="hanzi">开始</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">kāishǐ</div>
+                    <div class="translation">Começar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">112</div>
+                    <div class="hanzi">介绍</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jièshào</div>
+                    <div class="translation">Apresentar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">113</div>
+                    <div class="hanzi">希望</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xīwàng</div>
+                    <div class="translation">Esperar / Desejar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">114</div>
+                    <div class="hanzi">旅游</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">lǚyóu</div>
+                    <div class="translation">Viajar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">115</div>
+                    <div class="hanzi">现在</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiànzài</div>
+                    <div class="translation">Agora</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">116</div>
+                    <div class="hanzi">今天</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jīntiān</div>
+                    <div class="translation">Hoje</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">117</div>
+                    <div class="hanzi">明天</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">míngtiān</div>
+                    <div class="translation">Amanhã</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">118</div>
+                    <div class="hanzi">昨天</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zuótiān</div>
+                    <div class="translation">Ontem</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">119</div>
+                    <div class="hanzi">上午</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shàngwǔ</div>
+                    <div class="translation">Manhã</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">120</div>
+                    <div class="hanzi">中午</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhōngwǔ</div>
+                    <div class="translation">Meio-dia</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">121</div>
+                    <div class="hanzi">下午</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiàwǔ</div>
+                    <div class="translation">Tarde</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">122</div>
+                    <div class="hanzi">晚上</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">wǎnshang</div>
+                    <div class="translation">Noite</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">123</div>
+                    <div class="hanzi">年</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">nián</div>
+                    <div class="translation">Ano</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">124</div>
+                    <div class="hanzi">月</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yuè</div>
+                    <div class="translation">Mês</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">125</div>
+                    <div class="hanzi">日</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">rì</div>
+                    <div class="translation">Dia</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">126</div>
+                    <div class="hanzi">号</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">hào</div>
+                    <div class="translation">Dia do mês</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">127</div>
+                    <div class="hanzi">星期</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xīngqī</div>
+                    <div class="translation">Semana</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">128</div>
+                    <div class="hanzi">点</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">diǎn</div>
+                    <div class="translation">Hora</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">129</div>
+                    <div class="hanzi">分钟</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">fēnzhōng</div>
+                    <div class="translation">Minuto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">130</div>
+                    <div class="hanzi">时候</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shíhou</div>
+                    <div class="translation">Momento</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">131</div>
+                    <div class="hanzi">天</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tiān</div>
+                    <div class="translation">Dia / Céu</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">132</div>
+                    <div class="hanzi">小时</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiǎoshí</div>
+                    <div class="translation">Hora (duração)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">133</div>
+                    <div class="hanzi">生日</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shēngrì</div>
+                    <div class="translation">Aniversário</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">134</div>
+                    <div class="hanzi">去年</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">qùnián</div>
+                    <div class="translation">Ano passado</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">135</div>
+                    <div class="hanzi">时间</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shíjiān</div>
+                    <div class="translation">Tempo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">136</div>
+                    <div class="hanzi">上</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shàng</div>
+                    <div class="translation">Em cima</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">137</div>
+                    <div class="hanzi">下</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xià</div>
+                    <div class="translation">Embaixo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">138</div>
+                    <div class="hanzi">前</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">qián</div>
+                    <div class="translation">Frente / Antes</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">139</div>
+                    <div class="hanzi">后</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">hòu</div>
+                    <div class="translation">Depois / Atrás</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">140</div>
+                    <div class="hanzi">里</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">lǐ</div>
+                    <div class="translation">Dentro</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">141</div>
+                    <div class="hanzi">外</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">wài</div>
+                    <div class="translation">Fora</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">142</div>
+                    <div class="hanzi">左边</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zuǒbian</div>
+                    <div class="translation">Lado esquerdo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">143</div>
+                    <div class="hanzi">右边</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yòubian</div>
+                    <div class="translation">Lado direito</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">144</div>
+                    <div class="hanzi">旁边</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">pángbiān</div>
+                    <div class="translation">Ao lado</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">145</div>
+                    <div class="hanzi">人</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">rén</div>
+                    <div class="translation">Pessoa</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">146</div>
+                    <div class="hanzi">爸爸</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bàba</div>
+                    <div class="translation">Pai</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">147</div>
+                    <div class="hanzi">妈妈</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">māma</div>
+                    <div class="translation">Mãe</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">148</div>
+                    <div class="hanzi">儿子</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">érzi</div>
+                    <div class="translation">Filho</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">149</div>
+                    <div class="hanzi">女儿</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">nǚ'ér</div>
+                    <div class="translation">Filha</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">150</div>
+                    <div class="hanzi">老师</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">lǎoshī</div>
+                    <div class="translation">Professor(a)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">151</div>
+                    <div class="hanzi">学生</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xuéshēng</div>
+                    <div class="translation">Estudante</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">152</div>
+                    <div class="hanzi">同学</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tóngxué</div>
+                    <div class="translation">Colega de classe</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">153</div>
+                    <div class="hanzi">朋友</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">péngyou</div>
+                    <div class="translation">Amigo(a)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">154</div>
+                    <div class="hanzi">医生</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yīshēng</div>
+                    <div class="translation">Médico(a)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">155</div>
+                    <div class="hanzi">先生</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiānsheng</div>
+                    <div class="translation">Senhor / Marido</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">156</div>
+                    <div class="hanzi">小姐</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiǎojiě</div>
+                    <div class="translation">Senhorita</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">157</div>
+                    <div class="hanzi">哥哥</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">gēge</div>
+                    <div class="translation">Irmão mais velho</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">158</div>
+                    <div class="hanzi">姐姐</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jiějie</div>
+                    <div class="translation">Irmã mais velha</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">159</div>
+                    <div class="hanzi">弟弟</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dìdi</div>
+                    <div class="translation">Irmão mais novo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">160</div>
+                    <div class="hanzi">妹妹</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">mèimei</div>
+                    <div class="translation">Irmã mais nova</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">161</div>
+                    <div class="hanzi">老</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">lǎo</div>
+                    <div class="translation">Velho / Idoso</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">162</div>
+                    <div class="hanzi">男人</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">nánrén</div>
+                    <div class="translation">Homem</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">163</div>
+                    <div class="hanzi">女人</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">nǚrén</div>
+                    <div class="translation">Mulher</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">164</div>
+                    <div class="hanzi">孩子</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">háizi</div>
+                    <div class="translation">Criança</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">165</div>
+                    <div class="hanzi">服务员</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">fúwùyuán</div>
+                    <div class="translation">Atendente / Garçom</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">166</div>
+                    <div class="hanzi">家</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jiā</div>
+                    <div class="translation">Casa / Família</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">167</div>
+                    <div class="hanzi">学校</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xuéxiào</div>
+                    <div class="translation">Escola</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">168</div>
+                    <div class="hanzi">商店</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shāngdiàn</div>
+                    <div class="translation">Loja</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">169</div>
+                    <div class="hanzi">医院</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yīyuàn</div>
+                    <div class="translation">Hospital</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">170</div>
+                    <div class="hanzi">火车站</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">huǒchēzhàn</div>
+                    <div class="translation">Estação de trem</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">171</div>
+                    <div class="hanzi">中国</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">Zhōngguó</div>
+                    <div class="translation">China</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">172</div>
+                    <div class="hanzi">北京</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">Běijīng</div>
+                    <div class="translation">Pequim</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">173</div>
+                    <div class="hanzi">办公室</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bàngōngshì</div>
+                    <div class="translation">Escritório</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">174</div>
+                    <div class="hanzi">银行</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yínháng</div>
+                    <div class="translation">Banco</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">175</div>
+                    <div class="hanzi">洗手间</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xǐshǒujiān</div>
+                    <div class="translation">Banheiro</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">176</div>
+                    <div class="hanzi">房间</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">fángjiān</div>
+                    <div class="translation">Quarto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">177</div>
+                    <div class="hanzi">公司</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">gōngsī</div>
+                    <div class="translation">Empresa</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">178</div>
+                    <div class="hanzi">机场</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jīchǎng</div>
+                    <div class="translation">Aeroporto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">179</div>
+                    <div class="hanzi">教室</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jiàoshì</div>
+                    <div class="translation">Sala de aula</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">180</div>
+                    <div class="hanzi">路</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">lù</div>
+                    <div class="translation">Rua / Estrada</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">181</div>
+                    <div class="hanzi">桌子</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhuōzi</div>
+                    <div class="translation">Mesa</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">182</div>
+                    <div class="hanzi">椅子</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yǐzi</div>
+                    <div class="translation">Cadeira</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">183</div>
+                    <div class="hanzi">杯子</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bēizi</div>
+                    <div class="translation">Copo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">184</div>
+                    <div class="hanzi">电脑</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">diànnǎo</div>
+                    <div class="translation">Computador</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">185</div>
+                    <div class="hanzi">电视</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">diànshì</div>
+                    <div class="translation">Televisão</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">186</div>
+                    <div class="hanzi">电影</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">diànyǐng</div>
+                    <div class="translation">Filme</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">187</div>
+                    <div class="hanzi">飞机</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">fēijī</div>
+                    <div class="translation">Avião</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">188</div>
+                    <div class="hanzi">出租车</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">chūzūchē</div>
+                    <div class="translation">Táxi</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">189</div>
+                    <div class="hanzi">自行车</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zìxíngchē</div>
+                    <div class="translation">Bicicleta</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">190</div>
+                    <div class="hanzi">公共汽车</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">gōnggòng qìchē</div>
+                    <div class="translation">Ônibus</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">191</div>
+                    <div class="hanzi">衣服</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yīfu</div>
+                    <div class="translation">Roupa</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">192</div>
+                    <div class="hanzi">水</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shuǐ</div>
+                    <div class="translation">Água</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">193</div>
+                    <div class="hanzi">菜</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">cài</div>
+                    <div class="translation">Prato / Verdura</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">194</div>
+                    <div class="hanzi">米饭</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">mǐfàn</div>
+                    <div class="translation">Arroz</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">195</div>
+                    <div class="hanzi">苹果</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">píngguǒ</div>
+                    <div class="translation">Maçã</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">196</div>
+                    <div class="hanzi">茶</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">chá</div>
+                    <div class="translation">Chá</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">197</div>
+                    <div class="hanzi">钱</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">qián</div>
+                    <div class="translation">Dinheiro</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">198</div>
+                    <div class="hanzi">东西</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dōngxi</div>
+                    <div class="translation">Coisa / Objeto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">199</div>
+                    <div class="hanzi">书</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shū</div>
+                    <div class="translation">Livro</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">200</div>
+                    <div class="hanzi">汉语</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">Hànyǔ</div>
+                    <div class="translation">Mandarim</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="bloco3" data-category="avancado">
+            <h2 class="section-title">📈 Bloco 3 - Conversação</h2>
+            <div class="grid">
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">201</div>
+                    <div class="hanzi">字</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zì</div>
+                    <div class="translation">Caractere / Letra</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">202</div>
+                    <div class="hanzi">名字</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">míngzi</div>
+                    <div class="translation">Nome</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">203</div>
+                    <div class="hanzi">天气</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tiānqì</div>
+                    <div class="translation">Clima / Tempo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">204</div>
+                    <div class="hanzi">猫</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">māo</div>
+                    <div class="translation">Gato</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">205</div>
+                    <div class="hanzi">狗</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">gǒu</div>
+                    <div class="translation">Cachorro</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">206</div>
+                    <div class="hanzi">鸡蛋</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jīdàn</div>
+                    <div class="translation">Ovo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">207</div>
+                    <div class="hanzi">西瓜</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xīguā</div>
+                    <div class="translation">Melancia</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">208</div>
+                    <div class="hanzi">牛奶</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">niúnǎi</div>
+                    <div class="translation">Leite</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">209</div>
+                    <div class="hanzi">咖啡</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">kāfēi</div>
+                    <div class="translation">Café</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">210</div>
+                    <div class="hanzi">羊肉</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yángròu</div>
+                    <div class="translation">Carne de carneiro</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">211</div>
+                    <div class="hanzi">鱼</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yú</div>
+                    <div class="translation">Peixe</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">212</div>
+                    <div class="hanzi">面条</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">miàntiáo</div>
+                    <div class="translation">Macarrão</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">213</div>
+                    <div class="hanzi">手机</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shǒujī</div>
+                    <div class="translation">Celular</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">214</div>
+                    <div class="hanzi">报纸</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bàozhǐ</div>
+                    <div class="translation">Jornal</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">215</div>
+                    <div class="hanzi">票</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">piào</div>
+                    <div class="translation">Bilhete / Ingresso</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">216</div>
+                    <div class="hanzi">药</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yào</div>
+                    <div class="translation">Remédio</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">217</div>
+                    <div class="hanzi">问题</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">wèntí</div>
+                    <div class="translation">Pergunta / Problema</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">218</div>
+                    <div class="hanzi">事情</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shìqing</div>
+                    <div class="translation">Assunto / Evento</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">219</div>
+                    <div class="hanzi">好</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">hǎo</div>
+                    <div class="translation">Bom</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">220</div>
+                    <div class="hanzi">大</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dà</div>
+                    <div class="translation">Grande</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">221</div>
+                    <div class="hanzi">小</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiǎo</div>
+                    <div class="translation">Pequeno</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">222</div>
+                    <div class="hanzi">多</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">duō</div>
+                    <div class="translation">Muitos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">223</div>
+                    <div class="hanzi">少</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shǎo</div>
+                    <div class="translation">Poucos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">224</div>
+                    <div class="hanzi">冷</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">lěng</div>
+                    <div class="translation">Frio</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">225</div>
+                    <div class="hanzi">热</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">rè</div>
+                    <div class="translation">Quente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">226</div>
+                    <div class="hanzi">高兴</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">gāoxìng</div>
+                    <div class="translation">Feliz</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">227</div>
+                    <div class="hanzi">漂亮</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">piàoliang</div>
+                    <div class="translation">Bonito(a)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">228</div>
+                    <div class="hanzi">快</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">kuài</div>
+                    <div class="translation">Rápido</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">229</div>
+                    <div class="hanzi">慢</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">màn</div>
+                    <div class="translation">Devagar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">230</div>
+                    <div class="hanzi">远</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yuǎn</div>
+                    <div class="translation">Longe</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">231</div>
+                    <div class="hanzi">近</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jìn</div>
+                    <div class="translation">Perto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">232</div>
+                    <div class="hanzi">新</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xīn</div>
+                    <div class="translation">Novo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">233</div>
+                    <div class="hanzi">旧</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jiù</div>
+                    <div class="translation">Velho / Usado</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">234</div>
+                    <div class="hanzi">忙</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">máng</div>
+                    <div class="translation">Ocupado</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">235</div>
+                    <div class="hanzi">累</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">lèi</div>
+                    <div class="translation">Cansado</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">236</div>
+                    <div class="hanzi">便宜</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">piányi</div>
+                    <div class="translation">Barato</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">237</div>
+                    <div class="hanzi">贵</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">guì</div>
+                    <div class="translation">Caro</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">238</div>
+                    <div class="hanzi">对</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">duì</div>
+                    <div class="translation">Correto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">239</div>
+                    <div class="hanzi">错</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">cuò</div>
+                    <div class="translation">Errado</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">240</div>
+                    <div class="hanzi">红</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">hóng</div>
+                    <div class="translation">Vermelho</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">241</div>
+                    <div class="hanzi">白</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bái</div>
+                    <div class="translation">Branco</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">242</div>
+                    <div class="hanzi">黑</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">hēi</div>
+                    <div class="translation">Preto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">243</div>
+                    <div class="hanzi">的</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">de</div>
+                    <div class="translation">Partícula de posse</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">244</div>
+                    <div class="hanzi">了</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">le</div>
+                    <div class="translation">Mudança de estado</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">245</div>
+                    <div class="hanzi">吗</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">ma</div>
+                    <div class="translation">Partícula interrogativa</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">246</div>
+                    <div class="hanzi">呢</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">ne</div>
+                    <div class="translation">E...? / Continuação</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">247</div>
+                    <div class="hanzi">吧</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">ba</div>
+                    <div class="translation">Sugestão</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">248</div>
+                    <div class="hanzi">得</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">de</div>
+                    <div class="translation">Partícula de grau</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">249</div>
+                    <div class="hanzi">过</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">guo</div>
+                    <div class="translation">Experiência passada</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">250</div>
+                    <div class="hanzi">着</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhe</div>
+                    <div class="translation">Estado contínuo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">251</div>
+                    <div class="hanzi">喂</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">wèi</div>
+                    <div class="translation">Alô</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">252</div>
+                    <div class="hanzi">从</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">cóng</div>
+                    <div class="translation">De / Desde</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">253</div>
+                    <div class="hanzi">到</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dào</div>
+                    <div class="translation">Até / Chegar a</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">254</div>
+                    <div class="hanzi">向</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xiàng</div>
+                    <div class="translation">Em direção a</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">255</div>
+                    <div class="hanzi">离</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">lí</div>
+                    <div class="translation">Distante de</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">256</div>
+                    <div class="hanzi">让</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">ràng</div>
+                    <div class="translation">Permitir / Deixar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">257</div>
+                    <div class="hanzi">比</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bǐ</div>
+                    <div class="translation">Comparado com</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">258</div>
+                    <div class="hanzi">如果</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">rúguǒ</div>
+                    <div class="translation">Se</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">259</div>
+                    <div class="hanzi">就</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jiù</div>
+                    <div class="translation">Então</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">260</div>
+                    <div class="hanzi">才</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">cái</div>
+                    <div class="translation">Somente então</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">261</div>
+                    <div class="hanzi">还</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">hái</div>
+                    <div class="translation">Ainda / Também</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">262</div>
+                    <div class="hanzi">一律</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yílǜ</div>
+                    <div class="translation">Sem exceção</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">263</div>
+                    <div class="hanzi">总是</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zǒngshì</div>
+                    <div class="translation">Sempre</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">264</div>
+                    <div class="hanzi">已经</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yǐjīng</div>
+                    <div class="translation">Já</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">265</div>
+                    <div class="hanzi">有些</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yǒuxiē</div>
+                    <div class="translation">Alguns / Um pouco</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">266</div>
+                    <div class="hanzi">完全</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">wánquán</div>
+                    <div class="translation">Completamente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">267</div>
+                    <div class="hanzi">十分</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shífēn</div>
+                    <div class="translation">Extremamente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">268</div>
+                    <div class="hanzi">极其</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jíqí</div>
+                    <div class="translation">Extremamente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">269</div>
+                    <div class="hanzi">有点儿</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yǒudiǎnr</div>
+                    <div class="translation">Um pouco</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">270</div>
+                    <div class="hanzi">当然</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dāngrán</div>
+                    <div class="translation">Claro / Com certeza</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">271</div>
+                    <div class="hanzi">居然</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jūrán</div>
+                    <div class="translation">Inesperadamente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">272</div>
+                    <div class="hanzi">果然</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">guǒrán</div>
+                    <div class="translation">Como esperado</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">273</div>
+                    <div class="hanzi">渐渐</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jiànjiàn</div>
+                    <div class="translation">Gradualmente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">274</div>
+                    <div class="hanzi">千万</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">qiānwàn</div>
+                    <div class="translation">De jeito nenhum / Certifique-se</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">275</div>
+                    <div class="hanzi">顺便</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">shùnbiàn</div>
+                    <div class="translation">De passagem</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">276</div>
+                    <div class="hanzi">赶紧</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">gǎnjǐn</div>
+                    <div class="translation">Rapidamente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">277</div>
+                    <div class="hanzi">恐怕</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">kǒngpà</div>
+                    <div class="translation">Receio que / Talvez</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">278</div>
+                    <div class="hanzi">到底</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dàodǐ</div>
+                    <div class="translation">Afinal</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">279</div>
+                    <div class="hanzi">究竟</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">jiūjìng</div>
+                    <div class="translation">Afinal de contas</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">280</div>
+                    <div class="hanzi">大约</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dàyuē</div>
+                    <div class="translation">Aproximadamente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">281</div>
+                    <div class="hanzi">也许</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yěxǔ</div>
+                    <div class="translation">Talvez</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">282</div>
+                    <div class="hanzi">可能</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">kěnéng</div>
+                    <div class="translation">Possivelmente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">283</div>
+                    <div class="hanzi">好像</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">hǎoxiàng</div>
+                    <div class="translation">Parece que</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">284</div>
+                    <div class="hanzi">必须</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bìxū</div>
+                    <div class="translation">Deve / Precisa</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">285</div>
+                    <div class="hanzi">应该</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yīnggāi</div>
+                    <div class="translation">Deveria</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">286</div>
+                    <div class="hanzi">需要</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">xūyào</div>
+                    <div class="translation">Precisar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">287</div>
+                    <div class="hanzi">因为</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yīnwèi</div>
+                    <div class="translation">Porque</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">288</div>
+                    <div class="hanzi">所以</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">suǒyǐ</div>
+                    <div class="translation">Portanto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">289</div>
+                    <div class="hanzi">但是</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dànshì</div>
+                    <div class="translation">Mas</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">290</div>
+                    <div class="hanzi">最</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zuì</div>
+                    <div class="translation">O mais</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">291</div>
+                    <div class="hanzi">真</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zhēn</div>
+                    <div class="translation">Realmente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">292</div>
+                    <div class="hanzi">一起</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">yìqǐ</div>
+                    <div class="translation">Juntos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">293</div>
+                    <div class="hanzi">再</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">zài</div>
+                    <div class="translation">Novamente</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">294</div>
+                    <div class="hanzi">非常</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">fēicháng</div>
+                    <div class="translation">Muito</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">295</div>
+                    <div class="hanzi">太</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">tài</div>
+                    <div class="translation">Demais</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">296</div>
+                    <div class="hanzi">都</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">dōu</div>
+                    <div class="translation">Todos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">297</div>
+                    <div class="hanzi">别</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">bié</div>
+                    <div class="translation">Não faça</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">298</div>
+                    <div class="hanzi">可以</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">kěyǐ</div>
+                    <div class="translation">Pode</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">299</div>
+                    <div class="hanzi">能</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">néng</div>
+                    <div class="translation">Ser capaz de</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="word-id">300</div>
+                    <div class="hanzi">会</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="pinyin">huì</div>
+                    <div class="translation">Saber fazer</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Seção do Quiz (Inicialmente oculta) -->
+      <div id="quiz-view" class="hidden">
+        <div id="quiz-container">
+          <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">🎯 Modo Quiz & Treino</h2>
+          <p id="quiz-score" style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Pontuação: 0 / Acertos</p>
+          <div id="quiz-question-card">
+            <p style="font-size: 14px; font-weight: 600; color: var(--text-muted);">Qual é a tradução correta para o caractere:</p>
+            <div class="quiz-hanzi" id="quizHanzi">我</div>
+            <div class="quiz-options" id="quizOptions">
+              <!-- Gerado via JavaScript -->
+            </div>
+          </div>
+          <button onclick="nextQuizQuestion()" style="margin-top: 25px; background: var(--primary-red); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">Próxima Pergunta ➡️</button>
+        </div>
+      </div>
+
+    </div>
+    
+      <script src="js/mandarim-estudo.js"></script>
+  </body>
+
+</html>

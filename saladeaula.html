@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Sala de Aula</title>
+    <!-- Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/saladeaula.css">
+
+  </head>
+
+  <body>
+
+    <header class="top-header">
+      <div class="header-content">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - Vocabulário e Expressões de Sala de Aula</p>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button class="header-btn active" id="btnNavVocab" onclick="switchView('vocab')"><i class="fas fa-book-open"></i> Frases / Sala de Aula</button>
+          <button class="header-btn" id="btnNavFlash" onclick="switchView('flashcards')"><i class="fas fa-layer-group"></i> Flashcards</button>
+          <button class="header-btn" id="btnNavQuiz" onclick="switchView('quiz')"><i class="fas fa-gamepad"></i> Quiz & Treino</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- VIEW 1: VOCABULÁRIO (Conteúdo Original Preservado) -->
+      <div id="viewVocab" class="dynamic-view active-view">
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar hanzi, pinyin ou português...">
+          </div>
+
+          <div class="controls">
+            <i class="fas fa-globe"></i>
+            <span>Velocidade:</span>
+            <div class="speed-options" id="speedOptions">
+              <span data-speed="0.5">0.5x</span>
+              <span data-speed="0.75">0.75x</span>
+              <span class="active" data-speed="1">1x Padrão</span>
+              <span data-speed="1.25">1.25x ⚡</span>
+            </div>
+          </div>
+
+          <button class="btn-star-filter" id="btnStarFilter">
+            <i class="fas fa-star" style="color: #ffc107;"></i> Favoritos <span id="starCount" style="background: #f0f0f0; padding: 2px 6px; border-radius: 10px; font-size: 0.75rem;">0</span>
+          </button>
+        </div>
+
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-category="todas"><i class="fas fa-globe"></i> Todas</button>
+          <button class="pill" data-category="vocabulario"><i class="fas fa-graduation-cap"></i> Vocabulário Base</button>
+          <button class="pill" data-category="expressoes"><i class="fas fa-comments"></i> Expressões de Sala</button>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+
+          <!-- Vocabulário Base -->
+          <div class="card" data-category="vocabulario">
+            <div>
+              <div class="card-header"><span class="category-badge">Vocabulário</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">老师</span><button class="audio-btn" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">lǎoshī</div>
+                <div class="pronuncia">Pronúncia: lao-shuh</div>
+                <div class="translation">Professor</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="vocabulario">
+            <div>
+              <div class="card-header"><span class="category-badge">Vocabulário</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">学生</span><button class="audio-btn" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xuéshēng</div>
+                <div class="pronuncia">Pronúncia: shweh-shung</div>
+                <div class="translation">Aluno</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="vocabulario">
+            <div>
+              <div class="card-header"><span class="category-badge">Vocabulário</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">班</span><button class="audio-btn" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bān</div>
+                <div class="pronuncia">Pronúncia: ban</div>
+                <div class="translation">Grupo / Turma</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="vocabulario">
+            <div>
+              <div class="card-header"><span class="category-badge">Vocabulário</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">教室</span><button class="audio-btn" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">jiàoshì</div>
+                <div class="pronuncia">Pronúncia: djyao-shuh</div>
+                <div class="translation">Sala de aula</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="vocabulario">
+            <div>
+              <div class="card-header"><span class="category-badge">Vocabulário</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">学习</span><button class="audio-btn" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xuéxí</div>
+                <div class="pronuncia">Pronúncia: shü-ê shee</div>
+                <div class="translation">Aprender</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="vocabulario">
+            <div>
+              <div class="card-header"><span class="category-badge">Vocabulário</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">教</span><button class="audio-btn" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">jiāo</div>
+                <div class="pronuncia">Pronúncia: djyao</div>
+                <div class="translation">Ensinar</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expressões de Sala -->
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">你好</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Nǐ hǎo!</div>
+                <div class="pronuncia">Pronúncia: nee hao</div>
+                <div class="translation">Olá! / Como vai?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">老师好</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Lǎoshī hǎo!</div>
+                <div class="pronuncia">Pronúncia: lao-shuh hao</div>
+                <div class="translation">Olá, professor(a)!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">上课</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Shàng kè.</div>
+                <div class="pronuncia">Pronúncia: shang-kuh</div>
+                <div class="translation">Vamos começar a aula.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">下课</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Xià kè.</div>
+                <div class="pronuncia">Pronúncia: shya-kuh</div>
+                <div class="translation">A aula acabou.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">打开书</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Dǎ kāi shū.</div>
+                <div class="pronuncia">Pronúncia: da-kai-shoo</div>
+                <div class="translation">Abram o livro.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">我说，你们听</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Wǒ shuō, nǐmen tīng.</div>
+                <div class="pronuncia">Pronúncia: waw shwo, nee-mun ting</div>
+                <div class="translation">Eu falo, vocês escutam.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">看黑板/白板</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Kàn hēibǎn/báibǎn.</div>
+                <div class="pronuncia">Pronúncia: kan rrey-ban / bai-ban</div>
+                <div class="translation">Olhem para o quadro.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">对不对？</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Duì bu duì?</div>
+                <div class="pronuncia">Pronúncia: dway boo dway?</div>
+                <div class="translation">Está correto? / Está certo?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">对！</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Duì!</div>
+                <div class="pronuncia">Pronúncia: dway!</div>
+                <div class="translation">Certo! / Correto!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">很好！</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Hěn hǎo!</div>
+                <div class="pronuncia">Pronúncia: run hao</div>
+                <div class="translation">Muito bem!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">请跟我说。</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Qǐng gēn wǒ shuō.</div>
+                <div class="pronuncia">Pronúncia: ching guen waw shwo</div>
+                <div class="translation">Por favor, repita depois de mim.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">再说一遍。</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Zài shuō yí biàn.</div>
+                <div class="pronuncia">Pronúncia: dzai shwo ee byen</div>
+                <div class="translation">Diga mais uma vez.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">懂不懂？</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Dǒng bu dǒng?</div>
+                <div class="pronuncia">Pronúncia: dong boo dong?</div>
+                <div class="translation">Entenderam? / Você entende?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="expressoes">
+            <div>
+              <div class="card-header"><span class="category-badge">Expressão</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">再见！</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Zàijiàn!</div>
+                <div class="pronuncia">Pronúncia: dzai-jyen</div>
+                <div class="translation">Tchau! / Adeus!</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="aviso-box">
+          <h3>Observações Culturais e de Dinâmica:</h3>
+          <ul>
+            <li><strong>Tratamento:</strong> A expressão <em>Lǎoshī hǎo!</em> é a forma padrão e respeitosa de cumprimentar o professor.</li>
+            <li><strong>Comandos:</strong> Frases como <em>Wǒ shuō, nǐmen tīng</em> e <em>Qǐng gēn wǒ shuō</em> são comandos fundamentais para o treinamento auditivo.</li>
+            <li><strong>Monitoramento:</strong> O professor usa <em>Duì bu duì?</em> (Está correto?) e <em>Dǒng bu dǒng?</em> (Entenderam?) para verificar o progresso em tempo real.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- VIEW 2: FLASHCARDS INTERATIVOS -->
+      <div id="viewFlashcards" class="dynamic-view">
+        <h2 style="margin-bottom: 20px; text-align: center;"><i class="fas fa-layer-group"></i> Flashcards - Sala de Aula</h2>
+        <div class="flashcard-container">
+          <div class="flashcard-inner" id="flashcardCard" onclick="flipFlashcard()">
+            <div id="fcContent" style="font-size: 2.5rem; font-weight: bold; margin-bottom: 10px;">老师</div>
+            <div id="fcSub" style="color: var(--text-sub); font-size: 1.1rem;">lǎoshī - Clique para ver a tradução</div>
+          </div>
+          <div class="flashcard-controls">
+            <button class="header-btn" style="background: var(--primary-red);" onclick="prevFlashcard()"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="header-btn" style="background: var(--primary-red);" onclick="nextFlashcard()">Próximo <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: QUIZ & TREINO INTERATIVO -->
+      <div id="viewQuiz" class="dynamic-view">
+        <h2 style="margin-bottom: 20px; text-align: center;"><i class="fas fa-gamepad"></i> Quiz - Sala de Aula</h2>
+        <div class="quiz-container">
+          <div id="quizQuestionBox" style="font-size: 1.2rem; font-weight: bold; margin-bottom: 20px; text-align: center;"></div>
+          <div id="quizOptionsBox"></div>
+          <div style="text-align: center; margin-top: 20px;">
+            <button class="header-btn" style="background: var(--primary-red); display: inline-flex;" onclick="loadQuizQuestion()">Próxima Pergunta</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <script src="js\saladeaula.js"></script>
+  </body>
+
+</html>

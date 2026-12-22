@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Consoantes em Mandarim</title>
+    <!-- Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css\consoantes.css">
+
+  </head>
+
+  <body class="bg-gray-100 text-gray-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- CABEÇALHO PADRONIZADO (Conforme Imagem de Referência) -->
+    <header class="top-header">
+      <div class="header-container">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - Fonética e Consoantes</p>
+          </div>
+        </a>
+        <!-- Botões de Navegação dos Modos de Estudo (Direita Header) -->
+        <div class="flex items-center space-x-2 w-full md:w-auto justify-center md:justify-end overflow-x-auto pb-1 md:pb-0">
+          <button id="btn-mode-vocab" onclick="setMode('vocab')" class="tab-btn px-4 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center space-x-2 transition-all shadow-sm bg-white text-brand-red hover:bg-red-50">
+            <i class="fas fa-book-open"></i>
+            <span>Tabela / Estudo</span>
+          </button>
+          <button id="btn-mode-flashcards" onclick="setMode('flashcards')" class="tab-btn px-4 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center space-x-2 transition-all shadow-sm bg-brand-redDark text-white hover:bg-red-800 hover:text-brand-yellow">
+            <i class="fas fa-layer-group"></i>
+            <span>Flashcards</span>
+          </button>
+          <button id="btn-mode-quiz" onclick="setMode('quiz')" class="tab-btn px-4 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center space-x-2 transition-all shadow-sm bg-brand-redDark text-white hover:bg-red-800 hover:text-brand-yellow">
+            <i class="fas fa-gamepad"></i>
+            <span>Quiz & Treino</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARRA SUB-HEADER DE BUSCA E FILTROS -->
+    <section class="bg-white border-b border-gray-200 shadow-sm py-3 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-3 items-center justify-between">
+
+        <!-- Campo de Busca -->
+        <div class="relative w-full md:w-80">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+            <i class="fas fa-search"></i>
+          </span>
+          <input type="text" id="searchInput" oninput="filterContent()" placeholder="Buscar consoante, exemplo ou som..." class="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-brand-red focus:bg-white transition-all">
+        </div>
+
+        <!-- Filtros de Grupos de Consoantes -->
+        <div id="group-filters" class="flex flex-wrap gap-1.5 items-center justify-center md:justify-end text-xs w-full md:w-auto">
+          <button onclick="filterGroup('todos')" class="filter-btn active bg-brand-red text-white px-3 py-1.5 rounded-full font-medium shadow-sm transition">Todos</button>
+          <button onclick="filterGroup('g1')" class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full font-medium transition">1º (B,P,M,F)</button>
+          <button onclick="filterGroup('g2')" class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full font-medium transition">2º (D,T,N,L)</button>
+          <button onclick="filterGroup('g3')" class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full font-medium transition">3º (G,K,H)</button>
+          <button onclick="filterGroup('g4')" class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full font-medium transition">4º (J,Q,X)</button>
+          <button onclick="filterGroup('g5')" class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full font-medium transition">5º (ZH,CH,SH,R)</button>
+          <button onclick="filterGroup('g6')" class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full font-medium transition">6º (Z,C,S)</button>
+          <button onclick="filterGroup('g7')" class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full font-medium transition">7º (Y,W)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTAINER PRINCIPAL (LAYOUT COM SIDEBAR) -->
+    <div class="flex-1 max-w-7xl w-full mx-auto flex">
+
+      <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8">
+
+        <!-- VIEW 1: TABELA INTERATIVA DE ESTUDO -->
+        <div id="view-vocab" class="space-y-6">
+          <div id="groups-container" class="space-y-6">
+            <!-- Grupos serão renderizados dinamicamente via JS -->
+          </div>
+
+          <!-- OBSERVATÓRIO & REGRAS FONÉTICAS -->
+          <div class="bg-gradient-to-br from-red-50 to-orange-50 border border-red-200 rounded-2xl p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-brand-red flex items-center space-x-2 mb-3">
+              <i class="fas fa-info-circle"></i>
+              <span>Principais Detalhes e Regras de Articulação</span>
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700">
+              <li class="flex items-start"><i class="fas fa-check-circle text-brand-red mt-1 mr-2"></i><span><strong>Sons Aspirados vs. Não Aspirados:</strong> Ao contrário do português, o Mandarim diferencia consoantes pelo sopro de ar (ex: <b>B</b> é "pó" sem ar, enquanto <b>P</b> solta uma explosão de ar).</span></li>
+              <li class="flex items-start"><i class="fas fa-check-circle text-brand-red mt-1 mr-2"></i><span><strong>Sons Retroflexos (ZH, CH, SH, R):</strong> Exigem a ponta da língua curvada para trás em direção ao céu da boca (palato duro).</span></li>
+              <li class="flex items-start"><i class="fas fa-check-circle text-brand-red mt-1 mr-2"></i><span><strong>Sons Palatais (J, Q, X):</strong> A língua se espalha contra o céu da boca com o ar saindo lateralmente.</span></li>
+              <li class="flex items-start"><i class="fas fa-check-circle text-brand-red mt-1 mr-2"></i><span><strong>Iniciais Semiconsoantes (Y, W):</strong> Têm som semelhante a "i" e "u" quando precedem vogais no Pinyin.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- VIEW 2: FLASHCARDS INTERATIVOS -->
+        <div id="view-flashcards" class="hidden space-y-6">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 text-center max-w-xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+              <span id="flashcard-counter" class="text-xs font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">Carta 1 de 21</span>
+              <button onclick="speakCurrentCard()" class="text-brand-red hover:text-red-700 p-2 rounded-full hover:bg-red-50 text-xl" title="Ouvir som">
+                <i class="fas fa-volume-up"></i>
+              </button>
+            </div>
+
+            <!-- CARD COM FLIP -->
+            <div class="perspective-1000 w-full h-72 cursor-pointer" onclick="flipCard()">
+              <div id="flashcard-inner" class="card-flip w-full h-full relative transform-style-3d rounded-2xl shadow-lg border-2 border-brand-red/20 bg-gradient-to-br from-white to-red-50/30 flex items-center justify-center p-6 text-center">
+
+                <!-- FRENTE DO CARD -->
+                <div class="absolute inset-0 backface-hidden flex flex-col items-center justify-center p-6">
+                  <span class="text-xs font-semibold text-brand-red uppercase tracking-wider mb-2" id="fc-group-title">1º Grupo</span>
+                  <h3 class="text-6xl font-black text-gray-900 mb-2" id="fc-letter">B</h3>
+                  <p class="text-xs text-gray-400 mt-4">(Clique para virar o card)</p>
+                </div>
+
+                <!-- VERSO DO CARD -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 flex flex-col items-center justify-center p-6 bg-brand-red text-white rounded-2xl">
+                  <span class="text-xs uppercase font-medium text-yellow-300 mb-1">Equivalente em Português</span>
+                  <p class="text-2xl font-bold mb-3" id="fc-pt">(pó) de Pombo</p>
+                  <span class="text-xs uppercase font-medium text-yellow-300 mb-1">Característica de Articulação</span>
+                  <p class="text-sm font-medium text-red-100" id="fc-articulation">Som não aspirado (não assopra)</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONTROLES DOS FLASHCARDS -->
+            <div class="flex items-center justify-between mt-6">
+              <button onclick="prevCard()" class="px-5 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold text-sm rounded-xl transition flex items-center space-x-2">
+                <i class="fas fa-arrow-left"></i>
+                <span>Anterior</span>
+              </button>
+              <button onclick="speakCurrentCard()" class="px-4 py-2.5 bg-yellow-100 text-yellow-800 hover:bg-yellow-200 font-semibold text-sm rounded-xl transition flex items-center space-x-2">
+                <i class="fas fa-volume-up"></i>
+                <span>Ouvir</span>
+              </button>
+              <button onclick="nextCard()" class="px-5 py-2.5 bg-brand-red hover:bg-brand-redDark text-white font-semibold text-sm rounded-xl transition flex items-center space-x-2">
+                <span>Próxima</span>
+                <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: QUIZ & TREINO -->
+        <div id="view-quiz" class="hidden space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 max-w-2xl mx-auto">
+
+            <!-- Cabeçalho do Quiz -->
+            <div class="flex items-center justify-between border-b pb-4 mb-6">
+              <div>
+                <h3 class="text-xl font-bold text-gray-900">Quiz de Pronúncia & Fonética</h3>
+                <p class="text-xs text-gray-500">Teste seus conhecimentos sobre as consoantes em Mandarim</p>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-gray-400">Pontuação</span>
+                <p class="text-xl font-black text-brand-red" id="quiz-score">0</p>
+              </div>
+            </div>
+
+            <!-- Pergunta -->
+            <div id="quiz-body">
+              <div class="mb-6">
+                <span class="text-xs font-semibold text-brand-red uppercase tracking-wider" id="quiz-q-num">Pergunta 1 de 5</span>
+                <h4 class="text-lg font-bold text-gray-800 mt-1" id="quiz-question">Como se pronuncia a consoante 'B' no Pinyin?</h4>
+              </div>
+
+              <!-- Opções -->
+              <div class="space-y-3" id="quiz-options">
+                <!-- Opções dinâmicas via JS -->
+              </div>
+
+              <!-- Feedback -->
+              <div id="quiz-feedback" class="mt-4 p-3 rounded-xl text-sm font-medium hidden"></div>
+
+              <!-- Botão de Próxima -->
+              <div class="mt-6 flex justify-end">
+                <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 bg-brand-red hover:bg-brand-redDark text-white font-semibold text-sm rounded-xl transition">
+                  Próxima Pergunta <i class="fas fa-chevron-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Resultado do Quiz -->
+            <div id="quiz-result" class="hidden text-center py-8">
+              <div class="w-16 h-16 bg-yellow-100 text-brand-yellow text-3xl rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-trophy"></i>
+              </div>
+              <h4 class="text-2xl font-black text-gray-900 mb-2">Treino Concluído!</h4>
+              <p class="text-gray-600 text-sm mb-6">Você acertou <strong id="final-score" class="text-brand-red">0</strong> de <span id="final-total">5</span> perguntas.</p>
+              <button onclick="startQuiz()" class="px-6 py-3 bg-brand-red hover:bg-brand-redDark text-white font-bold rounded-xl shadow transition">
+                Tentar Novamente
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+    <script src="js/junto3.js"></script>
+  </body>
+
+</html>

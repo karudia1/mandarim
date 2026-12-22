@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Guia Prático para Iniciantes</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/expressoes_niveis_diferentes.css">
+  </head>
+
+  <body>
+
+    <!-- HEADER PADRONIZADO -->
+    <header class="top-header">
+      <div class="header-container">
+
+        <!-- Left Branding -->
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático para Iniciantes</p>
+          </div>
+        </a>
+
+        <!-- Right Nav Tabs -->
+        <div class="header-actions">
+          <button id="tab-btn-cards" onclick="switchTab('cards')" class="header-btn active">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Frases (<span id="header-total-count">50</span>)</span>
+          </button>
+          <button id="tab-btn-flashcards" onclick="switchTab('flashcards')" class="header-btn">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>Flashcards</span>
+          </button>
+          <button id="tab-btn-quiz" onclick="switchTab('quiz')" class="header-btn">
+            <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+            <span>Quiz & Treino</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex-1 w-full space-y-4">
+
+      <!-- VIEW 1: FRASES LIST -->
+      <section id="view-cards" class="space-y-4">
+
+        <!-- White Search & Tool Card -->
+        <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-3">
+
+          <!-- Search Box -->
+          <div class="relative w-full lg:w-96">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" id="search-input" oninput="applyFilters()" placeholder="Buscar hanzi, pinyin ou português..." class="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500/30 transition">
+            <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Speed Control & Favorites Filter -->
+          <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 w-full lg:w-auto">
+
+            <!-- Speed Selector -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-500 border border-slate-200/60">
+              <span class="px-2 flex items-center gap-1 text-[11px] font-medium text-slate-500">
+                <i data-lucide="gauge" class="w-3.5 h-3.5 text-slate-400"></i> Velocidade:
+              </span>
+              <button onclick="setAudioSpeed(0.5, this)" class="speed-btn px-2 py-1 rounded-lg hover:text-slate-800 transition">0.5x</button>
+              <button onclick="setAudioSpeed(0.75, this)" class="speed-btn px-2 py-1 rounded-lg hover:text-slate-800 transition">0.75x</button>
+              <button onclick="setAudioSpeed(1.0, this)" class="speed-btn px-2.5 py-1 rounded-lg bg-white text-slate-900 font-bold shadow-xs">1x Padrão</button>
+              <button onclick="setAudioSpeed(1.25, this)" class="speed-btn px-2 py-1 rounded-lg hover:text-slate-800 transition flex items-center gap-0.5">1.25x <i data-lucide="zap" class="w-3 h-3 text-amber-500"></i></button>
+            </div>
+
+            <!-- Favorites Toggle -->
+            <button id="btn-fav-filter" onclick="toggleFavoriteFilter()" class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 hover:border-amber-400 transition shrink-0">
+              <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400" id="fav-filter-icon"></i>
+              <span>Todos</span>
+              <span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px]" id="fav-counter-badge">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Categories Horizontal Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto w-full py-1" id="category-pills">
+          <!-- Dynamic categories populated by JS -->
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1 pt-1">
+          <div>Exibindo <span id="visible-count" class="font-bold text-slate-900">50</span> expressões de 50</div>
+          <div class="flex items-center gap-4 font-medium text-[11px]">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Beginner</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Intermediate</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Advanced</span>
+          </div>
+        </div>
+
+        <!-- Expressions Grid -->
+        <div id="expressions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Cards injected dynamically -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+          <i data-lucide="search-x" class="w-12 h-12 text-slate-400 mx-auto mb-3"></i>
+          <h3 class="text-base font-bold text-slate-700">Nenhuma expressão encontrada</h3>
+          <p class="text-xs text-slate-500 mt-1">Tente buscar outros termos ou selecione a categoria "Todas".</p>
+          <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-[#d32f2f] text-white rounded-xl text-xs font-bold hover:bg-red-700 transition">
+            Limpar Filtros
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FLASHCARDS MODE -->
+      <section id="view-flashcards" class="hidden max-w-xl mx-auto py-6 space-y-6">
+        <div class="text-center space-y-1">
+          <h2 class="text-2xl font-black text-slate-900">Modo Flashcards</h2>
+          <p class="text-xs text-slate-500">Clique no card para girar e ver as 3 opções de pronúncia</p>
+        </div>
+
+        <!-- Card Container -->
+        <div class="relative w-full h-[400px] perspective-1000 cursor-pointer" onclick="flipFlashcard()">
+          <div id="flashcard-inner" class="w-full h-full duration-500 transform-style-3d transition-transform relative rounded-3xl shadow-lg bg-white">
+
+            <!-- Front (Concept) -->
+            <div class="absolute inset-0 w-full h-full bg-white rounded-3xl border-2 border-slate-200 p-8 flex flex-col justify-between items-center text-center backface-hidden">
+              <div class="flex justify-between w-full items-center">
+                <span id="fc-category" class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full">Categoria</span>
+                <span id="fc-counter" class="text-xs font-bold text-slate-400">1 / 50</span>
+              </div>
+
+              <div class="my-auto space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Conceito Principal</span>
+                <h3 id="fc-english" class="text-3xl font-black text-slate-900">I think</h3>
+                <p id="fc-portuguese" class="text-lg font-medium text-slate-500">Eu acho</p>
+              </div>
+
+              <div class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                Clique para revelar os níveis em Chinês
+              </div>
+            </div>
+
+            <!-- Back (3 Chinese Levels) -->
+            <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-3xl border-2 border-slate-800 p-6 flex flex-col justify-between rotate-y-180 backface-hidden">
+              <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <span id="fc-back-title" class="text-sm font-bold text-amber-400">I think / Eu acho</span>
+                <span class="text-xs text-slate-400">3 Níveis de Expressão</span>
+              </div>
+
+              <div class="space-y-3 my-auto text-left">
+                <!-- Beginner -->
+                <div class="p-3 bg-slate-800 rounded-xl border border-sky-500/30 flex items-center justify-between">
+                  <div>
+                    <div class="flex items-center gap-2 mb-0.5">
+                      <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 bg-sky-500 text-white rounded">Beginner</span>
+                      <span class="text-xs text-sky-300 font-mono" id="fc-beg-pinyin">wǒ jué de</span>
+                    </div>
+                    <div class="text-xl font-bold tracking-wide chinese-text" id="fc-beg-hanzi">我觉得</div>
+                  </div>
+                  <button onclick="event.stopPropagation(); speakText(currentFlashcard.beginner.hanzi)" class="text-slate-400 hover:text-sky-400 p-2">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- Intermediate -->
+                <div class="p-3 bg-slate-800 rounded-xl border border-amber-500/30 flex items-center justify-between">
+                  <div>
+                    <div class="flex items-center gap-2 mb-0.5">
+                      <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 bg-amber-500 text-white rounded">Intermediate</span>
+                      <span class="text-xs text-amber-300 font-mono" id="fc-int-pinyin">wǒ rèn wéi</span>
+                    </div>
+                    <div class="text-xl font-bold tracking-wide chinese-text" id="fc-int-hanzi">我认为</div>
+                  </div>
+                  <button onclick="event.stopPropagation(); speakText(currentFlashcard.intermediate.hanzi)" class="text-slate-400 hover:text-amber-400 p-2">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- Advanced -->
+                <div class="p-3 bg-slate-800 rounded-xl border border-red-500/30 flex items-center justify-between">
+                  <div>
+                    <div class="flex items-center gap-2 mb-0.5">
+                      <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 bg-red-500 text-white rounded">Advanced</span>
+                      <span class="text-xs text-red-300 font-mono" id="fc-adv-pinyin">zài wǒ kàn lái</span>
+                    </div>
+                    <div class="text-xl font-bold tracking-wide chinese-text" id="fc-adv-hanzi">在我看来</div>
+                  </div>
+                  <button onclick="event.stopPropagation(); speakText(currentFlashcard.advanced.hanzi)" class="text-slate-400 hover:text-red-400 p-2">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-center text-xs text-slate-500 pt-2 border-t border-slate-800">
+                Clique para voltar ao frente
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center justify-between gap-4">
+          <button onclick="prevFlashcard()" class="flex-1 py-3 bg-white border border-slate-200 rounded-xl font-bold text-sm hover:bg-slate-50 transition flex items-center justify-center gap-2 shadow-xs">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Anterior
+          </button>
+          <button onclick="shuffleFlashcards()" class="p-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 transition shadow-xs" title="Embaralhar">
+            <i data-lucide="shuffle" class="w-5 h-5"></i>
+          </button>
+          <button onclick="nextFlashcard()" class="flex-1 py-3 bg-[#d32f2f] text-white rounded-xl font-bold text-sm hover:bg-red-700 transition flex items-center justify-center gap-2 shadow-md">
+            Próximo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: QUIZ MODE -->
+      <section id="view-quiz" class="hidden max-w-xl mx-auto py-6 space-y-6">
+        <div class="text-center space-y-1">
+          <h2 class="text-2xl font-black text-slate-900">Desafio Mandarim</h2>
+          <p class="text-xs text-slate-500">Escolha a expressão correspondente ao nível exigido</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xl space-y-6">
+          <!-- Quiz Header -->
+          <div class="flex justify-between items-center pb-4 border-b border-slate-100">
+            <span id="quiz-level-badge" class="px-2.5 py-1 text-[11px] font-bold uppercase rounded-md bg-sky-100 text-sky-700">
+              Nível: Intermediate
+            </span>
+            <div class="text-xs font-extrabold text-slate-400">
+              Pontuação: <span id="quiz-score" class="text-emerald-600 text-sm">0</span>
+            </div>
+          </div>
+
+          <!-- Question -->
+          <div class="space-y-1 text-center py-2">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Como se diz em Chinês:</span>
+            <h3 id="quiz-question" class="text-2xl font-black text-slate-900">"I think" (Eu acho)</h3>
+            <p id="quiz-target-level" class="text-xs font-semibold text-amber-600">Forma Intermediária</p>
+          </div>
+
+          <!-- Multiple Choice Options -->
+          <div id="quiz-options" class="space-y-3">
+            <!-- Dynamic options -->
+          </div>
+
+          <!-- Feedback -->
+          <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-center text-sm font-bold">
+            <!-- Dynamic message -->
+          </div>
+
+          <!-- Next button -->
+          <button id="btn-next-quiz" onclick="generateQuizQuestion()" class="hidden w-full py-3 bg-[#d32f2f] text-white font-bold rounded-xl hover:bg-red-700 transition flex items-center justify-center gap-2">
+            Próxima Pergunta <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Script JavaScript -->
+    <script src="js/expressoes_niveis_diferentes.js"></script>
+  </body>
+
+</html>

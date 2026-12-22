@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadro de Pronúncia: Sons Iniciais, Vogais e Finais (Pinyin)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/vogais.css">
+  <style>
+    /* Abas principais (Consoantes / Vogais) */
+    .domain-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .domain-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .domain-btn.active {
+      background: var(--primary-red, #b91c1c);
+      color: #fff;
+      border-color: var(--primary-red, #b91c1c);
+    }
+
+    /* Estilos específicos herdados de apresentacao_sons.html */
+    .sound-badge {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-red);
+      background: #fdf2f2;
+      padding: 4px 12px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .num-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .asp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .flashcard-back .sub-note {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+    .quiz-feedback {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 20px;
+    }
+    .vowel-badge {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-red, #b91c1c);
+      background: #fdf2f2;
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .audio-tag {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Cabeçalho Padronizado -->
+  <header class="top-header">
+    <div class="header-container">
+      <a href="index.html" class="header-brand">
+        <div class="logo-icon">漢</div>
+        <div class="header-text">
+          <h1>Quadro de Pronúncia: Mandarim (Pinyin)</h1>
+          <p>Sons Iniciais (Consoantes), Vogais e Finais — Tabelas, Flashcards e Quiz</p>
+        </div>
+      </a>
+      <div class="header-nav-right">
+        <button class="nav-btn active" id="btnTable" onclick="switchMode('table')"><i class="fa-solid fa-book-open"></i> Tabela / Geral</button>
+        <button class="nav-btn" id="btnCards" onclick="switchMode('cards')"><i class="fas fa-layer-group"></i> Flashcards</button>
+        <button class="nav-btn" id="btnQuiz" onclick="switchMode('quiz')"><i class="fas fa-gamepad"></i> Quiz &amp; Treino</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <!-- Barra de Busca e Filtros -->
+    <div class="control-card" id="filterCard">
+      <!-- Seletor de Domínio: Todos / Sons Iniciais / Vogais & Finais -->
+      <div class="domain-bar" id="domainBar">
+        <button class="domain-btn active" data-domain="all" onclick="switchDomain('all', this)">Tudo (60)</button>
+        <button class="domain-btn" data-domain="initials" onclick="switchDomain('initials', this)">Sons Iniciais (23)</button>
+        <button class="domain-btn" data-domain="vowels" onclick="switchDomain('vowels', this)">Vogais e Finais (37)</button>
+      </div>
+
+      <div class="controls search-row">
+        <input id="searchBox" type="text" placeholder="🔍 Buscar inicial (B, P, ZH, Q...), vogal (a, üe, ang...), família, som ou articulação..." oninput="applyFilters()">
+      </div>
+
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <div class="group-filters" id="groupFilters"></div>
+
+        <div class="study-controls hidden" id="cardControls">
+          <button onclick="flipAll()">Mostrar Respostas</button>
+          <button onclick="resetCards()">Ocultar Respostas</button>
+          <button onclick="shuffleCards()">🔀 Embaralhar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISÃO 1: TABELAS ORGANIZADAS -->
+    <div id="table-view">
+      <!-- SEÇÃO: SONS INICIAIS (23) -->
+      <div class="group-section" data-domain="initials" data-group="labiais">
+        <h2>1. Labiais (4) — Sons Iniciais</h2>
+        <div class="group-desc"><strong>Articulação:</strong> Sons produzidos com os lábios.</div>
+        <table class="custom-table">
+          <thead>
+            <tr><th>Inicial</th><th>Família</th><th>Aspiração</th><th>Característica de Articulação</th></tr>
+          </thead>
+          <tbody>
+            <tr data-search="1 b labiais nao aspirado labios"><td data-label="Inicial"><span class="num-pill">1</span><span class="sound-badge">B</span></td><td>Labiais</td><td>Não aspirado</td><td>Som produzido com os lábios.</td></tr>
+            <tr data-search="2 p labiais aspirado labios house"><td data-label="Inicial"><span class="num-pill">2</span><span class="sound-badge">P</span><span class="asp-pill"><i class="fas fa-wind"></i> Aspirado</span></td><td>Labiais</td><td>Aspirado</td><td>Som labial com sopro forte de ar (como H em "house").</td></tr>
+            <tr data-search="3 m labiais nao aspirado labios"><td data-label="Inicial"><span class="num-pill">3</span><span class="sound-badge">M</span></td><td>Labiais</td><td>Não aspirado</td><td>Som nasal/bilabial produzido com os lábios.</td></tr>
+            <tr data-search="4 f labiais nao aspirado labios"><td data-label="Inicial"><span class="num-pill">4</span><span class="sound-badge">F</span></td><td>Labiais</td><td>Não aspirado</td><td>Som produzido com os lábios.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group-section" data-domain="initials" data-group="dentais">
+        <h2>2. Dentais (4) — Sons Iniciais</h2>
+        <div class="group-desc"><strong>Articulação:</strong> Sons produzidos com a ponta da língua atrás dos dentes.</div>
+        <table class="custom-table">
+          <thead>
+            <tr><th>Inicial</th><th>Família</th><th>Aspiração</th><th>Característica de Articulação</th></tr>
+          </thead>
+          <tbody>
+            <tr data-search="5 d dentais nao aspirado lingua dentes"><td data-label="Inicial"><span class="num-pill">5</span><span class="sound-badge">D</span></td><td>Dentais</td><td>Não aspirado</td><td>Ponta da língua atrás dos dentes.</td></tr>
+            <tr data-search="6 t dentais aspirado lingua dentes house"><td data-label="Inicial"><span class="num-pill">6</span><span class="sound-badge">T</span><span class="asp-pill"><i class="fas fa-wind"></i> Aspirado</span></td><td>Dentais</td><td>Aspirado</td><td>Ponta da língua atrás dos dentes com sopro aspirado.</td></tr>
+            <tr data-search="7 n dentais nao aspirado lingua dentes"><td data-label="Inicial"><span class="num-pill">7</span><span class="sound-badge">N</span></td><td>Dentais</td><td>Não aspirado</td><td>Ponta da língua atrás dos dentes.</td></tr>
+            <tr data-search="8 l dentais nao aspirado lingua dentes"><td data-label="Inicial"><span class="num-pill">8</span><span class="sound-badge">L</span></td><td>Dentais</td><td>Não aspirado</td><td>Ponta da língua atrás dos dentes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group-section" data-domain="initials" data-group="velares">
+        <h2>3. Velares (3) — Sons Iniciais</h2>
+        <div class="group-desc"><strong>Articulação:</strong> Sons produzidos com o dorso da língua tocando a parte mole do céu da boca, já perto da garganta.</div>
+        <table class="custom-table">
+          <thead>
+            <tr><th>Inicial</th><th>Família</th><th>Aspiração</th><th>Característica de Articulação</th></tr>
+          </thead>
+          <tbody>
+            <tr data-search="9 g velares nao aspirado garganta"><td data-label="Inicial"><span class="num-pill">9</span><span class="sound-badge">G</span></td><td>Velares</td><td>Não aspirado</td><td>Dorso da língua na parte mole do céu da boca.</td></tr>
+            <tr data-search="10 k velares aspirado garganta house"><td data-label="Inicial"><span class="num-pill">10</span><span class="sound-badge">K</span><span class="asp-pill"><i class="fas fa-wind"></i> Aspirado</span></td><td>Velares</td><td>Aspirado</td><td>Dorso da língua na parte mole do céu da boca com sopro.</td></tr>
+            <tr data-search="11 h velares nao aspirado garganta"><td data-label="Inicial"><span class="num-pill">11</span><span class="sound-badge">H</span></td><td>Velares</td><td>Não aspirado</td><td>Dorso da língua próximo à parte mole do céu da boca.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group-section" data-domain="initials" data-group="palatais">
+        <h2>4. Palatais (3) — Sons Iniciais</h2>
+        <div class="group-desc"><strong>Articulação:</strong> O dorso da língua deve estar posicionado próximo ao céu da boca. Para pronunciar <strong>ji, qi, xi</strong> tente articular “dji”, “tchi” e “xi” apoiando a ponta da língua nos dentes incisivos inferiores.</div>
+        <table class="custom-table">
+          <thead>
+            <tr><th>Inicial</th><th>Família</th><th>Aspiração</th><th>Característica de Articulação</th></tr>
+          </thead>
+          <tbody>
+            <tr data-search="12 j palatais nao aspirado ji dji"><td data-label="Inicial"><span class="num-pill">12</span><span class="sound-badge">J</span></td><td>Palatais</td><td>Não aspirado</td><td>Ex.: <em>ji</em> (“dji”) com ponta da língua nos incisivos inferiores.</td></tr>
+            <tr data-search="13 q palatais aspirado qi tchi house"><td data-label="Inicial"><span class="num-pill">13</span><span class="sound-badge">Q</span><span class="asp-pill"><i class="fas fa-wind"></i> Aspirado</span></td><td>Palatais</td><td>Aspirado</td><td>Ex.: <em>qi</em> (“tchi”) com sopro aspirado.</td></tr>
+            <tr data-search="14 x palatais nao aspirado xi"><td data-label="Inicial"><span class="num-pill">14</span><span class="sound-badge">X</span></td><td>Palatais</td><td>Não aspirado</td><td>Ex.: <em>xi</em> (“xi”) com dorso próximo ao céu da boca.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group-section" data-domain="initials" data-group="retroflexas">
+        <h2>5. Retroflexas (4) — Sons Iniciais</h2>
+        <div class="group-desc"><strong>Articulação:</strong> Sons produzidos com a ponta da língua “retrocedendo” em direção ao céu da boca. Os três primeiros sons diferem dos palatais e sibilantes pela posição da língua: aqui, ela está mais perto do palato, e não logo atrás dos dentes. Para pronunciar <strong>zhu, chu, shu, ru</strong> tente articular “dju”, “tchu”, “chu”, “ju” com a ponta da língua no início do céu da boca.</div>
+        <table class="custom-table">
+          <thead>
+            <tr><th>Inicial</th><th>Família</th><th>Aspiração</th><th>Característica de Articulação</th></tr>
+          </thead>
+          <tbody>
+            <tr data-search="15 zh retroflexas nao aspirado zhu dju"><td data-label="Inicial"><span class="num-pill">15</span><span class="sound-badge">ZH</span></td><td>Retroflexas</td><td>Não aspirado</td><td>Ex.: <em>zhu</em> (“dju”) com ponta retrocedida.</td></tr>
+            <tr data-search="16 ch retroflexas aspirado chu tchu house"><td data-label="Inicial"><span class="num-pill">16</span><span class="sound-badge">CH</span><span class="asp-pill"><i class="fas fa-wind"></i> Aspirado</span></td><td>Retroflexas</td><td>Aspirado</td><td>Ex.: <em>chu</em> (“tchu”) com sopro aspirado.</td></tr>
+            <tr data-search="17 sh retroflexas nao aspirado shu chu"><td data-label="Inicial"><span class="num-pill">17</span><span class="sound-badge">SH</span></td><td>Retroflexas</td><td>Não aspirado</td><td>Ex.: <em>shu</em> (“chu”) próximo ao palato.</td></tr>
+            <tr data-search="18 r retroflexas nao aspirado ru ju"><td data-label="Inicial"><span class="num-pill">18</span><span class="sound-badge">R</span></td><td>Retroflexas</td><td>Não aspirado</td><td>Ex.: <em>ru</em> (“ju”) com língua no início do céu da boca.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group-section" data-domain="initials" data-group="sibilantes">
+        <h2>6. Sibilantes (3) — Sons Iniciais</h2>
+        <div class="group-desc"><strong>Articulação:</strong> Sons sibilantes, nos quais a língua canaliza um jato de ar que passa pelos dentes gerando um som que lembra uma mangueira de ar ou assobio. São produzidos com a ponta da língua atrás dos dentes incisivos superiores, como o <strong>ZZ</strong> em “pizza” e o <strong>TS</strong> em “cats”. As sílabas <strong>za, ca, sa</strong> são pronunciadas aproximadamente “dza”, “tsa” e “sa”.</div>
+        <table class="custom-table">
+          <thead>
+            <tr><th>Inicial</th><th>Família</th><th>Aspiração</th><th>Característica de Articulação</th></tr>
+          </thead>
+          <tbody>
+            <tr data-search="19 z sibilantes nao aspirado za dza pizza"><td data-label="Inicial"><span class="num-pill">19</span><span class="sound-badge">Z</span></td><td>Sibilantes</td><td>Não aspirado</td><td>Ex.: <em>za</em> (“dza”), como o ZZ em “pizza”.</td></tr>
+            <tr data-search="20 c sibilantes aspirado ca tsa cats house"><td data-label="Inicial"><span class="num-pill">20</span><span class="sound-badge">C</span><span class="asp-pill"><i class="fas fa-wind"></i> Aspirado</span></td><td>Sibilantes</td><td>Aspirado</td><td>Ex.: <em>ca</em> (“tsa”), como o TS em “cats”, com sopro.</td></tr>
+            <tr data-search="21 s sibilantes nao aspirado sa"><td data-label="Inicial"><span class="num-pill">21</span><span class="sound-badge">S</span></td><td>Sibilantes</td><td>Não aspirado</td><td>Ex.: <em>sa</em> (“sa”) com jato de ar pelos dentes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group-section" data-domain="initials" data-group="semivogais">
+        <h2>7. Semivogais Iniciais (2) — Sons Iniciais</h2>
+        <div class="group-desc"><strong>Articulação:</strong> A inicial <strong>Y</strong> tem o som de <strong>I</strong> breve como em “praia”, e <strong>W</strong> tem o som de <strong>U</strong> breve como em “Mauá”.</div>
+        <table class="custom-table">
+          <thead>
+            <tr><th>Inicial</th><th>Família</th><th>Aspiração</th><th>Característica de Articulação</th></tr>
+          </thead>
+          <tbody>
+            <tr data-search="22 y semivogais i breve praia"><td data-label="Inicial"><span class="num-pill">22</span><span class="sound-badge">Y</span></td><td>Semivogais Iniciais</td><td>Não aspirado</td><td>Som de <strong>I</strong> breve como em “praia”.</td></tr>
+            <tr data-search="23 w semivogais u breve maua"><td data-label="Inicial"><span class="num-pill">23</span><span class="sound-badge">W</span></td><td>Semivogais Iniciais</td><td>Não aspirado</td><td>Som de <strong>U</strong> breve como em “Mauá”.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SEÇÃO: VOGAIS E FINAIS (37) -->
+      <div class="group-section" data-domain="vowels" data-group="g1">
+        <h2>1. Finais Simples (Vogais Puras) - (a, o, e, i, u, ü)</h2>
+        <div class="group-desc">
+          <strong>Regra de Ouro:</strong> São a base de todo o sistema de pronúncia. A posição da boca deve ser mantida do início ao fim do som, sem oscilar.
+        </div>
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Letra</th>
+              <th>Equivalência / Palavras em Português</th>
+              <th>Exemplos Práticos</th>
+              <th>Característica de Articulação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-search="a pato abelha ta ma">
+              <td><span class="vowel-badge">a</span></td>
+              <td>Como o "á" em "pato" ou "abelha"</td>
+              <td><span class="audio-tag">tā</span> <span class="audio-tag">mǎ</span></td>
+              <td>Abra bem a boca sem tensionar a língua.</td>
+            </tr>
+            <tr data-search="o avo borboleta mo po">
+              <td><span class="vowel-badge">o</span></td>
+              <td>Como o "ô" em "avô" ou "borboleta"</td>
+              <td><span class="audio-tag">mò</span> <span class="audio-tag">pō</span></td>
+              <td>Arredonde bem os lábios. A meio caminho entre 'o' e 'a'.</td>
+            </tr>
+            <tr data-search="e elefante nojo zhe che">
+              <td><span class="vowel-badge">e</span></td>
+              <td>Como o "e" em "elefante" ou som de nojo "ãrh"</td>
+              <td><span class="audio-tag">zhè</span> <span class="audio-tag">chē</span></td>
+              <td>Sorria sem abrir muito a boca; force o som no fundo da garganta.</td>
+            </tr>
+            <tr data-search="i vi girafa zhi ci">
+              <td><span class="vowel-badge">i</span> (após z, c, s, zh, ch, sh, r)</td>
+              <td>Como o "i" em "girafa" ou "vi"</td>
+              <td><span class="audio-tag">zhī</span> <span class="audio-tag">cì</span></td>
+              <td>Som neutro/preso com os dentes alinhados.</td>
+            </tr>
+            <tr data-search="i indio ti qi">
+              <td><span class="vowel-badge">i</span> (após outras consoantes)</td>
+              <td>Como o "i" em "índio"</td>
+              <td><span class="audio-tag">tǐ</span> <span class="audio-tag">qì</span></td>
+              <td>Lábios bem esticados para os lados.</td>
+            </tr>
+            <tr data-search="u tu urso lu ju">
+              <td><span class="vowel-badge">u</span></td>
+              <td>Como o "u" em "tu" ou "urso"</td>
+              <td><span class="audio-tag">lù</span> <span class="audio-tag">jù</span></td>
+              <td>Lábios projetados em biquinho para a frente.</td>
+            </tr>
+            <tr data-search="u u alemao lu nu">
+              <td><span class="vowel-badge">ü</span></td>
+              <td>"u" francês ou "ü" alemão em "Grün"</td>
+              <td><span class="audio-tag">lǜ</span> <span class="audio-tag">nǚ</span></td>
+              <td>Boca em biquinho de "u", mas tentando pronunciar "i".</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group-section" data-domain="vowels" data-group="g2">
+        <h2>2. Finais Compostas (Ditongos e Tritongos)</h2>
+        <div class="group-desc">
+          Sons que deslizam suavemente de uma vogal para outra em um único sopro contínuo.
+        </div>
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Letra</th>
+              <th>Equivalência / Som em Português</th>
+              <th>Exemplos Práticos</th>
+              <th>Característica de Articulação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-search="ai pai papagaio hai bai">
+              <td><span class="vowel-badge">ai</span></td>
+              <td>Como "ai" em "pai" ou "papagaio"</td>
+              <td><span class="audio-tag">hǎi</span> <span class="audio-tag">bái</span></td>
+              <td>Transição rápida de 'a' aberto para 'i'.</td>
+            </tr>
+            <tr data-search="ei leite baleia mei gei">
+              <td><span class="vowel-badge">ei</span></td>
+              <td>Como "ei" em "leite" ou "baleia"</td>
+              <td><span class="audio-tag">měi</span> <span class="audio-tag">gěi</span></td>
+              <td>Início claro no 'e' e deslize imediato.</td>
+            </tr>
+            <tr data-search="ao pau bacalhau hao zao">
+              <td><span class="vowel-badge">ao</span></td>
+              <td>Como "au" em "pau" ou "bacalhau"</td>
+              <td><span class="audio-tag">hǎo</span> <span class="audio-tag">zǎo</span></td>
+              <td>Som cheio com lábios arredondando no fim.</td>
+            </tr>
+            <tr data-search="ou touro dou zhou">
+              <td><span class="vowel-badge">ou</span></td>
+              <td>Como "ôu" em "touro" (com 'ô' bem fechado)</td>
+              <td><span class="audio-tag">dōu</span> <span class="audio-tag">zhōu</span></td>
+              <td>Não pronuncie como o 'ou' aberto do PT.</td>
+            </tr>
+            <tr data-search="ia dia jiboia jia xia">
+              <td><span class="vowel-badge">ia</span></td>
+              <td>Como "iá" em "dia" ou "jiboia"</td>
+              <td><span class="audio-tag">jiā</span> <span class="audio-tag">xià</span></td>
+              <td>Deslize rápido do 'i' para o 'a'.</td>
+            </tr>
+            <tr data-search="ie dieta jie qie">
+              <td><span class="vowel-badge">ie</span></td>
+              <td>Como "ié" em "dieta" ou "diet"</td>
+              <td><span class="audio-tag">jié</span> <span class="audio-tag">qiě</span></td>
+              <td>Atenção: o 'e' ganha som de 'é' bem aberto.</td>
+            </tr>
+            <tr data-search="ua agua egua hua zhua">
+              <td><span class="vowel-badge">ua</span></td>
+              <td>Como "uá" em "água" ou "égua"</td>
+              <td><span class="audio-tag">huā</span> <span class="audio-tag">zhuā</span></td>
+              <td>Deslize fluido do biquinho para a boca aberta.</td>
+            </tr>
+            <tr data-search="uo suor continuo guo cuo">
+              <td><span class="vowel-badge">uo</span></td>
+              <td>Como "uô" em "suor" ou "contínuo"</td>
+              <td><span class="audio-tag">guō</span> <span class="audio-tag">cuò</span></td>
+              <td>Manter os lábios arredondados no processo.</td>
+            </tr>
+            <tr data-search="ue ue">
+              <td><span class="vowel-badge">üe</span></td>
+              <td>Biquinho de "ü" terminando em "é" aberto</td>
+              <td><span class="audio-tag">jué</span> <span class="audio-tag">què</span></td>
+              <td>Inicia em 'ü' e abre ligeiramente a boca.</td>
+            </tr>
+            <tr data-search="iao miau filial piao jiao">
+              <td><span class="vowel-badge">iao</span></td>
+              <td>Como "i-au" rápido (ex: miau / filial)</td>
+              <td><span class="audio-tag">piǎo</span> <span class="audio-tag">jiǎo</span></td>
+              <td>Três vogais fundidas em uma só emissão.</td>
+            </tr>
+            <tr data-search="uai paraguai mineiro kuai guai">
+              <td><span class="vowel-badge">uai</span></td>
+              <td>Como "uai" do sotaque mineiro / Paraguai</td>
+              <td><span class="audio-tag">kuài</span> <span class="audio-tag">guài</span></td>
+              <td>Transição tripla: 'u' -> 'a' -> 'i'.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group-section" data-domain="vowels" data-group="g3">
+        <h2>3. Finais Nasais Anteriores (Terminadas em "n")</h2>
+        <div class="group-desc">
+          Terminam com a ponta da língua tocando o céu da boca, logo atrás dos dentes superiores, travando a passagem de ar.
+        </div>
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Letra</th>
+              <th>Equivalência / Som em Português</th>
+              <th>Exemplos Práticos</th>
+              <th>Característica de Articulação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-search="an andorinha san wan">
+              <td><span class="vowel-badge">an</span></td>
+              <td>Como o "an" em "andorinha"</td>
+              <td><span class="audio-tag">sān</span> <span class="audio-tag">wán</span></td>
+              <td>Boca aberta no início; língua encosta no dente no final.</td>
+            </tr>
+            <tr data-search="en vento centopeia wen fen">
+              <td><span class="vowel-badge">en</span></td>
+              <td>Como o "ên" em "vento" ou "centopeia"</td>
+              <td><span class="audio-tag">wén</span> <span class="audio-tag">fèn</span></td>
+              <td>Som bastante fechado e contido.</td>
+            </tr>
+            <tr data-search="in lindo lince qin jin">
+              <td><span class="vowel-badge">in</span></td>
+              <td>Como o "in" em "lindo" ou "lince"</td>
+              <td><span class="audio-tag">qīn</span> <span class="audio-tag">jǐn</span></td>
+              <td>Sorria e finalize travando o ar na língua.</td>
+            </tr>
+            <tr data-search="ian hiena tian dian">
+              <td><span class="vowel-badge">ian</span></td>
+              <td>Soa como "i-én" (ex: hiena)</td>
+              <td><span class="audio-tag">tiān</span> <span class="audio-tag">diǎn</span></td>
+              <td>Atenção: o 'a' vira som de 'é' entre 'i' e 'n'.</td>
+            </tr>
+            <tr data-search="uan nuance yuan zhuan">
+              <td><span class="vowel-badge">uan</span></td>
+              <td>Como "u-án" em "nuance"</td>
+              <td><span class="audio-tag">yuán</span> <span class="audio-tag">zhuǎn</span></td>
+              <td>O 'u' desliza para o som nasal de 'an'.</td>
+            </tr>
+            <tr data-search="uan uan">
+              <td><span class="vowel-badge">üan</span></td>
+              <td>Biquinho de "ü" seguido do som "én"</td>
+              <td><span class="audio-tag">xuǎn</span> <span class="audio-tag">juǎn</span></td>
+              <td>Mistura do biquinho frontal com a nasal anterior.</td>
+            </tr>
+            <tr data-search="un uno cun kun">
+              <td><span class="vowel-badge">un</span></td>
+              <td>Soa como "u-ên" (abreviação de uen)</td>
+              <td><span class="audio-tag">cūn</span> <span class="audio-tag">kūn</span></td>
+              <td>Inicia em 'u', passa brevemente por 'e' e fecha em 'n'.</td>
+            </tr>
+            <tr data-search="un un grun">
+              <td><span class="vowel-badge">ün</span></td>
+              <td>Biquinho do "ü" terminando em "n"</td>
+              <td><span class="audio-tag">yún</span> <span class="audio-tag">qún</span></td>
+              <td>Mantenha os lábios no biquinho até travar na língua.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group-section" data-domain="vowels" data-group="g4">
+        <h2>4. Finais Nasais Posteriores (Terminadas em "ng")</h2>
+        <div class="group-desc">
+          O som é projetado para o fundo do nariz e da garganta (som gutural). A ponta da língua fica baixa e a base da língua sobe.
+        </div>
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Letra</th>
+              <th>Equivalência / Som em Português</th>
+              <th>Exemplos Práticos</th>
+              <th>Característica de Articulação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-search="ang caranguejo wang tang">
+              <td><span class="vowel-badge">ang</span></td>
+              <td>Como o "ang" em "caranguejo" (áã)</td>
+              <td><span class="audio-tag">wàng</span> <span class="audio-tag">tàng</span></td>
+              <td>Garganta bem aberta com ressonância nasal.</td>
+            </tr>
+            <tr data-search="eng lontra tengo zheng ceng">
+              <td><span class="vowel-badge">eng</span></td>
+              <td>Como o "êng" em "tengo-tengo" ou "lontra"</td>
+              <td><span class="audio-tag">zhèng</span> <span class="audio-tag">céng</span></td>
+              <td>Som profundo, emitido do fundo da boca.</td>
+            </tr>
+            <tr data-search="ing sing ingratidao ting bing">
+              <td><span class="vowel-badge">ing</span></td>
+              <td>Como o "ing" na palavra inglesa "sing"</td>
+              <td><span class="audio-tag">tǐng</span> <span class="audio-tag">bǐng</span></td>
+              <td>Estique os lábios e jogue o som para a nuca.</td>
+            </tr>
+            <tr data-search="ong longo cegonha zhong song">
+              <td><span class="vowel-badge">ong</span></td>
+              <td>Como "ông" em "longo" ou "cegonha"</td>
+              <td><span class="audio-tag">zhōng</span> <span class="audio-tag">sòng</span></td>
+              <td>Lábios arredondados com caixa de ressonância alta.</td>
+            </tr>
+            <tr data-search="iang lilian liang xiang">
+              <td><span class="vowel-badge">iang</span></td>
+              <td>Soa como "i-áng" aberto (ex: Lilian)</td>
+              <td><span class="audio-tag">liáng</span> <span class="audio-tag">xiāng</span></td>
+              <td>Deslize fluido do 'i' para o 'ang' posterior.</td>
+            </tr>
+            <tr data-search="uang zhuang guang">
+              <td><span class="vowel-badge">uang</span></td>
+              <td>Soa como "u-áng" bem aberto</td>
+              <td><span class="audio-tag">zhuāng</span> <span class="audio-tag">guāng</span></td>
+              <td>Deslize do 'u' para o som nasal gutural.</td>
+            </tr>
+            <tr data-search="iong xiong qiong">
+              <td><span class="vowel-badge">iong</span></td>
+              <td>Soa como "i-ông" arredondado</td>
+              <td><span class="audio-tag">xiōng</span> <span class="audio-tag">qióng</span></td>
+              <td>Combinação do 'i' inicial com a ressonância de 'ong'.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group-section" data-domain="vowels" data-group="g5">
+        <h2>5. Caso Especial: O Som Retroflexo e Erhua (er / -r)</h2>
+        <div class="group-desc">
+          Sons com a língua enrolada para trás sem encostar no céu da boca.
+        </div>
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Letra</th>
+              <th>Equivalência / Som em Português</th>
+              <th>Exemplos Práticos</th>
+              <th>Característica de Articulação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-search="er art caipira er er">
+              <td><span class="vowel-badge">er</span></td>
+              <td>"r" caipira de "porta" / "art" em inglês</td>
+              <td><span class="audio-tag">èr</span> <span class="audio-tag">ér</span></td>
+              <td>Enrole a ponta da língua para trás sem encostar em nada.</td>
+            </tr>
+            <tr data-search="kongr corn">
+              <td><span class="vowel-badge">kongr</span></td>
+              <td>Lembra a sonoridade de "corn" em inglês</td>
+              <td><span class="audio-tag">yòu kòngr</span> <span class="audio-tag">kòngr</span></td>
+              <td>O 'n' fica muito suave com a puxada do 'r'.</td>
+            </tr>
+            <tr data-search="wanr warning">
+              <td><span class="vowel-badge">wanr</span></td>
+              <td>Lembra "warning" em inglês (uãr)</td>
+              <td><span class="audio-tag">wánr</span></td>
+              <td>O 'n' fica praticamente mudo com a curva da língua.</td>
+            </tr>
+            <tr data-search="dianr scotland yard">
+              <td><span class="vowel-badge">dianr</span></td>
+              <td>Aproximadamente "diãr"</td>
+              <td><span class="audio-tag">diǎnr</span> <span class="audio-tag">yǒu yì diǎnr</span></td>
+              <td>Vogal nasalizada e enrolada ao final.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VISÃO 2: FLASHCARDS -->
+    <div id="cards-view" class="hidden">
+      <div id="cardCounter" style="margin-bottom: 15px; font-weight: 600; color: var(--text-sub);">60 cartões de estudo</div>
+      <div class="flashcards-grid" id="flashcardsGrid"></div>
+    </div>
+
+    <!-- VISÃO 3: QUIZ & TREINO -->
+    <div id="quiz-view" class="hidden">
+      <div id="quiz-container">
+        <h2 style="font-size: 22px; font-weight: bold; color: var(--primary-red);">🎯 Quiz &amp; Treino de Pronúncia (Pinyin)</h2>
+        <p id="quiz-score" style="color: var(--text-sub); font-size: 14px; margin-top: 5px;">Pontuação: 0 acertos</p>
+        <div style="margin-top: 25px;">
+          <p id="quizPrompt" style="font-size: 14px; font-weight: 600; color: var(--text-sub);">Identifique a categoria/resposta correta para:</p>
+          <div class="quiz-vowel" id="quizSound">B</div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+        <button onclick="nextQuizQuestion()" style="margin-top: 20px; background: var(--primary-red); color: white; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 600; cursor: pointer;">Próxima Pergunta ➡️</button>
+      </div>
+    </div>
+
+    <!-- Observações do Rodapé -->
+    <div class="footer-obs">
+      <strong style="color: var(--primary-red);">📌 Resumo Fonético (Sons Iniciais, Vogais e Finais):</strong>
+      <ul>
+        <li><strong>Sons Aspirados (P, T, K, Q, CH, C):</strong> O ar é soprado de maneira a fazer vibrar uma folha de papel colocada à frente da boca — como o <strong>H</strong> do inglês em “house”.</li>
+        <li><strong>Palatais vs. Retroflexas vs. Sibilantes:</strong> Diferenciam-se pela posição da língua (incisivos inferiores/dorso, palato recuado ou atrás dos incisivos superiores).</li>
+        <li><strong>Semivogais Iniciais:</strong> <code>Y</code> soa como <code>I</code> breve (“praia”) e <code>W</code> como <code>U</code> breve (“Mauá”).</li>
+        <li><strong>Regra do -n vs -ng:</strong> As finais terminadas em <code>-n</code> fecham na frente da boca com a língua nos dentes; as em <code>-ng</code> ecoam no fundo da garganta.</li>
+        <li><strong>Mudança do "e" e Caso do "i":</strong> <code>e</code> isolado soa como “ãrh” de garganta, mas em <code>ie</code>, <code>ian</code> e <code>üe</code> ganha som aberto de “é”. Após <code>zh, ch, sh, r, z, c, s</code>, o <code>i</code> é neutro/preso.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const INITIALS_DATA = [
+      { kind: 'initial', num: 1, letter: 'B', group: 'labiais', family: 'Labiais', aspirated: false, tip: 'Som produzido com os lábios.' },
+      { kind: 'initial', num: 2, letter: 'P', group: 'labiais', family: 'Labiais', aspirated: true, tip: 'Labial aspirado (sopro de H em "house").' },
+      { kind: 'initial', num: 3, letter: 'M', group: 'labiais', family: 'Labiais', aspirated: false, tip: 'Som nasal/bilabial produzido com os lábios.' },
+      { kind: 'initial', num: 4, letter: 'F', group: 'labiais', family: 'Labiais', aspirated: false, tip: 'Som produzido com os lábios.' },
+      { kind: 'initial', num: 5, letter: 'D', group: 'dentais', family: 'Dentais', aspirated: false, tip: 'Ponta da língua atrás dos dentes.' },
+      { kind: 'initial', num: 6, letter: 'T', group: 'dentais', family: 'Dentais', aspirated: true, tip: 'Dental aspirado (sopro de H em "house").' },
+      { kind: 'initial', num: 7, letter: 'N', group: 'dentais', family: 'Dentais', aspirated: false, tip: 'Ponta da língua atrás dos dentes.' },
+      { kind: 'initial', num: 8, letter: 'L', group: 'dentais', family: 'Dentais', aspirated: false, tip: 'Ponta da língua atrás dos dentes.' },
+      { kind: 'initial', num: 9, letter: 'G', group: 'velares', family: 'Velares', aspirated: false, tip: 'Dorso na parte mole do céu da boca.' },
+      { kind: 'initial', num: 10, letter: 'K', group: 'velares', family: 'Velares', aspirated: true, tip: 'Velar aspirado (sopro de H em "house").' },
+      { kind: 'initial', num: 11, letter: 'H', group: 'velares', family: 'Velares', aspirated: false, tip: 'Dorso próximo à parte mole do céu da boca.' },
+      { kind: 'initial', num: 12, letter: 'J', group: 'palatais', family: 'Palatais', aspirated: false, tip: 'Ex.: ji (“dji”) com língua nos incisivos inferiores.' },
+      { kind: 'initial', num: 13, letter: 'Q', group: 'palatais', family: 'Palatais', aspirated: true, tip: 'Ex.: qi (“tchi”) aspirado.' },
+      { kind: 'initial', num: 14, letter: 'X', group: 'palatais', family: 'Palatais', aspirated: false, tip: 'Ex.: xi (“xi”) com dorso próximo ao palato.' },
+      { kind: 'initial', num: 15, letter: 'ZH', group: 'retroflexas', family: 'Retroflexas', aspirated: false, tip: 'Ex.: zhu (“dju”) com ponta retrocedida.' },
+      { kind: 'initial', num: 16, letter: 'CH', group: 'retroflexas', family: 'Retroflexas', aspirated: true, tip: 'Ex.: chu (“tchu”) aspirado.' },
+      { kind: 'initial', num: 17, letter: 'SH', group: 'retroflexas', family: 'Retroflexas', aspirated: false, tip: 'Ex.: shu (“chu”) próximo ao palato.' },
+      { kind: 'initial', num: 18, letter: 'R', group: 'retroflexas', family: 'Retroflexas', aspirated: false, tip: 'Ex.: ru (“ju”) no início do céu da boca.' },
+      { kind: 'initial', num: 19, letter: 'Z', group: 'sibilantes', family: 'Sibilantes', aspirated: false, tip: 'Ex.: za (“dza”), como ZZ em “pizza”.' },
+      { kind: 'initial', num: 20, letter: 'C', group: 'sibilantes', family: 'Sibilantes', aspirated: true, tip: 'Ex.: ca (“tsa”) aspirado, como TS em “cats”.' },
+      { kind: 'initial', num: 21, letter: 'S', group: 'sibilantes', family: 'Sibilantes', aspirated: false, tip: 'Ex.: sa (“sa”) com jato de ar pelos dentes.' },
+      { kind: 'initial', num: 22, letter: 'Y', group: 'semivogais', family: 'Semivogais Iniciais', aspirated: false, tip: 'I breve como em “praia”.' },
+      { kind: 'initial', num: 23, letter: 'W', group: 'semivogais', family: 'Semivogais Iniciais', aspirated: false, tip: 'U breve como em “Mauá”.' }
+    ];
+
+    const VOWELS_DATA = [
+      { kind: 'vowel', num: 1, letter: 'a', group: 'g1', family: 'Finais Simples', equiv: 'Como o "á" em "pato" ou "abelha"', tip: 'Abra bem a boca sem tensionar a língua.' },
+      { kind: 'vowel', num: 2, letter: 'o', group: 'g1', family: 'Finais Simples', equiv: 'Como o "ô" em "avô" ou "borboleta"', tip: 'Arredonde bem os lábios.' },
+      { kind: 'vowel', num: 3, letter: 'e', group: 'g1', family: 'Finais Simples', equiv: 'Como "e" em "elefante" / "ãrh"', tip: 'Sorria sem abrir muito; som no fundo da garganta.' },
+      { kind: 'vowel', num: 4, letter: 'i (z,c,s,zh,ch,sh,r)', group: 'g1', family: 'Finais Simples', equiv: 'Como "i" em "girafa" ou "vi"', tip: 'Som neutro/preso com dentes alinhados.' },
+      { kind: 'vowel', num: 5, letter: 'i (outras)', group: 'g1', family: 'Finais Simples', equiv: 'Como o "i" em "índio"', tip: 'Lábios bem esticados para os lados.' },
+      { kind: 'vowel', num: 6, letter: 'u', group: 'g1', family: 'Finais Simples', equiv: 'Como o "u" em "tu" ou "urso"', tip: 'Lábios projetados em biquinho.' },
+      { kind: 'vowel', num: 7, letter: 'ü', group: 'g1', family: 'Finais Simples', equiv: '"u" francês / "ü" alemão em "Grün"', tip: 'Biquinho de "u" tentando pronunciar "i".' },
+      { kind: 'vowel', num: 8, letter: 'ai', group: 'g2', family: 'Finais Compostas', equiv: 'Como "ai" em "pai" ou "papagaio"', tip: 'Transição rápida de "a" para "i".' },
+      { kind: 'vowel', num: 9, letter: 'ei', group: 'g2', family: 'Finais Compostas', equiv: 'Como "ei" em "leite" ou "baleia"', tip: 'Início claro no "e" e deslize.' },
+      { kind: 'vowel', num: 10, letter: 'ao', group: 'g2', family: 'Finais Compostas', equiv: 'Como "au" em "pau" ou "bacalhau"', tip: 'Arredondando os lábios no fim.' },
+      { kind: 'vowel', num: 11, letter: 'ou', group: 'g2', family: 'Finais Compostas', equiv: 'Como "ôu" em "touro" (fechado)', tip: 'Não pronuncie como o "ou" aberto do PT.' },
+      { kind: 'vowel', num: 12, letter: 'ia', group: 'g2', family: 'Finais Compostas', equiv: 'Como "iá" em "dia" ou "jiboia"', tip: 'Deslize rápido de "i" para "a".' },
+      { kind: 'vowel', num: 13, letter: 'ie', group: 'g2', family: 'Finais Compostas', equiv: 'Como "ié" em "dieta" ou "diet"', tip: 'O "e" ganha som de "é" aberto.' },
+      { kind: 'vowel', num: 14, letter: 'ua', group: 'g2', family: 'Finais Compostas', equiv: 'Como "uá" em "água" ou "égua"', tip: 'Deslize fluido do biquinho para boca aberta.' },
+      { kind: 'vowel', num: 15, letter: 'uo', group: 'g2', family: 'Finais Compostas', equiv: 'Como "uô" em "suor" ou "contínuo"', tip: 'Manter lábios arredondados.' },
+      { kind: 'vowel', num: 16, letter: 'üe', group: 'g2', family: 'Finais Compostas', equiv: 'Biquinho de "ü" + "é" aberto', tip: 'Inicia em "ü" e abre ligeiramente.' },
+      { kind: 'vowel', num: 17, letter: 'iao', group: 'g2', family: 'Finais Compostas', equiv: 'Como "i-au" rápido (miau / filial)', tip: 'Três vogais em uma emissão.' },
+      { kind: 'vowel', num: 18, letter: 'uai', group: 'g2', family: 'Finais Compostas', equiv: 'Como "uai" (mineiro / Paraguai)', tip: 'Transição tripla: u -> a -> i.' },
+      { kind: 'vowel', num: 19, letter: 'an', group: 'g3', family: 'Nasais Anteriores', equiv: 'Como "an" em "andorinha"', tip: 'Língua encosta atrás dos dentes no final.' },
+      { kind: 'vowel', num: 20, letter: 'en', group: 'g3', family: 'Nasais Anteriores', equiv: 'Como "ên" em "vento"', tip: 'Som fechado e contido.' },
+      { kind: 'vowel', num: 21, letter: 'in', group: 'g3', family: 'Nasais Anteriores', equiv: 'Como "in" em "lindo"', tip: 'Sorria e trave o ar na língua.' },
+      { kind: 'vowel', num: 22, letter: 'ian', group: 'g3', family: 'Nasais Anteriores', equiv: 'Soa como "i-én" (hiena)', tip: 'O "a" vira som de "é" entre "i" e "n".' },
+      { kind: 'vowel', num: 23, letter: 'uan', group: 'g3', family: 'Nasais Anteriores', equiv: 'Como "u-án" em "nuance"', tip: 'Deslize para nasal anterior.' },
+      { kind: 'vowel', num: 24, letter: 'üan', group: 'g3', family: 'Nasais Anteriores', equiv: 'Biquinho de "ü" + "én"', tip: 'Biquinho frontal com nasal anterior.' },
+      { kind: 'vowel', num: 25, letter: 'un', group: 'g3', family: 'Nasais Anteriores', equiv: 'Soa como "u-ên" (uen)', tip: 'u -> e breve -> n.' },
+      { kind: 'vowel', num: 26, letter: 'ün', group: 'g3', family: 'Nasais Anteriores', equiv: 'Biquinho de "ü" + "n"', tip: 'Mantenha biquinho até travar.' },
+      { kind: 'vowel', num: 27, letter: 'ang', group: 'g4', family: 'Nasais Posteriores', equiv: 'Como "ang" em "caranguejo"', tip: 'Garganta aberta com ressonância nasal.' },
+      { kind: 'vowel', num: 28, letter: 'eng', group: 'g4', family: 'Nasais Posteriores', equiv: 'Como "êng" em "lontra"', tip: 'Som profundo no fundo da boca.' },
+      { kind: 'vowel', num: 29, letter: 'ing', group: 'g4', family: 'Nasais Posteriores', equiv: 'Como "ing" em "sing"', tip: 'Lábios esticados, som para a nuca.' },
+      { kind: 'vowel', num: 30, letter: 'ong', group: 'g4', family: 'Nasais Posteriores', equiv: 'Como "ông" em "longo"', tip: 'Lábios arredondados, ressonância alta.' },
+      { kind: 'vowel', num: 31, letter: 'iang', group: 'g4', family: 'Nasais Posteriores', equiv: 'Soa como "i-áng" (Lilian)', tip: 'Deslize de "i" para "ang" posterior.' },
+      { kind: 'vowel', num: 32, letter: 'uang', group: 'g4', family: 'Nasais Posteriores', equiv: 'Soa como "u-áng" aberto', tip: 'Deslize de "u" para nasal gutural.' },
+      { kind: 'vowel', num: 33, letter: 'iong', group: 'g4', family: 'Nasais Posteriores', equiv: 'Soa como "i-ông" arredondado', tip: 'Combinação de "i" com "ong".' },
+      { kind: 'vowel', num: 34, letter: 'er', group: 'g5', family: 'Especiais & Erhua', equiv: '"r" caipira de "porta" / "art"', tip: 'Enrole a ponta da língua para trás.' },
+      { kind: 'vowel', num: 35, letter: 'kongr', group: 'g5', family: 'Especiais & Erhua', equiv: 'Lembra "corn" em inglês', tip: 'O "n" fica muito suave com o "r".' },
+      { kind: 'vowel', num: 36, letter: 'wanr', group: 'g5', family: 'Especiais & Erhua', equiv: 'Lembra "warning" em inglês', tip: 'O "n" fica praticamente mudo.' },
+      { kind: 'vowel', num: 37, letter: 'dianr', group: 'g5', family: 'Especiais & Erhua', equiv: 'Aproximadamente "diãr"', tip: 'Vogal nasalizada e enrolada.' }
+    ];
+
+    const ALL_DATA = [...INITIALS_DATA, ...VOWELS_DATA];
+
+    const GROUP_BUTTONS = {
+      all: [
+        { group: 'all', label: 'Tudo (60)' },
+        { group: 'labiais', label: 'Labiais (4)' },
+        { group: 'dentais', label: 'Dentais (4)' },
+        { group: 'velares', label: 'Velares (3)' },
+        { group: 'palatais', label: 'Palatais (3)' },
+        { group: 'retroflexas', label: 'Retroflexas (4)' },
+        { group: 'sibilantes', label: 'Sibilantes (3)' },
+        { group: 'semivogais', label: 'Semivogais (2)' },
+        { group: 'g1', label: 'Simples (7)' },
+        { group: 'g2', label: 'Compostas (11)' },
+        { group: 'g3', label: 'Nasais Ant. (8)' },
+        { group: 'g4', label: 'Nasais Post. (7)' },
+        { group: 'g5', label: 'Especiais (4)' }
+      ],
+      initials: [
+        { group: 'all', label: 'Todas (23)' },
+        { group: 'labiais', label: '1. Labiais (4)' },
+        { group: 'dentais', label: '2. Dentais (4)' },
+        { group: 'velares', label: '3. Velares (3)' },
+        { group: 'palatais', label: '4. Palatais (3)' },
+        { group: 'retroflexas', label: '5. Retroflexas (4)' },
+        { group: 'sibilantes', label: '6. Sibilantes (3)' },
+        { group: 'semivogais', label: '7. Semivogais (2)' }
+      ],
+      vowels: [
+        { group: 'all', label: 'Todas (37)' },
+        { group: 'g1', label: '1. Simples (7)' },
+        { group: 'g2', label: '2. Compostas (11)' },
+        { group: 'g3', label: '3. Nasais Ant. (8)' },
+        { group: 'g4', label: '4. Nasais Post. (7)' },
+        { group: 'g5', label: '5. Especiais (4)' }
+      ]
+    };
+
+    let activeDomain = 'all';
+    let activeGroup = 'all';
+    let currentMode = 'table';
+    let deck = [...ALL_DATA];
+    let quizScore = 0;
+    let currentQuizItem = null;
+
+    function renderGroupFilters() {
+      const container = document.getElementById('groupFilters');
+      const items = GROUP_BUTTONS[activeDomain] || GROUP_BUTTONS.all;
+      container.innerHTML = items.map(b =>
+        `<button class="${b.group === activeGroup ? 'active' : ''}" data-group="${b.group}" onclick="filterGroup('${b.group}', this)">${b.label}</button>`
+      ).join('');
+    }
+
+    function switchDomain(domain, btn) {
+      activeDomain = domain;
+      activeGroup = 'all';
+      document.querySelectorAll('#domainBar .domain-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGroupFilters();
+      applyFilters();
+      if (currentMode === 'quiz') nextQuizQuestion();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById('btnTable').classList.toggle('active', mode === 'table');
+      document.getElementById('btnCards').classList.toggle('active', mode === 'cards');
+      document.getElementById('btnQuiz').classList.toggle('active', mode === 'quiz');
+
+      document.getElementById('table-view').classList.toggle('hidden', mode !== 'table');
+      document.getElementById('cards-view').classList.toggle('hidden', mode !== 'cards');
+      document.getElementById('quiz-view').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('cardControls').classList.toggle('hidden', mode !== 'cards');
+      document.getElementById('filterCard').classList.toggle('hidden', mode === 'quiz');
+
+      if (mode === 'cards') renderFlashcards();
+      if (mode === 'quiz') nextQuizQuestion();
+    }
+
+    function filterGroup(group, btn) {
+      activeGroup = group;
+      document.querySelectorAll('#groupFilters button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+
+      document.querySelectorAll('.group-section').forEach(sec => {
+        const secDomain = sec.dataset.domain;
+        const secGroup = sec.dataset.group;
+        const domainMatch = activeDomain === 'all' || activeDomain === secDomain;
+        const groupMatch = activeGroup === 'all' || activeGroup === secGroup;
+        let visibleRows = 0;
+
+        sec.querySelectorAll('tbody tr').forEach(tr => {
+          const text = (tr.dataset.search + ' ' + tr.textContent).toLowerCase();
+          const match = domainMatch && groupMatch && (!q || text.includes(q));
+          tr.classList.toggle('hidden', !match);
+          if (match) visibleRows++;
+        });
+
+        sec.classList.toggle('hidden', !(domainMatch && groupMatch) || (q && visibleRows === 0));
+      });
+
+      if (currentMode === 'cards') renderFlashcards();
+    }
+
+    function renderFlashcards() {
+      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const filtered = deck.filter(item => {
+        const domainOk = activeDomain === 'all' || (activeDomain === 'initials' ? item.kind === 'initial' : item.kind === 'vowel');
+        const groupOk = activeGroup === 'all' || item.group === activeGroup;
+        const searchOk = !q || `${item.num} ${item.letter} ${item.family} ${item.equiv || ''} ${item.tip}`.toLowerCase().includes(q);
+        return domainOk && groupOk && searchOk;
+      });
+
+      document.getElementById('cardCounter').textContent = `${filtered.length} cartões de estudo`;
+      const grid = document.getElementById('flashcardsGrid');
+      grid.innerHTML = filtered.map(item => {
+        const badge = item.kind === 'initial'
+          ? `#${item.num} • ${item.aspirated ? 'Aspirado' : 'Padrão'}`
+          : `Final #${item.num}`;
+        const backTitle = item.kind === 'initial' ? item.family : (item.equiv || item.family);
+        return `
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <span class="card-group">${badge}</span>
+                <div class="card-title">${item.letter}</div>
+              </div>
+              <div class="flashcard-back">
+                <div style="font-size: 15px; font-weight: 800;">${backTitle}</div>
+                <div class="sub-note">${item.tip}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function flipAll() {
+      document.querySelectorAll('.flashcard').forEach(c => c.classList.add('flipped'));
+    }
+
+    function resetCards() {
+      document.querySelectorAll('.flashcard').forEach(c => c.classList.remove('flipped'));
+    }
+
+    function shuffleCards() {
+      deck = [...deck].sort(() => Math.random() - 0.5);
+      renderFlashcards();
+    }
+
+    function nextQuizQuestion() {
+      const pool = activeDomain === 'initials' ? INITIALS_DATA
+        : activeDomain === 'vowels' ? VOWELS_DATA
+        : ALL_DATA;
+
+      currentQuizItem = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('quizSound').textContent = currentQuizItem.letter;
+      document.getElementById('quizFeedback').textContent = '';
+
+      const isInitial = currentQuizItem.kind === 'initial';
+      document.getElementById('quizPrompt').textContent = isInitial
+        ? 'A qual família fonética pertence a inicial:'
+        : 'Qual é a equivalência / família correta para a final:';
+
+      const correctAnswer = isInitial ? currentQuizItem.family : (currentQuizItem.equiv || currentQuizItem.family);
+      const candidatesPool = isInitial
+        ? ['Labiais', 'Dentais', 'Velares', 'Palatais', 'Retroflexas', 'Sibilantes', 'Semivogais Iniciais']
+        : VOWELS_DATA.map(v => v.equiv || v.family);
+
+      const options = [correctAnswer];
+      while (options.length < 4) {
+        const candidate = candidatesPool[Math.floor(Math.random() * candidatesPool.length)];
+        if (!options.includes(candidate)) options.push(candidate);
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      const box = document.getElementById('quizOptions');
+      box.innerHTML = '';
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          const fb = document.getElementById('quizFeedback');
+          if (opt === correctAnswer) {
+            quizScore++;
+            document.getElementById('quiz-score').textContent = `Pontuação: ${quizScore} acertos`;
+            fb.style.color = '#15803d';
+            fb.textContent = `Correto! ${currentQuizItem.letter} → ${correctAnswer}.`;
+          } else {
+            fb.style.color = '#b91c1c';
+            fb.textContent = `Quase! ${currentQuizItem.letter} → ${correctAnswer}.`;
+          }
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    // Inicialização
+    renderGroupFilters();
+    applyFilters();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Opostos Espaciais</title>
+    <!-- Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/opostos.css">
+
+  </head>
+
+  <body>
+
+    <!-- Cabeçalho Topo Padronizado -->
+    <header class="top-header">
+      <div class="header-container">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - Opostos Espaciais</p>
+          </div>
+        </a>
+
+        <div class="header-actions">
+          <button class="header-btn active" id="btnVocab" onclick="switchView('vocab')"><i class="fas fa-book-open"></i> Vocabulário</button>
+          <button class="header-btn" id="btnFlashcard" onclick="switchView('flashcards')"><i class="fas fa-layer-group"></i> Flashcards</button>
+          <button class="header-btn" id="btnQuiz" onclick="switchView('quiz')"><i class="fas fa-gamepad"></i> Quiz & Treino</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- ================= VISTA 1: VOCABULÁRIO ================= -->
+      <div id="viewVocab" class="view-section active">
+        <!-- Barra de Ferramentas e Busca -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar hanzi, pinyin ou tradução...">
+          </div>
+
+          <div class="controls">
+            <i class="fas fa-globe"></i>
+            <span>Velocidade:</span>
+            <div class="speed-options" id="speedOptions">
+              <span data-speed="0.5">0.5x</span>
+              <span data-speed="0.75">0.75x</span>
+              <span class="active" data-speed="1">1x Padrão</span>
+              <span data-speed="1.25">1.25x ⚡</span>
+            </div>
+          </div>
+
+          <button class="btn-star-filter" id="btnStarFilter">
+            <i class="fas fa-star" style="color: #ffc107;"></i> Favoritos <span id="starCount" style="background: #f0f0f0; padding: 2px 6px; border-radius: 10px; font-size: 0.75rem;">0</span>
+          </button>
+        </div>
+
+        <!-- Filtros por Categoria -->
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-category="todas"><i class="fas fa-globe"></i> Todos</button>
+          <button class="pill" data-category="posicao"><i class="fas fa-arrows-alt-v"></i> Posição Vertical / Profundidade</button>
+          <button class="pill" data-category="direcao"><i class="fas fa-arrows-alt-h"></i> Direção Horizontal</button>
+          <button class="pill" data-category="espacial"><i class="fas fa-box-open"></i> Interior / Exterior & Distância</button>
+          <button class="pill" data-category="movimento"><i class="fas fa-exchange-alt"></i> Movimento</button>
+
+        </div>
+
+        <h2 class="section-title">🧭 Opostos Espaciais e Direcionais (空间反义词)</h2>
+
+        <div class="cards-grid" id="cardsGrid">
+          <!-- Cima / Baixo -->
+          <div class="card" data-category="posicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Posição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">上</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('上')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shàng</div>
+                <div class="pronuncia">Pronúncia: shang</div>
+                <div class="translation">Cima / Em cima</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="posicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Posição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">下</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('下')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xià</div>
+                <div class="pronuncia">Pronúncia: shya</div>
+                <div class="translation">Baixo / Embaixo</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frente / Trás -->
+          <div class="card" data-category="posicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Posição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">前</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('前')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">qián</div>
+                <div class="pronuncia">Pronúncia: chyan</div>
+                <div class="translation">Frente / Diante</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="posicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Posição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">后</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('后')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hòu</div>
+                <div class="pronuncia">Pronúncia: rro</div>
+                <div class="translation">Trás / Atrás</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Esquerda / Direita -->
+          <div class="card" data-category="direcao">
+            <div>
+              <div class="card-header"><span class="category-badge">Direção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">左</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('左')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zuǒ</div>
+                <div class="pronuncia">Pronúncia: dzuô</div>
+                <div class="translation">Esquerda</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="direcao">
+            <div>
+              <div class="card-header"><span class="category-badge">Direção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">右</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('右')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yòu</div>
+                <div class="pronuncia">Pronúncia: iôu</div>
+                <div class="translation">Direita</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dentro / Fora -->
+          <div class="card" data-category="espacial">
+            <div>
+              <div class="card-header"><span class="category-badge">Interior/Exterior</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">里</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('里')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">lǐ</div>
+                <div class="pronuncia">Pronúncia: lee</div>
+                <div class="translation">Dentro</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="espacial">
+            <div>
+              <div class="card-header"><span class="category-badge">Interior/Exterior</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">外</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('外')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">wài</div>
+                <div class="pronuncia">Pronúncia: uai</div>
+                <div class="translation">Fora</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Longe / Perto -->
+          <div class="card" data-category="espacial">
+            <div>
+              <div class="card-header"><span class="category-badge">Distância</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">远</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('远')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yuǎn</div>
+                <div class="pronuncia">Pronúncia: yü-an</div>
+                <div class="translation">Longe</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="espacial">
+            <div>
+              <div class="card-header"><span class="category-badge">Distância</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">近</span><button class="audio-btn" title="Ouvir áudio" onclick="speakText('近')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">jìn</div>
+                <div class="pronuncia">Pronúncia: djin</div>
+                <div class="translation">Perto</div>
+              </div>
+            </div>
+          </div>
+          <!-- Entrar / Sair -->
+          <div class="card" data-category="movimento">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Movimento</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">进</span>
+                  <button class="audio-btn" title="Ouvir áudio" onclick="speakText('进')">
+                    <i class="fas fa-volume-up"></i>
+                  </button>
+                </div>
+                <div class="pinyin">jìn</div>
+                <div class="pronuncia">Pronúncia: djin</div>
+                <div class="translation">Entrar</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="movimento">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Movimento</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">出</span>
+                  <button class="audio-btn" title="Ouvir áudio" onclick="speakText('出')">
+                    <i class="fas fa-volume-up"></i>
+                  </button>
+                </div>
+                <div class="pinyin">chū</div>
+                <div class="pronuncia">Pronúncia: chu</div>
+                <div class="translation">Sair</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alto / Baixo -->
+          <div class="card" data-category="posicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Altura</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">高</span>
+                  <button class="audio-btn" title="Ouvir áudio" onclick="speakText('高')">
+                    <i class="fas fa-volume-up"></i>
+                  </button>
+                </div>
+                <div class="pinyin">gāo</div>
+                <div class="pronuncia">Pronúncia: gao</div>
+                <div class="translation">Alto</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="posicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Altura</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">低</span>
+                  <button class="audio-btn" title="Ouvir áudio" onclick="speakText('低')">
+                    <i class="fas fa-volume-up"></i>
+                  </button>
+                </div>
+                <div class="pinyin">dī</div>
+                <div class="pronuncia">Pronúncia: di</div>
+                <div class="translation">Baixo</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= VISTA 2: FLASHCARDS ================= -->
+      <div id="viewFlashcards" class="view-section">
+        <div class="flashcard-wrapper">
+          <div class="flashcard-counter" id="cardCounter">Cartão 1 de 10</div>
+
+          <div class="flashcard-container" onclick="flipCard()">
+            <div class="flashcard" id="flashcardElement">
+              <div class="card-face card-front">
+                <div class="fc-hanzi" id="frontHanzi">上</div>
+                <button class="fc-audio-btn" onclick="event.stopPropagation(); speakText(vocabulary[currentFCIndex].hanzi);" title="Ouvir áudio">
+                  <i class="fas fa-volume-up"></i>
+                </button>
+                <span class="hint"><i class="fas fa-sync-alt"></i> Clique no cartão para ver a tradução</span>
+              </div>
+              <div class="card-face card-back">
+                <div class="fc-pinyin" id="backPinyin">shàng</div>
+                <div class="fc-translation" id="backTranslation">Cima / Em cima</div>
+                <span class="hint"><i class="fas fa-sync-alt"></i> Clique para voltar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-nav">
+            <button class="nav-btn" onclick="prevCard()"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="nav-btn primary" onclick="nextCard()">Seguinte <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VISTA 3: QUIZ & TREINO ================= -->
+      <div id="viewQuiz" class="view-section">
+        <div class="quiz-wrapper">
+          <div class="quiz-card" id="quizCardBox">
+            <div class="quiz-header-info">
+              <span id="questionCounter">Pergunta 1 de 10</span>
+              <div class="score-badge">Pontuação: <span id="currentScore">0</span></div>
+            </div>
+
+            <div class="question-box">
+              <div class="question-title">Qual é a tradução correta para:</div>
+              <div class="question-target" id="targetHanzi">上</div>
+              <button class="quiz-audio-btn" onclick="speakText(currentQuizQuestions[currentQuizIndex].hanzi)" title="Ouvir pronúncia"><i class="fas fa-volume-up"></i></button>
+            </div>
+
+            <div class="options-grid" id="optionsGrid"></div>
+
+            <button class="next-btn" id="nextBtn" onclick="nextQuizQuestion()">Seguinte <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="quiz-card results-box" id="resultsBox">
+            <h2><i class="fas fa-trophy" style="color: #ffc107;"></i> Quiz Concluído!</h2>
+            <p id="finalScoreText">Acertou 0 de 10 perguntas.</p>
+            <button class="next-btn" style="display: inline-block;" onclick="initQuiz()"><i class="fas fa-redo"></i> Recomeçar Quiz</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <script src="js\opostos.js"></script>
+  </body>
+
+</html>

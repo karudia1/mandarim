@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Substantivos Completos</title>
+    <!-- Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+ 
+    <link rel="stylesheet" href="css/substantivo.css">
+  </head>
+
+  <body>
+
+    <!-- Cabeçalho Topo Padronizado -->
+    <header class="top-header">
+      <div class="header-container">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - Substantivos</p>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button class="header-btn active" id="btnVocab" onclick="switchView('vocab')"><i class="fas fa-book-open"></i> Vocabulário</button>
+          <button class="header-btn" id="btnFlashcard" onclick="switchView('flashcards')"><i class="fas fa-layer-group"></i> Flashcards</button>
+          <button class="header-btn" id="btnQuiz" onclick="switchView('quiz')"><i class="fas fa-gamepad"></i> Quiz & Treino</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- ================= VISTA 1: VOCABULÁRIO ================= -->
+      <div id="viewVocab" class="view-section active">
+        <!-- Barra de Ferramentas e Busca -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar hanzi, pinyin ou tradução...">
+          </div>
+
+          <div class="controls">
+            <i class="fas fa-globe"></i>
+            <span>Velocidade:</span>
+            <div class="speed-options" id="speedOptions">
+              <span data-speed="0.5">0.5x</span>
+              <span data-speed="0.75">0.75x</span>
+              <span class="active" data-speed="1">1x Padrão</span>
+              <span data-speed="1.25">1.25x ⚡</span>
+            </div>
+          </div>
+
+          <button class="btn-star-filter" id="btnStarFilter">
+            <i class="fas fa-star" style="color: #ffc107;"></i> Favoritos <span id="starCount" style="background: #f0f0f0; padding: 2px 6px; border-radius: 10px; font-size: 0.75rem;">0</span>
+          </button>
+        </div>
+
+        <!-- Filtros por Categoria -->
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-category="todas"><i class="fas fa-globe"></i> Todos</button>
+          <button class="pill" data-category="animais"><i class="fas fa-paw"></i> Animais</button>
+          <button class="pill" data-category="cores"><i class="fas fa-palette"></i> Cores</button>
+          <button class="pill" data-category="eletrodomesticos"><i class="fas fa-blender"></i> Eletrodomésticos</button>
+          <button class="pill" data-category="materiais"><i class="fas fa-school"></i> Escolar</button>
+          <button class="pill" data-category="corpo"><i class="fas fa-child"></i> Corpo</button>
+          <button class="pill" data-category="tecnologia"><i class="fas fa-laptop"></i> Tecnologia</button>
+          <button class="pill" data-category="transporte"><i class="fas fa-bus"></i> Transporte</button>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+
+          <!-- ================= ANIMAIS (Sem porco) ================= -->
+          <div class="card" data-category="animais">
+            <div>
+              <div class="card-header"><span class="category-badge">Animais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">猫</span><button class="audio-btn" onclick="speakText('猫')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">māo</div>
+                <div class="translation">Gato</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="animais">
+            <div>
+              <div class="card-header"><span class="category-badge">Animais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">狗</span><button class="audio-btn" onclick="speakText('狗')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gǒu</div>
+                <div class="translation">Cachorro</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="animais">
+            <div>
+              <div class="card-header"><span class="category-badge">Animais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">鸟</span><button class="audio-btn" onclick="speakText('鸟')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">niǎo</div>
+                <div class="translation">Pássaro</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="animais">
+            <div>
+              <div class="card-header"><span class="category-badge">Animais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">猪</span><button class="audio-btn" onclick="speakText('猪')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zhū</div>
+                <div class="translation">Porco</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="animais">
+            <div>
+              <div class="card-header"><span class="category-badge">Animais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">马</span><button class="audio-btn" onclick="speakText('马')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">mǎ</div>
+                <div class="translation">Cavalo</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="animais">
+            <div>
+              <div class="card-header"><span class="category-badge">Animais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">鱼</span><button class="audio-btn" onclick="speakText('鱼')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yú</div>
+                <div class="translation">Peixe</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="animais">
+            <div>
+              <div class="card-header"><span class="category-badge">Animais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">牛</span><button class="audio-btn" onclick="speakText('牛')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">niú</div>
+                <div class="translation">Vaca</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="animais">
+            <div>
+              <div class="card-header"><span class="category-badge">Animais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">松鼠</span><button class="audio-btn" onclick="speakText('松鼠')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">sōng shǔ</div>
+                <div class="translation">Esquilo</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="animais">
+            <div>
+              <div class="card-header"><span class="category-badge">Animais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">蛇</span><button class="audio-btn" onclick="speakText('蛇')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shé</div>
+                <div class="translation">Cobra</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= CORES (Atualizadas com 白色, 灰色, 棕色, 橙色, 紫色) ================= -->
+          <div class="card" data-category="cores">
+            <div>
+              <div class="card-header"><span class="category-badge">Cores</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">红色</span><button class="audio-btn" onclick="speakText('红色')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hóngsè (rrong-suh)</div>
+                <div class="translation">Vermelho</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="cores">
+            <div>
+              <div class="card-header"><span class="category-badge">Cores</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">蓝色</span><button class="audio-btn" onclick="speakText('蓝色')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">lánsè (lan-suh)</div>
+                <div class="translation">Azul</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="cores">
+            <div>
+              <div class="card-header"><span class="category-badge">Cores</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">绿色</span><button class="audio-btn" onclick="speakText('绿色')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">lǜsè (lü-suh)</div>
+                <div class="translation">Verde</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="cores">
+            <div>
+              <div class="card-header"><span class="category-badge">Cores</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">黄色</span><button class="audio-btn" onclick="speakText('黄色')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">huángsè (rruang-suh)</div>
+                <div class="translation">Amarelo</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="cores">
+            <div>
+              <div class="card-header"><span class="category-badge">Cores</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">黑色</span><button class="audio-btn" onclick="speakText('黑色')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hēisè (rrêi-suh)</div>
+                <div class="translation">Preto</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="cores">
+            <div>
+              <div class="card-header"><span class="category-badge">Cores</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">白色</span><button class="audio-btn" onclick="speakText('白色')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">báisè (bai-suh)</div>
+                <div class="translation">Branco</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="cores">
+            <div>
+              <div class="card-header"><span class="category-badge">Cores</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">灰色</span><button class="audio-btn" onclick="speakText('灰色')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">huīsè (rruei-suh)</div>
+                <div class="translation">Cinza</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="cores">
+            <div>
+              <div class="card-header"><span class="category-badge">Cores</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">棕色</span><button class="audio-btn" onclick="speakText('棕色')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zōngsè (dzong-suh)</div>
+                <div class="translation">Marrom</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="cores">
+            <div>
+              <div class="card-header"><span class="category-badge">Cores</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">橙色</span><button class="audio-btn" onclick="speakText('橙色')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chéngsè (tcheng-suh)</div>
+                <div class="translation">Laranja</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="cores">
+            <div>
+              <div class="card-header"><span class="category-badge">Cores</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">紫色</span><button class="audio-btn" onclick="speakText('紫色')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zǐsè (dzuh-suh)</div>
+                <div class="translation">Roxo</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= ELETRODOMÉSTICOS ================= -->
+          <div class="card" data-category="eletrodomesticos">
+            <div>
+              <div class="card-header"><span class="category-badge">Eletrodomésticos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">电视</span><button class="audio-btn" onclick="speakText('电视')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">diàn shì</div>
+                <div class="translation">Televisão</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="eletrodomesticos">
+            <div>
+              <div class="card-header"><span class="category-badge">Eletrodomésticos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">冰箱</span><button class="audio-btn" onclick="speakText('冰箱')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bīng xiāng</div>
+                <div class="translation">Geladeira</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="eletrodomesticos">
+            <div>
+              <div class="card-header"><span class="category-badge">Eletrodomésticos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">空调</span><button class="audio-btn" onclick="speakText('空调')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">kōng tiáo</div>
+                <div class="translation">Ar condicionado</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="eletrodomesticos">
+            <div>
+              <div class="card-header"><span class="category-badge">Eletrodomésticos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">洗衣机</span><button class="audio-btn" onclick="speakText('洗衣机')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xǐ yī jī</div>
+                <div class="translation">Máquina de lavar</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="eletrodomesticos">
+            <div>
+              <div class="card-header"><span class="category-badge">Eletrodomésticos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">微波炉</span><button class="audio-btn" onclick="speakText('微波炉')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">wēi bō lú</div>
+                <div class="translation">Micro-ondas</div>
+              </div>
+            </div>
+          </div>
+          <!-- Ventilador -->
+          <div class="card" data-category="eletrodomesticos">
+            <div>
+              <div class="card-header"><span class="category-badge">Eletrodomésticos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">风扇</span><button class="audio-btn" onclick="speakText('风扇')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">fēng shàn</div>
+                <div class="translation">Ventilador</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Escova de dentes -->
+          <div class="card" data-category="eletrodomesticos">
+            <div>
+              <div class="card-header"><span class="category-badge">Eletrodomésticos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">牙刷</span><button class="audio-btn" onclick="speakText('牙刷')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yá shuā</div>
+                <div class="translation">Escova de dentes</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secador de cabelo -->
+          <div class="card" data-category="eletrodomesticos">
+            <div>
+              <div class="card-header"><span class="category-badge">Eletrodomésticos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">吹风机</span><button class="audio-btn" onclick="speakText('吹风机')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chuī fēng jī</div>
+                <div class="translation">Secador de cabelo</div>
+              </div>
+            </div>
+          </div>
+          <!-- ================= MATERIAIS ESCOLARES ================= -->
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">书</span><button class="audio-btn" onclick="speakText('书')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shū</div>
+                <div class="translation">Livro</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">老师</span><button class="audio-btn" onclick="speakText('老师')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">lǎo shī</div>
+                <div class="translation">Professor(a)</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">学生</span><button class="audio-btn" onclick="speakText('学生')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xué shēng</div>
+                <div class="translation">Aluno / Estudante</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">考试</span><button class="audio-btn" onclick="speakText('考试')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">kǎo shì</div>
+                <div class="translation">Exame / Prova</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">作业</span><button class="audio-btn" onclick="speakText('作业')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zuò yè</div>
+                <div class="translation">Lição de casa</div>
+              </div>
+            </div>
+          </div>
+          <!-- Colega de classe -->
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">同班同学</span><button class="audio-btn" onclick="speakText('同班同学')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">tóng bān tóng xué</div>
+                <div class="translation">Colega de classe</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Faculdade -->
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">大学</span><button class="audio-btn" onclick="speakText('大学')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">dà xué</div>
+                <div class="translation">Faculdade</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ensino Médio -->
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">高中</span><button class="audio-btn" onclick="speakText('高中')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gāo zhōng</div>
+                <div class="translation">Ensino Médio</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ensino Médio (Junior) -->
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">初中</span><button class="audio-btn" onclick="speakText('初中')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chū zhōng</div>
+                <div class="translation">Ensino Médio (Junior)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ensino Fundamental -->
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">小学</span><button class="audio-btn" onclick="speakText('小学')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xiǎo xué</div>
+                <div class="translation">Ensino Fundamental</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classe -->
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">班级</span><button class="audio-btn" onclick="speakText('班级')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bān jí</div>
+                <div class="translation">Classe</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Curso (Major) -->
+          <div class="card" data-category="materiais">
+            <div>
+              <div class="card-header"><span class="category-badge">Escolar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">专业</span><button class="audio-btn" onclick="speakText('专业')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zhuān yè</div>
+                <div class="translation">Curso (Major)</div>
+              </div>
+            </div>
+          </div>
+          <!-- ================= PARTES DO CORPO ================= -->
+          <div class="card" data-category="corpo">
+            <div>
+              <div class="card-header"><span class="category-badge">Corpo</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">身体</span><button class="audio-btn" onclick="speakText('身体')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shēn tǐ</div>
+                <div class="translation">Corpo</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="corpo">
+            <div>
+              <div class="card-header"><span class="category-badge">Corpo</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">头</span><button class="audio-btn" onclick="speakText('头')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">tóu</div>
+                <div class="translation">Cabeça</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="corpo">
+            <div>
+              <div class="card-header"><span class="category-badge">Corpo</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">眼睛</span><button class="audio-btn" onclick="speakText('眼睛')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yǎn jīng</div>
+                <div class="translation">Olho</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="corpo">
+            <div>
+              <div class="card-header"><span class="category-badge">Corpo</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">鼻子</span><button class="audio-btn" onclick="speakText('鼻子')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bí zi</div>
+                <div class="translation">Nariz</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="corpo">
+            <div>
+              <div class="card-header"><span class="category-badge">Corpo</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">手</span><button class="audio-btn" onclick="speakText('手')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shǒu</div>
+                <div class="translation">Mão</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="corpo">
+            <div>
+              <div class="card-header"><span class="category-badge">Corpo</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">脚</span><button class="audio-btn" onclick="speakText('脚')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">jiǎo</div>
+                <div class="translation">Pé</div>
+              </div>
+            </div>
+          </div>
+          <!-- Braço -->
+          <div class="card" data-category="corpo">
+            <div>
+              <div class="card-header"><span class="category-badge">Corpo</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">胳膊</span><button class="audio-btn" onclick="speakText('胳膊')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gē bo</div>
+                <div class="translation">Braço</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Perna -->
+          <div class="card" data-category="corpo">
+            <div>
+              <div class="card-header"><span class="category-badge">Corpo</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">腿</span><button class="audio-btn" onclick="speakText('腿')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">tuǐ</div>
+                <div class="translation">Perna</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boca -->
+          <div class="card" data-category="corpo">
+            <div>
+              <div class="card-header"><span class="category-badge">Corpo</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">嘴</span><button class="audio-btn" onclick="speakText('嘴')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zuǐ</div>
+                <div class="translation">Boca</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rosto -->
+          <div class="card" data-category="corpo">
+            <div>
+              <div class="card-header"><span class="category-badge">Corpo</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">脸</span><button class="audio-btn" onclick="speakText('脸')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">liǎn</div>
+                <div class="translation">Rosto</div>
+              </div>
+            </div>
+          </div>
+          <!-- ================= TECNOLOGIA ================= -->
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">电脑</span><button class="audio-btn" onclick="speakText('电脑')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">diàn nǎo</div>
+                <div class="translation">Computador</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">手机</span><button class="audio-btn" onclick="speakText('手机')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shǒu jī</div>
+                <div class="translation">Celular</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">耳机</span><button class="audio-btn" onclick="speakText('耳机')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">ěr jī</div>
+                <div class="translation">Fones de ouvido</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">照片</span><button class="audio-btn" onclick="speakText('照片')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zhào piàn</div>
+                <div class="translation">Foto</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">密码</span><button class="audio-btn" onclick="speakText('密码')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">mì mǎ</div>
+                <div class="translation">Senha</div>
+              </div>
+            </div>
+          </div>
+          <!-- Site -->
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">网站</span><button class="audio-btn" onclick="speakText('网站')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">wǎng zhàn</div>
+                <div class="translation">Site</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Laptop -->
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">笔记本电脑</span><button class="audio-btn" onclick="speakText('笔记本电脑')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bǐ jì běn diàn nǎo</div>
+                <div class="translation">Laptop</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tablet -->
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">平板电脑</span><button class="audio-btn" onclick="speakText('平板电脑')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">píng bǎn diàn nǎo</div>
+                <div class="translation">Tablet</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carregador -->
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">充电器</span><button class="audio-btn" onclick="speakText('充电器')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chōng diàn qì</div>
+                <div class="translation">Carregador</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aplicação (App) -->
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">软件</span><button class="audio-btn" onclick="speakText('软件')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">ruǎn jiàn</div>
+                <div class="translation">Aplicação (App)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conta -->
+          <div class="card" data-category="tecnologia">
+            <div>
+              <div class="card-header"><span class="category-badge">Tecnologia</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">账号</span><button class="audio-btn" onclick="speakText('账号')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zhàng hào</div>
+                <div class="translation">Conta</div>
+              </div>
+            </div>
+          </div>
+          <!-- ================= TRANSPORTE (Atualizado com novos itens) ================= -->
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">汽车</span><button class="audio-btn" onclick="speakText('汽车')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">qì chē</div>
+                <div class="translation">Carro</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">飞机</span><button class="audio-btn" onclick="speakText('飞机')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">fēi jī</div>
+                <div class="translation">Avião</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">火车</span><button class="audio-btn" onclick="speakText('火车')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">huǒ chē</div>
+                <div class="translation">Trem</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">高铁</span><button class="audio-btn" onclick="speakText('高铁')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gāo tiě</div>
+                <div class="translation">Trem-bala</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">地铁</span><button class="audio-btn" onclick="speakText('地铁')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">dì tiě</div>
+                <div class="translation">Metrô</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">公交车</span><button class="audio-btn" onclick="speakText('公交车')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gōng jiāo chē</div>
+                <div class="translation">Ônibus</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">出租车</span><button class="audio-btn" onclick="speakText('出租车')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chū zū chē</div>
+                <div class="translation">Táxi</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">自行车</span><button class="audio-btn" onclick="speakText('自行车')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zì xíng chē</div>
+                <div class="translation">Bicicleta</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">摩托车</span><button class="audio-btn" onclick="speakText('摩托车')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">mó tuō chē</div>
+                <div class="translation">Motocicleta</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">船</span><button class="audio-btn" onclick="speakText('船')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chuán</div>
+                <div class="translation">Barco</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">机场</span><button class="audio-btn" onclick="speakText('机场')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">jī chǎng</div>
+                <div class="translation">Aeroporto</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">火车站</span><button class="audio-btn" onclick="speakText('火车站')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">huǒ chē zhàn</div>
+                <div class="translation">Estação Ferroviária</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">公交车站</span><button class="audio-btn" onclick="speakText('公交车站')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gōng jiāo chē zhàn</div>
+                <div class="translation">Ponto de ônibus</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">红绿灯</span><button class="audio-btn" onclick="speakText('红绿灯')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hóng lǜ dēng</div>
+                <div class="translation">Semáforo</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="transporte">
+            <div>
+              <div class="card-header"><span class="category-badge">Transporte</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">十字路口</span><button class="audio-btn" onclick="speakText('十字路口')"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shí zì lù kǒu</div>
+                <div class="translation">Interseção</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= VISTA 2: FLASHCARDS ================= -->
+      <div id="viewFlashcards" class="view-section">
+        <div class="flashcard-wrapper">
+          <div class="flashcard-counter" id="cardCounter">Cartão 1 de 1</div>
+
+          <div class="flashcard-container" onclick="flipCard()">
+            <div class="flashcard" id="flashcardElement">
+              <div class="card-face card-front">
+                <div class="fc-hanzi" id="frontHanzi">猫</div>
+                <button class="fc-audio-btn" onclick="event.stopPropagation(); speakText(vocabulary[currentFCIndex].hanzi);" title="Ouvir áudio">
+                  <i class="fas fa-volume-up"></i>
+                </button>
+                <span class="hint"><i class="fas fa-sync-alt"></i> Clique no cartão para ver a tradução</span>
+              </div>
+              <div class="card-face card-back">
+                <div class="fc-pinyin" id="backPinyin">māo</div>
+                <div class="fc-translation" id="backTranslation">Gato</div>
+                <span class="hint"><i class="fas fa-sync-alt"></i> Clique para voltar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-nav">
+            <button class="nav-btn" onclick="prevCard()"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="nav-btn primary" onclick="nextCard()">Seguinte <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VISTA 3: QUIZ & TREINO ================= -->
+      <div id="viewQuiz" class="view-section">
+        <div class="quiz-wrapper">
+          <div class="quiz-card" id="quizCardBox">
+            <div class="quiz-header-info">
+              <span id="questionCounter">Pergunta 1 de 10</span>
+              <div class="score-badge">Pontuação: <span id="currentScore">0</span></div>
+            </div>
+
+            <div class="question-box">
+              <div class="question-title">Qual é a tradução correta para:</div>
+              <div class="question-target" id="targetHanzi">猫</div>
+              <button class="quiz-audio-btn" onclick="speakText(currentQuizQuestions[currentQuizIndex].hanzi)" title="Ouvir pronúncia"><i class="fas fa-volume-up"></i></button>
+            </div>
+
+            <div class="options-grid" id="optionsGrid"></div>
+
+            <button class="next-btn" id="nextBtn" onclick="nextQuizQuestion()">Seguinte <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="quiz-card results-box" id="resultsBox">
+            <h2><i class="fas fa-trophy" style="color: #ffc107;"></i> Quiz Concluído!</h2>
+            <p id="finalScoreText">Acertou 0 de 10 perguntas.</p>
+            <button class="next-btn" style="display: inline-block;" onclick="initQuiz()"><i class="fas fa-redo"></i> Recomeçar Quiz</button>
+          </div>
+        </div>
+      </div>
+
+    </div> 
+	<script src="js/substantivo.js"></script>
+  </body>
+
+</html>

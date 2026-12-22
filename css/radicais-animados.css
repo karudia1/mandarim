@@ -1,0 +1,97 @@
+:root {
+--primary-red: #d32f2f;
+--primary-red-hover: #b71c1c;
+--bg-color: #f4f6f8;
+--card-bg: #ffffff;
+--text-main: #333333;
+--text-sub: #666666;
+--pinyin-color: #d32f2f;
+--border-color: #e0e0e0;
+--badge-bg: #f0f2f5;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+background-color: var(--bg-color);
+color: var(--text-main);
+padding-bottom: 50px;
+}
+
+/* Header Padrão Mandarim Diário */
+.site-header {
+background-color: var(--primary-red);
+color: white;
+padding: 14px 0;
+display: flex;
+align-items: center;
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+min-height: 72px;
+
+}
+.header-container {
+width: 100%;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+.header-brand {
+display: flex;
+align-items: center;
+gap: 14px;
+text-decoration: none;
+color: white;
+}
+.header-logo {
+background-color: #ffeb3b;
+color: var(--primary-red);
+font-weight: bold;
+font-size: 22px;
+width: 42px;
+height: 42px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+.header-titles h1 {
+font-size: 1.4rem;
+font-weight: 700;
+line-height: 1.2;
+}
+.header-titles p {
+font-size: 0.82rem;
+opacity: 0.9;
+font-weight: 400;
+}
+
+.intro-section {
+max-width: 1200px;
+margin: 24px auto 8px;
+padding: 0 16px;
+}
+.intro-section h2{font-size: clamp(1.3rem, 2vw, 1.8rem);margin:.2rem 0 .4rem}
+p.lead{color:var(--muted);margin:0 0 8px}
+
+.grid{max-width:1200px;margin:20px auto;padding:8px 16px 40px;display:grid;grid-template-columns:repeat(auto-fit, minmax(360px, 1fr));gap:20px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 6px 18px rgba(17,24,39,.08);padding:18px 18px 14px;border-left:8px solid var(--accent)}
+.row{display:flex;align-items:flex-start;gap:16px}
+.glyph{min-width:152px;display:flex;align-items:center;justify-content:center}
+.writer{width:140px;height:140px;border:1px solid #e5e7eb;border-radius:10px;background:#fff}
+.meta{flex:1}
+.radical{font-size:2rem;font-weight:700;letter-spacing:.5px}
+.pinyin{color:var(--accent);font-weight:600;margin-top:2px}
+.meaning{margin-top:4px}
+.examples{margin-top:8px;color:#334155}
+.badge{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 8px;font-size:.85rem;margin-left:6px}
+.note{font-size:.85rem;color:#6b7280;margin-top:6px}
+footer{max-width:1200px;margin:0 auto 40px;padding:0 16px;color:#6b7280;font-size:.9rem}

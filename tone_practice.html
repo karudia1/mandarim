@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinador de Combinações de Tons de Mandarim | Mandarin Diário</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tone_practice.css">
+
+  </head>
+
+  <body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
+
+    <!-- Header Navbar Padronizado -->
+    <header class="bg-gradient-to-r from-red-600 to-red-700 text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <a href="index.html" class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-yellow-400 text-red-700 font-bold flex items-center justify-center text-xl shadow-inner font-hanzi">
+              漢
+            </div>
+            <div>
+              <h1 class="text-lg font-bold leading-tight">Mandarim Diário</h1>
+              <p class="text-xs text-red-100">Guia Prático para Iniciantes</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Controls Right: Dark Mode, Speed & Navigation -->
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          <!-- Speed Control Selector -->
+          <div class="flex items-center bg-red-800/40 px-2 py-1 rounded-lg text-xs border border-red-500/30">
+            <i class="fa-solid fa-gauge-high text-red-100 mr-1.5"></i>
+            <select id="globalSpeedSelect" onchange="updateGlobalSpeed(this.value)" class="bg-transparent font-medium text-white focus:outline-none cursor-pointer">
+              <option value="0.5" class="bg-slate-800 text-white">0.5x</option>
+              <option value="0.75" class="bg-slate-800 text-white">0.75x</option>
+              <option value="1.0" class="bg-slate-800 text-white" selected>1.0x</option>
+              <option value="1.25" class="bg-slate-800 text-white">1.25x</option>
+              <option value="1.5" class="bg-slate-800 text-white">1.5x</option>
+            </select>
+          </div>
+
+          <!-- View Toggle Buttons -->
+          <div class="bg-red-800/40 p-1 rounded-xl flex space-x-1 border border-red-500/30">
+            <button id="btnNavGuide" onclick="switchTab('guide')" class="px-3 py-1 rounded-lg text-xs font-medium bg-white text-red-700 shadow-sm transition-all flex items-center space-x-1.5">
+              <i class="fa-solid fa-book-open"></i>
+              <span class="hidden sm:inline">Guia de Estudos</span>
+            </button>
+            <button id="btnNavPractice" onclick="switchTab('practice')" class="px-3 py-1 rounded-lg text-xs font-medium text-red-100 hover:text-white hover:bg-red-600/50 transition-all flex items-center space-x-1.5">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span class="hidden sm:inline">Prática / Flashcards</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- Audio Speech Synthesis Status Warning (hidden by default) -->
+      <div id="ttsWarning" class="hidden mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs sm:text-sm flex items-start space-x-3">
+        <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5 text-base"></i>
+        <div>
+          <strong>Aviso de Áudio:</strong> Seu navegador não possui voz em mandarim (zh-CN) instalada no sistema. O aplicativo tentará usar síntese aproximada Web Audio. Para melhor experiência, instale o pacote de idioma Chinês em seu dispositivo.
+        </div>
+      </div>
+
+      <!-- ==================== TAB 1: GUIA DE ESTUDOS ==================== -->
+      <section id="tabGuide" class="space-y-6">
+        <!-- Filter / Category Selection Header -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">As 20 Combinações de Tons</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Selecione um Tom Inicial para explorar as transições vocais bissílabas.
+            </p>
+          </div>
+
+          <!-- Tone Filters -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterToneGroup('all')" class="tone-filter-btn active-filter px-3 py-1.5 text-xs font-semibold rounded-lg border transition border-red-500 bg-red-600 text-white" data-group="all">
+              Todos (20)
+            </button>
+            <button onclick="filterToneGroup(1)" class="tone-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 hover:bg-sky-100" data-group="1">
+              Tom 1 + X
+            </button>
+            <button onclick="filterToneGroup(2)" class="tone-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100" data-group="2">
+              Tom 2 + X
+            </button>
+            <button onclick="filterToneGroup(3)" class="tone-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100" data-group="3">
+              Tom 3 + X
+            </button>
+            <button onclick="filterToneGroup(4)" class="tone-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 hover:bg-red-100" data-group="4">
+              Tom 4 + X
+            </button>
+          </div>
+        </div>
+
+        <!-- Tone Cards Container -->
+        <div id="toneCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6">
+          <!-- Cards will be dynamically populated here -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PRÁTICA E FLASHCARDS ==================== -->
+      <section id="tabPractice" class="hidden space-y-6 max-w-2xl mx-auto">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+          <!-- Score Bar -->
+          <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100 dark:border-slate-700 text-xs sm:text-sm">
+            <div class="flex items-center space-x-2">
+              <span class="text-slate-500 dark:text-slate-400">Pontuação:</span>
+              <span id="practiceScore" class="font-bold text-red-600 dark:text-red-400 text-base">0</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-slate-500 dark:text-slate-400">Sequência:</span>
+              <span id="practiceStreak" class="font-bold text-amber-500 text-base">0 🔥</span>
+            </div>
+            <button onclick="resetPracticeStats()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
+              <i class="fa-solid fa-rotate-right"></i> Reiniciar
+            </button>
+          </div>
+
+          <!-- Flashcard Body -->
+          <div class="py-6 px-4 my-2 relative bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center min-h-[220px]">
+
+            <!-- Mode Selector Pill -->
+            <div class="absolute top-3 left-3 bg-slate-200 dark:bg-slate-700 rounded-lg p-0.5 text-[11px] font-medium flex space-x-1">
+              <button id="modeVisualBtn" onclick="setPracticeMode('visual')" class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 shadow-xs">Com Pinyin</button>
+              <button id="modeAudioBtn" onclick="setPracticeMode('audio')" class="px-2 py-0.5 rounded text-slate-600 dark:text-slate-400 hover:text-slate-900">Apenas Áudio 🎧</button>
+            </div>
+
+            <div id="cardHanzi" class="font-zh text-5xl sm:text-6xl font-bold text-slate-900 dark:text-white mb-2 tracking-wide">
+              飞机
+            </div>
+
+            <div id="cardPinyin" class="text-lg sm:text-xl font-medium text-red-600 dark:text-red-400 mb-1">
+              fēijī
+            </div>
+
+            <div id="cardMeaning" class="text-sm text-slate-500 dark:text-slate-400 mb-4">
+              "Avião"
+            </div>
+
+            <!-- Play Audio Button in Card -->
+            <div class="mt-2 flex items-center space-x-2">
+              <button onclick="playCurrentCardAudio()" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-full text-xs shadow transition flex items-center space-x-2">
+                <i class="fa-solid fa-volume-high"></i>
+                <span id="practiceAudioBtnLabel">Ouvir</span>
+              </button>
+              <button onclick="playCurrentCardAudio(0.5)" class="px-3 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-medium rounded-full text-xs transition flex items-center space-x-1" title="Ouvir Lento">
+                <i class="fa-solid fa-turtle"></i>
+                <span>Lento (0.5x)</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="text-sm font-medium text-slate-700 dark:text-slate-300 my-4">
+            Qual é a combinação correta de tons?
+          </p>
+
+          <!-- Quiz Options Grid -->
+          <div id="quizOptionsGrid" class="grid grid-cols-2 gap-3 sm:gap-4 mt-2">
+            <!-- Options dynamically rendered here -->
+          </div>
+
+          <!-- Feedback Message Area -->
+          <div id="quizFeedback" class="hidden mt-4 p-3 rounded-xl text-sm font-medium transition-all"></div>
+
+          <!-- Next Button -->
+          <button id="btnNextQuestion" onclick="nextPracticeCard()" class="hidden w-full mt-4 py-3 bg-slate-900 hover:bg-slate-800 dark:bg-red-600 dark:hover:bg-red-700 text-white font-semibold rounded-xl transition shadow">
+            Próxima Palavra <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+      </section>
+
+    </main>
+   <script src="js/tone_practice.js"></script> 
+  </body>
+
+</html>

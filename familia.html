@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Família e Parentescos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/familia.css">
+
+  </head>
+
+  <body class="min-h-screen flex flex-col text-gray-800 antialiased">
+
+    <!-- CABEÇALHO SUPERIOR PADRONIZADO -->
+    <header class="bg-brand-red text-white shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Esquerda: Logo e Título -->
+
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Família e Parentescos</p>
+          </div>
+        </a>
+        <!-- Direita: Navegação Principal -->
+        <nav class="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">
+          <button id="btnTabVocab" onclick="switchTab('vocab')" class="nav-btn bg-white text-brand-red font-semibold px-4 py-2 rounded-full text-sm flex items-center gap-2 shadow hover:bg-gray-100 transition">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Vocabulário / Geral</span>
+          </button>
+          <button id="btnTabFlashcards" onclick="switchTab('flashcards')" class="nav-btn bg-brand-darkRed hover:bg-red-800 text-white font-medium px-4 py-2 rounded-full text-sm flex items-center gap-2 transition border border-red-400/30">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+          </button>
+          <button id="btnTabQuiz" onclick="switchTab('quiz')" class="nav-btn bg-brand-darkRed hover:bg-red-800 text-white font-medium px-4 py-2 rounded-full text-sm flex items-center gap-2 transition border border-red-400/30">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>Quiz & Treino</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+      <!-- SEÇÃO 1: VOCABULÁRIO (CONTEÚDO ORIGINAL INTEGRAL) -->
+      <div id="section-vocab" class="tab-section active-section space-y-6">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-3 bg-gray-100 p-4 rounded-2xl border border-gray-200 shadow-inner">
+          <div class="relative w-full lg:max-w-md">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <input type="text" id="searchInput" placeholder="Buscar hanzi, pinyin ou tradução..." class="w-full pl-10 pr-4 py-2 bg-white border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent shadow-sm">
+          </div>
+
+          <div class="flex items-center gap-3 flex-wrap justify-center w-full lg:w-auto">
+            <div class="flex items-center bg-white border border-gray-300 rounded-full px-3 py-1.5 shadow-sm text-xs sm:text-sm">
+              <span class="text-gray-600 font-medium mr-2 flex items-center gap-1">
+                <i class="fa-solid fa-globe text-gray-500"></i> Velocidade:
+              </span>
+              <div class="flex gap-1" id="speedOptions">
+                <span data-speed="0.5" class="cursor-pointer px-2 py-0.5 rounded-full hover:bg-gray-100 text-gray-700 font-medium">0.5x</span>
+                <span data-speed="0.75" class="cursor-pointer px-2 py-0.5 rounded-full hover:bg-gray-100 text-gray-700 font-medium">0.75x</span>
+                <span data-speed="1" class="active cursor-pointer px-2 py-0.5 rounded-full bg-gray-200 text-gray-900 font-bold">1x Padrão</span>
+                <span data-speed="1.25" class="cursor-pointer px-2 py-0.5 rounded-full hover:bg-gray-100 text-gray-700 font-medium">1.25x ⚡</span>
+              </div>
+            </div>
+
+            <button id="btnStarFilter" class="flex items-center gap-1.5 bg-white border border-gray-300 px-4 py-1.5 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-50 shadow-sm transition">
+              <i class="fa-solid fa-star text-amber-400"></i>
+              <span>Favoritos</span>
+              <span id="starCount" class="bg-gray-200 text-gray-800 text-xs px-2 py-0.5 rounded-full font-bold ml-1">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 scrollbar-none" id="filterPills">
+          <button class="pill active bg-brand-red text-white px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap shadow-sm transition flex items-center gap-1.5" data-category="todas"><i class="fa-solid fa-globe"></i> Todos</button>
+          <button class="pill bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap shadow-sm transition flex items-center gap-1.5" data-category="nuclear"><i class="fa-solid fa-users text-emerald-500"></i> Família Nuclear (Mais Usados)</button>
+          <button class="pill bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap shadow-sm transition flex items-center gap-1.5" data-category="parentes"><i class="fa-solid fa-heart text-rose-500"></i> Casal & Filhos</button>
+          <button class="pill bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap shadow-sm transition flex items-center gap-1.5" data-category="avos"><i class="fa-solid fa-blind text-indigo-500"></i> Avós</button>
+          <button class="pill bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap shadow-sm transition flex items-center gap-1.5" data-category="outros"><i class="fa-solid fa-user-friends text-amber-500"></i> Tios, Primos & Outros</button>
+        </div>
+
+        <h2 class="text-xl font-bold text-gray-800 mb-4">👨‍👩‍👧‍👦 Família (家庭) - Organizado por Frequência de Uso</h2>
+
+        <div class="cards-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6" id="cardsGrid">
+
+          <!-- 1. Família Nuclear / Mais Usados -->
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="nuclear">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-emerald-100 text-emerald-800 border-emerald-200">Nuclear</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">爸爸</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">bàba</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Pai</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="nuclear">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-emerald-100 text-emerald-800 border-emerald-200">Nuclear</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">妈妈</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">māma</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Mãe</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="nuclear">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-emerald-100 text-emerald-800 border-emerald-200">Nuclear</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">家庭</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">jiā tíng</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Família</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="nuclear">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-emerald-100 text-emerald-800 border-emerald-200">Nuclear</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">父母</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">fù mǔ</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Pais</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="parentes">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-rose-100 text-rose-800 border-rose-200">Casal</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">丈夫</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">zhàng fu</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Marido</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="parentes">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-rose-100 text-rose-800 border-rose-200">Casal</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">妻子</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">qī zǐ</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Esposa</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="parentes">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-rose-100 text-rose-800 border-rose-200">Filhos</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">儿子</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">érzi</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Filho</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="parentes">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-rose-100 text-rose-800 border-rose-200">Filhos</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">女儿</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">nǚ'ér</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Filha</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="nuclear">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-emerald-100 text-emerald-800 border-emerald-200">Irmãos</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">哥哥</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">gēge</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Irmão mais velho</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="nuclear">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-emerald-100 text-emerald-800 border-emerald-200">Irmãos</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">弟弟</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">dìdi</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Irmão mais novo</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="nuclear">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-emerald-100 text-emerald-800 border-emerald-200">Irmãos</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">姐姐</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">jiějie</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Irmã mais velha</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="nuclear">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-emerald-100 text-emerald-800 border-emerald-200">Irmãos</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">妹妹</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">mèimei</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Irmã mais nova</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Avós -->
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="avos">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-indigo-100 text-indigo-800 border-indigo-200">Avós</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">爷爷</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">yé ye</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Avô paterno</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="avos">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-indigo-100 text-indigo-800 border-indigo-200">Avós</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">奶奶</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">nǎi nai</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Avó paterna</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="avos">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-indigo-100 text-indigo-800 border-indigo-200">Avós</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">姥爷</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">lǎo ye</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Avô materno</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="avos">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-indigo-100 text-indigo-800 border-indigo-200">Avós</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">姥姥</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">lǎo lao</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Avó materna</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Tios, Primos e Outros Parentes -->
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="outros">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-amber-100 text-amber-800 border-amber-200">Parentes</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">叔叔</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">shūshu</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Tio (irmão mais novo do pai)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="outros">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-amber-100 text-amber-800 border-amber-200">Parentes</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">阿姨</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">āyí</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Tia / Senhora (termo geral)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="outros">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-amber-100 text-amber-800 border-amber-200">Parentes</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">哥哥 / 弟弟的女儿</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">biǎogē / biǎojiě</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Primo / Prima (por parte de mãe ou tias)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="outros">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-amber-100 text-amber-800 border-amber-200">Parentes</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">孙子</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">sūnzi</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Neto</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative group" data-category="outros">
+            <div>
+              <div class="card-header flex items-center justify-between mb-3">
+                <span class="category-badge text-xs px-2.5 py-1 rounded-full font-semibold border bg-amber-100 text-amber-800 border-amber-200">Parentes</span>
+                <i class="far fa-star star-icon text-gray-300 hover:text-amber-400 text-lg cursor-pointer transition"></i>
+              </div>
+              <div class="card-body mb-4 space-y-1">
+                <div class="hanzi-row flex justify-between items-center mb-1">
+                  <span class="hanzi text-3xl font-bold text-gray-800 chinese-text tracking-wide">孙女</span>
+                  <button class="audio-btn bg-red-50 hover:bg-brand-red text-brand-red hover:text-white px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition border border-red-100" title="Ouvir áudio"><i class="fa-solid fa-volume-high"></i> Pronunciar</button>
+                </div>
+                <div class="pinyin text-sm font-semibold text-brand-red">sūnnǚ</div>
+                <div class="translation text-gray-600 text-sm font-medium border-t pt-3 border-gray-100 mt-2">Neta</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SEÇÃO 2: FLASHCARDS INTERATIVOS (OCULTA POR PADRÃO) -->
+      <div id="section-flashcards" class="tab-section hidden max-w-xl mx-auto flex flex-col items-center">
+        <div class="text-center mb-6">
+          <h2 class="text-xl font-bold text-gray-800">Prática com Flashcards</h2>
+          <p class="text-sm text-gray-500">Ouça a pronúncia e clique no cartão para revelar a tradução</p>
+        </div>
+
+        <div class="w-full h-80 perspective-1000 cursor-pointer group" onclick="flipCard()">
+          <div id="flashcard" class="flashcard-inner relative w-full h-full duration-500 transform-style-3d shadow-xl rounded-2xl border border-gray-200 bg-white">
+            <div class="flashcard-front absolute inset-0 w-full h-full backface-hidden flex flex-col items-center justify-center p-6 bg-gradient-to-b from-white to-red-50/30 rounded-2xl">
+              <span id="fc-category" class="category-badge text-xs font-bold text-brand-red uppercase tracking-wider mb-3 bg-red-100/80 border border-red-200 px-3 py-1.5 rounded-full shadow-sm">CATEGORIA</span>
+              <div id="fc-hanzi" class="text-4xl sm:text-5xl font-bold text-gray-800 chinese-text mb-2 text-center">汉字</div>
+              <div id="fc-pinyin" class="text-xl text-brand-red font-medium mb-4 text-center">pīnyīn</div>
+              <button class="audio-btn bg-white hover:bg-gray-50 text-brand-red border border-red-200 shadow-sm px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition" onclick="playFcAudio(event)">
+                <i class="fa-solid fa-volume-high"></i> Ouvir Expressão
+              </button>
+              <span class="absolute bottom-3 text-[11px] text-gray-400 flex items-center gap-1">
+                <i class="fa-solid fa-rotate"></i> Clique para revelar a tradução
+              </span>
+            </div>
+            <div class="flashcard-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 flex flex-col items-center justify-center p-6 bg-brand-red text-white rounded-2xl">
+              <span class="text-xs uppercase font-medium text-red-200 mb-1">Tradução em Português</span>
+              <div id="fc-translation" class="text-2xl font-bold text-center mb-6 px-4">Tradução</div>
+              <button class="bg-white/20 hover:bg-white/30 text-white border border-white/40 px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 transition" onclick="playFcAudio(event)">
+                <i class="fa-solid fa-volume-high"></i> Ouvir Expressão
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between w-full mt-6 px-4">
+          <button onclick="prevFlashcard()" class="bg-white hover:bg-gray-50 text-gray-700 px-5 py-2.5 rounded-full border border-gray-300 font-medium text-sm shadow-sm flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> Anterior
+          </button>
+          <span id="fc-counter" class="text-sm font-semibold text-gray-600">1 / 21</span>
+          <button onclick="nextFlashcard()" class="bg-brand-red hover:bg-brand-darkRed text-white px-5 py-2.5 rounded-full font-medium text-sm shadow-sm flex items-center gap-2">
+            Próximo <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 3: QUIZ & TREINO (OCULTA POR PADRÃO) -->
+      <div id="section-quiz" class="tab-section hidden max-w-2xl mx-auto">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-md space-y-6">
+          <div class="flex items-center justify-between border-b pb-4">
+            <span id="quiz-progress" class="text-sm font-bold text-brand-red uppercase tracking-wider">Questão 1</span>
+            <span class="text-sm font-semibold text-gray-600">Pontuação: <span id="quiz-score">0</span></span>
+          </div>
+
+          <div>
+            <h3 id="quiz-question" class="text-2xl font-bold text-gray-800 text-center my-4">O que significa...?</h3>
+          </div>
+
+          <div class="quiz-options grid grid-cols-1 gap-3" id="quiz-options">
+            <!-- Opções dinâmicas -->
+          </div>
+
+          <button class="quiz-next-btn hidden w-full bg-brand-red hover:bg-brand-darkRed text-white font-bold py-3 rounded-full transition shadow" id="btnNextQuiz" onclick="nextQuestion()">
+            Próxima Pergunta <i class="fa-solid fa-chevron-right ml-1"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-gray-400 text-xs py-6 border-t border-gray-700 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+        <p>© Mandarim Diário - Família e Parentescos</p>
+        <p class="text-gray-500">Desenvolvido para estudo prático de Mandarim básico e parentescos.</p>
+      </div>
+    </footer>
+    <script src="js/familia.js"></script>
+  </body>
+
+</html>

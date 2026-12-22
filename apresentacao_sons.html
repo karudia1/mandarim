@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Famílias de Sons Iniciais - Mandarim Diário</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/apresentacao_sons.css"> 
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-container">
+      <a href="index.html" class="header-brand">
+        <div class="logo-icon chinese-text">漢</div>
+        <div class="brand-text">
+          <h1>Mandarim Diário</h1>
+          <p>Trilha Progressiva de Estudos • Do Zero ao Avançado</p>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="sons-wrapper">
+    <div class="sons-header-card">
+      <div>
+        <h2>Apresentando as Famílias de Sons Iniciais</h2>
+        <p>Mapa interativo das consoantes iniciais (<em>Shēngmǔ</em>) e semivogais do Pinyin. Clique em uma família ou som para destacar a explicação correspondente.</p>
+      </div> 
+    </div>
+
+    <div class="sons-layout">
+      <div class="families-stack" aria-label="Grade de sons iniciais">
+        <div class="family-row">
+          <button type="button" class="sound-tile fam-labial" data-family="labial"><span class="num">1</span><span class="letter">B</span></button>
+          <button type="button" class="sound-tile fam-labial" data-family="labial"><span class="num">2</span><span class="letter">P</span><span class="asp-icon" title="Som aspirado"><i class="fas fa-wind"></i></span></button>
+          <button type="button" class="sound-tile fam-labial" data-family="labial"><span class="num">3</span><span class="letter">M</span></button>
+          <button type="button" class="sound-tile fam-labial" data-family="labial"><span class="num">4</span><span class="letter">F</span></button>
+        </div>
+
+        <div class="family-row">
+          <button type="button" class="sound-tile fam-dental" data-family="dental"><span class="num">5</span><span class="letter">D</span></button>
+          <button type="button" class="sound-tile fam-dental" data-family="dental"><span class="num">6</span><span class="letter">T</span><span class="asp-icon" title="Som aspirado"><i class="fas fa-wind"></i></span></button>
+          <button type="button" class="sound-tile fam-dental" data-family="dental"><span class="num">7</span><span class="letter">N</span></button>
+          <button type="button" class="sound-tile fam-dental" data-family="dental"><span class="num">8</span><span class="letter">L</span></button>
+        </div>
+
+        <div class="family-row">
+          <button type="button" class="sound-tile fam-velar" data-family="velar"><span class="num">9</span><span class="letter">G</span></button>
+          <button type="button" class="sound-tile fam-velar" data-family="velar"><span class="num">10</span><span class="letter">K</span><span class="asp-icon" title="Som aspirado"><i class="fas fa-wind"></i></span></button>
+          <button type="button" class="sound-tile fam-velar" data-family="velar"><span class="num">11</span><span class="letter">H</span></button>
+        </div>
+
+        <div class="family-row">
+          <button type="button" class="sound-tile fam-palatal" data-family="palatal"><span class="num">12</span><span class="letter">J</span></button>
+          <button type="button" class="sound-tile fam-palatal" data-family="palatal"><span class="num">13</span><span class="letter">Q</span><span class="asp-icon" title="Som aspirado"><i class="fas fa-wind"></i></span></button>
+          <button type="button" class="sound-tile fam-palatal" data-family="palatal"><span class="num">14</span><span class="letter">X</span></button>
+        </div>
+
+        <div class="family-row">
+          <button type="button" class="sound-tile fam-retroflex" data-family="retroflex"><span class="num">15</span><span class="letter">ZH</span></button>
+          <button type="button" class="sound-tile fam-retroflex" data-family="retroflex"><span class="num">16</span><span class="letter">CH</span><span class="asp-icon" title="Som aspirado"><i class="fas fa-wind"></i></span></button>
+          <button type="button" class="sound-tile fam-retroflex" data-family="retroflex"><span class="num">17</span><span class="letter">SH</span></button>
+          <button type="button" class="sound-tile fam-retroflex" data-family="retroflex"><span class="num">18</span><span class="letter">R</span></button>
+        </div>
+
+        <div class="family-row">
+          <button type="button" class="sound-tile fam-sibilant" data-family="sibilant"><span class="num">19</span><span class="letter">Z</span></button>
+          <button type="button" class="sound-tile fam-sibilant" data-family="sibilant"><span class="num">20</span><span class="letter">C</span><span class="asp-icon" title="Som aspirado"><i class="fas fa-wind"></i></span></button>
+          <button type="button" class="sound-tile fam-sibilant" data-family="sibilant"><span class="num">21</span><span class="letter">S</span></button>
+        </div>
+
+        <div class="family-row row-2">
+          <button type="button" class="sound-tile fam-semivowel" data-family="semivowel"><span class="num">22</span><span class="letter">Y</span></button>
+          <button type="button" class="sound-tile fam-semivowel" data-family="semivowel"><span class="num">23</span><span class="letter">W</span></button>
+        </div>
+      </div>
+
+      <div class="notes-column">
+        <article class="note-card note-labial" data-family="labial">
+          <h3>Labiais</h3>
+          <p>Sons produzidos com os lábios</p>
+        </article>
+
+        <article class="note-card note-dental" data-family="dental">
+          <h3>Dentais</h3>
+          <p>Sons produzidos com a ponta da língua atrás dos dentes</p>
+        </article>
+
+        <article class="note-card note-velar" data-family="velar">
+          <h3>Velares</h3>
+          <p>Sons produzidos com o dorso da língua tocando a parte mole do céu da boca, já perto da garganta</p>
+        </article>
+
+        <article class="note-card note-palatal" data-family="palatal">
+          <h3>Palatais</h3>
+          <p>O dorso da língua deve estar posicionado próximo ao céu da boca. Para pronunciar <strong>ji, qi, xi</strong> tente articular “dji”, “tchi” e “xi” apoiando a ponta da língua nos dentes incisivos inferiores.</p>
+        </article>
+
+        <article class="note-card note-retroflex" data-family="retroflex">
+          <h3>Retroflexas</h3>
+          <p>Sons produzidos com a ponta da língua “retrocedendo” em direção ao céu da boca. Os três primeiros sons diferem dos palatais e sibilantes pela posição da língua: aqui, ela está mais perto do palato, e não logo atrás dos dentes. Para pronunciar <strong>zhu, chu, shu, ru</strong> tente articular “dju”, “tchu”, “chu”, “ju” com a ponta da língua no início do céu da boca</p>
+        </article>
+
+        <article class="note-card note-sibilant" data-family="sibilant">
+          <h3>Sibilantes</h3>
+          <p>Sons sibilantes, nos quais a língua canaliza um jato de ar que passa pelos dentes gerando um som que lembra uma mangueira de ar ou assobio. São produzidos com a ponta da língua atrás dos dentes incisivos superiores, como o <strong>ZZ</strong> em “pizza” e o <strong>TS</strong> em “cats”. As sílabas <strong>za, ca, sa</strong> são pronunciadas aproximadamente “dza”, “tsa” e “sa”</p>
+        </article>
+
+        <article class="note-card note-semivowel" data-family="semivowel">
+          <h3>Semivogais Iniciais</h3>
+          <p>A inicial <strong>Y</strong> tem o som de <strong>I</strong> breve como em “praia”, e <strong>W</strong> tem o som de <strong>U</strong> breve como em “Mauá”</p>
+        </article>
+      </div>
+    </div>
+
+    <section class="aspirated-box" aria-label="Sons aspirados">
+      <div>
+        <h3>Sons Aspirados</h3>
+        <p>Nos sons aspirados o ar é soprado de maneira a fazer vibrar uma folha de papel colocada à frente da boca – como se fossem combinados com o som de <strong>H</strong> do inglês em palavras como “house”</p>
+      </div>
+      <div class="aspirated-badge"><i class="fas fa-wind"></i> P • T • K • Q • CH • C</div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Mandarim Diário</strong> • Plataforma de Estudo de Chinês
+  </footer>
+
+  <script>
+    const tiles = document.querySelectorAll('.sound-tile');
+    const notes = document.querySelectorAll('.note-card');
+
+    function highlightFamily(family) {
+      tiles.forEach(t => t.classList.toggle('highlighted', t.dataset.family === family));
+      notes.forEach(n => {
+        n.style.boxShadow = n.dataset.family === family ? '0 0 0 2px #0f172a' : 'none';
+      });
+    }
+
+    tiles.forEach(tile => {
+      tile.addEventListener('click', () => highlightFamily(tile.dataset.family));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Estudo de Chinês - Classes Gramaticais (Completo)</title>
+    <!-- Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/classe.css">
+  </head>
+
+  <body>
+
+    <!-- Cabeçalho Topo Padronizado -->
+    <header class="top-header">
+      <div class="header-container">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Classes Gramaticais - Versão Completa</p>
+          </div>
+        </a>
+
+		<div class="header-actions">
+		  <button class="header-btn active" id="tabBtnFrases" onclick="switchTab('frases')">
+			<i class="fas fa-book-open"></i> Vocabulário / Geral
+		  </button>
+		  <button class="header-btn" id="tabBtnFlashcards" onclick="switchTab('flashcards')">
+			<i class="fas fa-layer-group"></i> Flashcards
+		  </button>
+		  <button class="header-btn" id="tabBtnQuiz" onclick="switchTab('quiz')">
+			<i class="fas fa-gamepad"></i> Quiz & Treino
+		  </button>
+		</div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- ================= ABA 1: FRASES & CARDS ================= -->
+      <section id="viewFrases" class="view-section active">
+        <!-- Barra de Controles e Busca -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar hanzi, pinyin, tradução ou função...">
+          </div>
+
+          <div class="controls">
+            <i class="fas fa-globe"></i>
+            <span>Velocidade:</span>
+            <div class="speed-options" id="speedOptions">
+              <span data-speed="0.5">0.5x</span>
+              <span data-speed="0.75">0.75x</span>
+              <span class="active" data-speed="1">1x Padrão</span>
+              <span data-speed="1.25">1.25x ⚡</span>
+            </div>
+          </div>
+
+          <button class="btn-star-filter" id="btnStarFilter">
+            <i class="fas fa-star" style="color: #ffc107;"></i> Favoritos <span id="starCount" style="background: #f0f0f0; padding: 2px 6px; border-radius: 10px; font-size: 0.75rem;">0</span>
+          </button>
+        </div>
+
+        <!-- Filtros por Categoria (Pílulas) -->
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-category="todas"><i class="fas fa-globe"></i> Todas</button>
+          <button class="pill" data-category="verbos"><i class="fas fa-running"></i> Verbos</button>
+          <button class="pill" data-category="verbos-modais"><i class="fas fa-key"></i> Verbos Modais</button>
+          <button class="pill" data-category="adverbio"><i class="fas fa-bolt"></i> Advérbios</button>
+          <button class="pill" data-category="conjuncao"><i class="fas fa-project-diagram"></i> Conjunções</button>
+          <button class="pill" data-category="negacao"><i class="fas fa-ban"></i> Negação</button>
+          <button class="pill" data-category="preposicao"><i class="fas fa-map-marker-alt"></i> Preposições</button>
+          <button class="pill" data-category="verbo-auxiliar"><i class="fas fa-cog"></i> Verbos Auxiliares</button>
+          <button class="pill" data-category="tempo-aspecto"><i class="fas fa-clock"></i> Tempo e Aspecto</button>
+          <button class="pill" data-category="tempos-verbais"><i class="fas fa-calendar-alt"></i> Tempos Verbais</button>
+        </div>
+
+        <!-- Listagem em Cards Grid -->
+        <div class="cards-grid" id="cardsGrid">
+
+          <!-- ==================== VERBOS (HSK 1) ==================== -->
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">爱</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">ài</div>
+                <div class="pronuncia">ai</div>
+                <div class="translation">Amar</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 爫 (Garra)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">吃</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chī</div>
+                <div class="pronuncia">tchir</div>
+                <div class="translation">Comer</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 口 (Boca)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">喝</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hē</div>
+                <div class="pronuncia">rrê</div>
+                <div class="translation">Beber</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 口 (Boca)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">叫</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">jiào</div>
+                <div class="pronuncia">dji-ao</div>
+                <div class="translation">Chamar-se / Chamar</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 口 (Boca)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">看</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">kàn</div>
+                <div class="pronuncia">kan</div>
+                <div class="translation">Ver / Ler / Assistir</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 目 (Olho)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">说</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shuō</div>
+                <div class="pronuncia">shwo</div>
+                <div class="translation">Falar</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 讠 (Fala)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">听</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">tīng</div>
+                <div class="pronuncia">ting</div>
+                <div class="translation">Ouvir</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 口 (Boca)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">买</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">mǎi</div>
+                <div class="pronuncia">mai</div>
+                <div class="translation">Comprar</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 乛 (Gancho)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">来</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">lái</div>
+                <div class="pronuncia">lai</div>
+                <div class="translation">Vir</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 人 (Pessoa)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">去</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">qù</div>
+                <div class="pronuncia">tchü</div>
+                <div class="translation">Ir</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 土 (Terra)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">回</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">huí</div>
+                <div class="pronuncia">rway</div>
+                <div class="translation">Voltar / Retornar</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 囗 (Cerco)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">是</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shì</div>
+                <div class="pronuncia">shuh</div>
+                <div class="translation">Ser</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 日 (Sol)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">有</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yǒu</div>
+                <div class="pronuncia">yo</div>
+                <div class="translation">Ter</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 月 (Carne / Lua)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">坐</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zuò</div>
+                <div class="pronuncia">dzuô</div>
+                <div class="translation">Sentar</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 土 (Terra)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">做</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zuò</div>
+                <div class="pronuncia">dzuô</div>
+                <div class="translation">Fazer</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 亻 (Pessoa)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">学习</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xuéxí</div>
+                <div class="pronuncia">shü-ê shee</div>
+                <div class="translation">Estudar</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 子 (Filho)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">认识</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">rènshi</div>
+                <div class="pronuncia">run-shuh</div>
+                <div class="translation">Conhecer (alguém)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 讠 (Fala)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">睡觉</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shuìjiào</div>
+                <div class="pronuncia">shway-djyao</div>
+                <div class="translation">Dormir</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 目 (Olho)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbos</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">在</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zài</div>
+                <div class="pronuncia">dzai</div>
+                <div class="translation">Estar / Estar em</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 土 (Terra)</span></div>
+            </div>
+          </div>
+
+          <!-- ==================== VERBOS MODAIS (能愿动词) ==================== -->
+          <div class="card" data-category="verbos-modais">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Modal</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">会</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">huì</div>
+                <div class="pronuncia">rway</div>
+                <div class="translation">Saber / Ir (futuro)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Habilidade aprendida ou probabilidade no futuro. Ex: 我会说中文。</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos-modais">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Modal</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">能</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">néng</div>
+                <div class="pronuncia">nung</div>
+                <div class="translation">Poder / Ser capaz</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Capacidade física, circunstancial ou permissão. Ex: 我能去。</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos-modais">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Modal</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">可以</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">kěyǐ</div>
+                <div class="pronuncia">kuh-yee</div>
+                <div class="translation">Poder / Ter permissão</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Pedir ou dar permissão; possibilidade. Ex: 你可以进来。</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos-modais">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Modal</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">要</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yào</div>
+                <div class="pronuncia">yao</div>
+                <div class="translation">Querer / Precisar / Ir</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Intenção forte, necessidade ou ação iminente. Ex: 我要学中文。</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos-modais">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Modal</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">想</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xiǎng</div>
+                <div class="pronuncia">shy-ang</div>
+                <div class="translation">Gostaria de / Pensar em</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Desejo suave ou intenção ("gostaria"). Ex: 我想喝茶。</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos-modais">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Modal</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">应该</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yīnggāi</div>
+                <div class="pronuncia">ying-gai</div>
+                <div class="translation">Dever / Deveria</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Obrigação moral, conselho ou expectativa. Ex: 你应该休息。</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos-modais">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Modal</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">必须</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bìxū</div>
+                <div class="pronuncia">bee-shü</div>
+                <div class="translation">Ter que / Ser obrigatório</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Necessidade forte ou ordem expressa. Ex: 你必须去。</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos-modais">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Modal</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">得</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">děi</div>
+                <div class="pronuncia">day</div>
+                <div class="translation">Ter que / Precisar</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Necessidade prática informal do dia a dia. Ex: 我得走了。</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos-modais">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Modal</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">可能</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">kěnéng</div>
+                <div class="pronuncia">kuh-nung</div>
+                <div class="translation">Ser possível / Talvez</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Probabilidade ou hipótese. Ex: 他可能来。</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbos-modais">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Modal</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">敢</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gǎn</div>
+                <div class="pronuncia">gan</div>
+                <div class="translation">Ousar / Ter coragem</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Coragem para realizar uma ação. Ex: 你敢吃吗？</span></div>
+            </div>
+          </div>
+
+          <!-- ==================== ADVÉRBIOS (COMPLETO) ==================== -->
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">很</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hěn</div>
+                <div class="pronuncia">run</div>
+                <div class="translation">Muito</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 彳 (Passo)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">不</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bù</div>
+                <div class="pronuncia">boo</div>
+                <div class="translation">Não</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 一 (Um)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">也</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yě</div>
+                <div class="pronuncia">yé</div>
+                <div class="translation">Também</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Antes do verbo.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">都</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">dōu</div>
+                <div class="pronuncia">dou</div>
+                <div class="translation">Todos</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 阝 (Colina)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">就</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">jiù</div>
+                <div class="pronuncia">djiôu</div>
+                <div class="translation">Então / Apenas</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Essencial para fluência.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">还</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hái</div>
+                <div class="pronuncia">rai</div>
+                <div class="translation">Ainda</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 辶 (Movimento)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">再</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zài</div>
+                <div class="pronuncia">dzai</div>
+                <div class="translation">Novamente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Repetição de ação.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">已经</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yǐjīng</div>
+                <div class="pronuncia">ee-djing</div>
+                <div class="translation">Já</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 已 / 纟</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">最</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zuì</div>
+                <div class="pronuncia">dzway</div>
+                <div class="translation">O mais</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Superlativo.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">太</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">tài</div>
+                <div class="pronuncia">tai</div>
+                <div class="translation">Muito (intensidade)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 大 (Grande)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">非常</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">fēicháng</div>
+                <div class="pronuncia">fêi-tchang</div>
+                <div class="translation">Extremamente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 非 / 巾</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">有点</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yǒudiǎn</div>
+                <div class="pronuncia">yo-dyen</div>
+                <div class="translation">Um pouco</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 月 / 灬</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">常常</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">chángcháng</div>
+                <div class="pronuncia">tchang-tchang</div>
+                <div class="translation">Frequentemente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 巾 (Pano)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">经常</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">jīngcháng</div>
+                <div class="pronuncia">djing-tchang</div>
+                <div class="translation">Regularmente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 纟 / 巾</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">很少</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hěn shǎo</div>
+                <div class="pronuncia">run-shao</div>
+                <div class="translation">Raramente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Radical:</strong> 彳 / 小</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">真</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zhēn</div>
+                <div class="pronuncia">djun</div>
+                <div class="translation">Realmente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Ênfase.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">一起</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yìqǐ</div>
+                <div class="pronuncia">ee-tchee</div>
+                <div class="translation">Juntos</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Companhia.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">马上</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">mǎshàng</div>
+                <div class="pronuncia">ma-shang</div>
+                <div class="translation">Imediatamente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Ação imediata.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">当然</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">dāngrán</div>
+                <div class="pronuncia">dang-ran</div>
+                <div class="translation">Claro, naturalmente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Certeza.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">一定</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yídìng</div>
+                <div class="pronuncia">ee-ding</div>
+                <div class="translation">Certamente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Afirmação categórica.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">可能</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">kěnéng</div>
+                <div class="pronuncia">kuh-nung</div>
+                <div class="translation">Possivelmente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Probabilidade.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">其实</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">qíshí</div>
+                <div class="pronuncia">tchee-shuh</div>
+                <div class="translation">Na verdade</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Contraponto.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">终于</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zhōngyú</div>
+                <div class="pronuncia">djong-yü</div>
+                <div class="translation">Finalmente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Conclusão aguardada.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">刚 / 刚刚</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gāng / gānggāng</div>
+                <div class="pronuncia">gang</div>
+                <div class="translation">Acabou de / Há pouco</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Passado recente.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">甚至</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">shènzhì</div>
+                <div class="pronuncia">shun-djuh</div>
+                <div class="translation">Até mesmo</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Extremo.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">特别</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">tèbié</div>
+                <div class="pronuncia">tuh-byeh</div>
+                <div class="translation">Especialmente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Destaque.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">比较</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bǐjiào</div>
+                <div class="pronuncia">bee-djyao</div>
+                <div class="translation">Relativamente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Comparativo moderado.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">从来</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">cónglái</div>
+                <div class="pronuncia">tsong-lai</div>
+                <div class="translation">Jamais / Sempre (negação)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Em frases negativas.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">一直 / 总是</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yìzhí / zǒngshì</div>
+                <div class="pronuncia">ee-djuh</div>
+                <div class="translation">Sempre / Continuamente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Continuidade.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">往往</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">wǎngwǎng</div>
+                <div class="pronuncia">wang-wang</div>
+                <div class="translation">Frequentemente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Tendência habitual.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">大约 / 差不多</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">dàyuē / chàbuduō</div>
+                <div class="pronuncia">da-yü-eh</div>
+                <div class="translation">Aproximadamente / Quase</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Estimativa.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">一共</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yígòng</div>
+                <div class="pronuncia">ee-gong</div>
+                <div class="translation">Ao todo</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Soma total.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">仍然 / 已然</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">réngrán / yǐrán</div>
+                <div class="pronuncia">rung-ran</div>
+                <div class="translation">Ainda / Já (formal)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Formal.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">立刻 / 赶紧</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">lìkè / gǎnjǐn</div>
+                <div class="pronuncia">lee-kuh</div>
+                <div class="translation">Imediatamente / Rapidamente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Agilidade.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">故意</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gùyì</div>
+                <div class="pronuncia">goo-ee</div>
+                <div class="translation">De propósito</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Intencionalidade.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">偶尔</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">ǒu'ěr</div>
+                <div class="pronuncia">oh-er</div>
+                <div class="translation">Ocasionalmente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Baixa frequência.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">根本 / 决不</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gēnběn / juébù</div>
+                <div class="pronuncia">gun-bun</div>
+                <div class="translation">De forma alguma / Jamais</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Negação enfática.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">必须</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bìxū</div>
+                <div class="pronuncia">bee-shü</div>
+                <div class="translation">Necessariamente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Obrigação.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">幸好 / 果然</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xìnghǎo / guǒrán</div>
+                <div class="pronuncia">shing-hao</div>
+                <div class="translation">Felizmente / Como esperado</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Expectativa.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">尤其 / 几乎</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yóuqí / jīhū</div>
+                <div class="pronuncia">yo-tchee</div>
+                <div class="translation">Especialmente / Quase</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Escala.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">绝对</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">juéduì</div>
+                <div class="pronuncia">jü-eh-dway</div>
+                <div class="translation">Absolutamente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Certeza absoluta.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="adverbio">
+            <div>
+              <div class="card-header"><span class="category-badge">Advérbio</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">互相 / 单单 / 才</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hùxiāng / dāndān / cái</div>
+                <div class="pronuncia">hoo-shyang</div>
+                <div class="translation">Mutuamente / Apenas</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Restrição / Reciprocidade.</span></div>
+            </div>
+          </div>
+
+          <!-- ==================== CONJUNÇÕES (COMPLETO - ATUALIZADO COM conjuncao.html) ==================== -->
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">和</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">hé</div>
+                <div class="pronuncia">rrúh</div>
+                <div class="translation">e, com</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Adição</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">跟</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gēn</div>
+                <div class="pronuncia">guen</div>
+                <div class="translation">e, com</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Adição</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">以及</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yǐjí</div>
+                <div class="pronuncia">ee-jee</div>
+                <div class="translation">bem como, assim como</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Adição </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">并且</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bìngqiě</div>
+                <div class="pronuncia">bing-chy-eh</div>
+                <div class="translation">além disso, e também</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Adição</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">但是</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">dànshì</div>
+                <div class="pronuncia">dan shrr</div>
+                <div class="translation">mas</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Introduz contraste ou oposição.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">可是</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">kěshì</div>
+                <div class="pronuncia">kuh-shuh</div>
+                <div class="translation">mas, contudo</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Contraste </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">然而</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">rán'ér</div>
+                <div class="pronuncia">ran-ar</div>
+                <div class="translation">entretanto, no entanto</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Contraste </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">不过</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">búguò</div>
+                <div class="pronuncia">bú guô</div>
+                <div class="translation">porém / entretanto</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Introduz uma ressalva ou contraste mais suave.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">或者</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">huòzhě</div>
+                <div class="pronuncia">rrwo-djuh</div>
+                <div class="translation">ou</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Alternativa </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">还是</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">háishì</div>
+                <div class="pronuncia">rai-shuh</div>
+                <div class="translation">ou (em perguntas)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Alternativa </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">因为</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yīnwèi</div>
+                <div class="pronuncia">iin uêi</div>
+                <div class="translation">porque</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Indica causa, razão ou motivo. </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">所以</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">suǒyǐ</div>
+                <div class="pronuncia">suô i</div>
+                <div class="translation">portanto, por isso</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Consequência ou resultado</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">因为...所以...</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yīnwèi...suǒyǐ...</div>
+                <div class="pronuncia">een-wei... swo-ee...</div>
+                <div class="translation">porque... por isso...</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Causa + Consequência</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">如果</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">rúguǒ</div>
+                <div class="pronuncia">rú guô</div>
+                <div class="translation">se</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Condição ou hipótese</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">要是</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yàoshi</div>
+                <div class="pronuncia">yao-shuh</div>
+                <div class="translation">se, caso</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Condição </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">就</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">jiù</div>
+                <div class="pronuncia">djiôu</div>
+                <div class="translation">então</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Resultado condicional </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">如果...就...</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">rúguǒ...jiù...</div>
+                <div class="pronuncia">roo-gwó... djiôu...</div>
+                <div class="translation">se... então...</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Condição + Resultado </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">虽然</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">suīrán</div>
+                <div class="pronuncia">suei ran</div>
+                <div class="translation">embora</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Indica concessão, geralmente acompanhado de 但是 </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">为了</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">wèile</div>
+                <div class="pronuncia">wei-luh</div>
+                <div class="translation">para, com o objetivo de</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Objetivo </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">或者...或者...</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">huòzhě...huòzhě...</div>
+                <div class="pronuncia">rrwo-djuh... rrwo-djuh...</div>
+                <div class="translation">ou... ou...</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Escolha correlativa </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">不是...而是...</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bùshì...érshì...</div>
+                <div class="pronuncia">boo-shuh... ar-shuh...</div>
+                <div class="translation">não... mas sim...</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Escolha correlativa </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">不但...而且...</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bùdàn...érqiě...</div>
+                <div class="pronuncia">boo-dan... ar-chy-eh...</div>
+                <div class="translation">não só... mas também...</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Correlação </span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="conjuncao">
+            <div>
+              <div class="card-header"><span class="category-badge">Conjunção</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">一边...一边...</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yìbiān...yìbiān...</div>
+                <div class="pronuncia">ee-byen... ee-byen...</div>
+                <div class="translation">ao mesmo tempo que...</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Função:</strong> Correlação </span></div>
+            </div>
+          </div>
+
+          <!-- ==================== NEGAÇÃO (COMPLETO) ==================== -->
+          <div class="card" data-category="negacao">
+            <div>
+              <div class="card-header"><span class="category-badge">Negação</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">不</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bù</div>
+                <div class="pronuncia">boo</div>
+                <div class="translation">Não (presente/futuro)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 不吃 (Não come)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="negacao">
+            <div>
+              <div class="card-header"><span class="category-badge">Negação</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">没</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">méi</div>
+                <div class="pronuncia">mêi</div>
+                <div class="translation">Não (passado)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 没去 (Não foi)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="negacao">
+            <div>
+              <div class="card-header"><span class="category-badge">Negação</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">没去过</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">méi qù guo</div>
+                <div class="pronuncia">mêi tchü guô</div>
+                <div class="translation">Nunca foi (experiência)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 我没去过... (Eu nunca fui...)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="negacao">
+            <div>
+              <div class="card-header"><span class="category-badge">Negação</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">没有</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">méiyǒu</div>
+                <div class="pronuncia">mêi-yô</div>
+                <div class="translation">Não há / Posse negativa</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Ausência.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="negacao">
+            <div>
+              <div class="card-header"><span class="category-badge">Negação</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">也不</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">yě bù</div>
+                <div class="pronuncia">yê boo</div>
+                <div class="translation">Também não</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Concordância negativa.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="negacao">
+            <div>
+              <div class="card-header"><span class="category-badge">Negação</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">别</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bié</div>
+                <div class="pronuncia">byê</div>
+                <div class="translation">Não (proibição / ordem)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 别担心 (Não se preocupe)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="negacao">
+            <div>
+              <div class="card-header"><span class="category-badge">Negação</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">不能</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bù néng</div>
+                <div class="pronuncia">boo nung</div>
+                <div class="translation">Impossibilidade / Proibido</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 不能跳水 (Proibido mergulhar)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="negacao">
+            <div>
+              <div class="card-header"><span class="category-badge">Negação</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">不要</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bú yào</div>
+                <div class="pronuncia">boo yao</div>
+                <div class="translation">Não querer / Instrução</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 不要说 (Não fale)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="negacao">
+            <div>
+              <div class="card-header"><span class="category-badge">Negação</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">不在 / 不该</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bú zài / bù gāi</div>
+                <div class="pronuncia">boo dzai</div>
+                <div class="translation">Não estar / Não deveria</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Ausência ou dever negado.</span></div>
+            </div>
+          </div>
+
+          <!-- ==================== PREPOSIÇÕES (COMPLETO) ==================== -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Preposição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">的</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">de</div>
+                <div class="pronuncia">duh</div>
+                <div class="translation">Posse</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 我的书 (Meu livro)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Preposição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">在</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zài</div>
+                <div class="pronuncia">dzai</div>
+                <div class="translation">Em / Estar em</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 我在家 (Estou em casa)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Preposição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">给</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">gěi</div>
+                <div class="pronuncia">gay</div>
+                <div class="translation">Para / A</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 给我 (Para mim)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Preposição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">对</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">duì</div>
+                <div class="pronuncia">dway</div>
+                <div class="translation">Para / Em relação a</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 对我很好 (É bom comigo)</span></div>
+            </div>
+          </div>
+
+          <!-- 跟 (gēn) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">跟</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">gēn</div>
+                <div class="pronuncia">gēn</div>
+                <div class="translation">Com / E / Seguir</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 我跟你去 (Eu vou com você)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 和 (hé) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">和</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">hé</div>
+                <div class="pronuncia">rê</div>
+                <div class="translation">E / Com / Paz</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 我和他 (Eu e ele)</span>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Preposição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">从 / 到</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">cóng / dào</div>
+                <div class="pronuncia">tsong</div>
+                <div class="translation">De / Até (origem e destino)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 从北京到上海 (De Pequim a Xangai)</span></div>
+            </div>
+          </div>
+          <!-- 从 (cóng) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">从</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">cóng</div>
+                <div class="pronuncia">tsóng</div>
+                <div class="translation">De / A partir de (origem no tempo ou lugar)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 从中国来 (Vim da China)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 到 (dào) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">到</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">dào</div>
+                <div class="pronuncia">dào</div>
+                <div class="translation">Até / Chegar a (destino ou limite temporal)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 到北京去 (Ir para Pequim)</span>
+              </div>
+            </div>
+          </div>
+          <!-- 向 (xiàng) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">向</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">xiàng</div>
+                <div class="pronuncia">xiàng</div>
+                <div class="translation">Em direção a / Virado para / A (pessoas)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 向左转 (Vire à esquerda)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 往 (wǎng) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">往</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">wǎng</div>
+                <div class="pronuncia">uǎng</div>
+                <div class="translation">Ir em direção a / Rumo a (deslocamento)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 往前走 (Ande para a frente)</span>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Preposição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">离</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">lí</div>
+                <div class="pronuncia">lee</div>
+                <div class="translation">Distante de</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 离公司很近 (Perto da empresa)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header"><span class="category-badge">Preposição</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">比</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">bǐ</div>
+                <div class="pronuncia">bee</div>
+                <div class="translation">Comparado com</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 我比你高 (Sou mais alto que você)</span></div>
+            </div>
+          </div>
+
+          <!-- 把 (bǎ) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">把</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">bǎ</div>
+                <div class="pronuncia">bǎ</div>
+                <div class="translation">Estrutura de Disposição / Pegar e fazer algo com</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 把门打开 (Abra a porta)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 被 (bèi) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">被</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">bèi</div>
+                <div class="pronuncia">bèi</div>
+                <div class="translation">Voz Passiva / Ser afetado por</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 苹果被吃了 (A maçã foi comida)</span>
+              </div>
+            </div>
+          </div>
+          <!-- 为 (wèi) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">为</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">wèi</div>
+                <div class="pronuncia">uèi</div>
+                <div class="translation">Por / Em favor de / Por causa de</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 我为你高兴 (Estou feliz por você)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 为了 (wèile) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">为了</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">wèile</div>
+                <div class="pronuncia">uèi-luh</div>
+                <div class="translation">Para / Com o objetivo de / Com a finalidade de</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 为了学习汉语 (Para estudar chinês)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 按照 (ànzhào) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">按照</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">ànzhào</div>
+                <div class="pronuncia">àn-jào</div>
+                <div class="translation">De acordo com / Conforme / Segundo</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 按照规定 (De acordo com as regras)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 根据 (gēnjù) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">根据</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">gēnjù</div>
+                <div class="pronuncia">gēn-djù</div>
+                <div class="translation">Com base em / Segundo (dados/fatos)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 根据调查 (Com base na pesquisa)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 通过 (tōngguò) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">通过</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">tōngguò</div>
+                <div class="pronuncia">tōng-guò</div>
+                <div class="translation">Através de / Por meio de</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 通过努力 (Através do esforço)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 关于 (guānyú) -->
+          <div class="card" data-category="preposicao">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Preposição</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">关于</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">guānyú</div>
+                <div class="pronuncia">guān-yú</div>
+                <div class="translation">Sobre / A respeito de</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 关于这个问题 (Sobre este problema)</span>
+              </div>
+            </div>
+          </div>
+          <!-- ==================== VERBOS AUXILIARES ==================== -->
+          <div class="card" data-category="verbo-auxiliar">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Auxiliar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">会</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">huì</div>
+                <div class="pronuncia">rway</div>
+                <div class="translation">Saber / Poder (aprendido)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Decomposição:</strong> 人 + 云</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbo-auxiliar">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Auxiliar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">能</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">néng</div>
+                <div class="pronuncia">nung</div>
+                <div class="translation">Poder / Ser capaz (físico)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Decomposição:</strong> Capacidade física</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="verbo-auxiliar">
+            <div>
+              <div class="card-header"><span class="category-badge">Verbo Auxiliar</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">想</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">xiǎng</div>
+                <div class="pronuncia">shy-ang</div>
+                <div class="translation">Querer / Desejar / Pensar</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Decomposição:</strong> 相 + 心 (Coracão)</span></div>
+            </div>
+          </div>
+
+          <!-- ==================== TEMPO E ASPECTO ==================== -->
+          <div class="card" data-category="tempo-aspecto">
+            <div>
+              <div class="card-header"><span class="category-badge">Tempo e Aspecto</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">了</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">le</div>
+                <div class="pronuncia">luh</div>
+                <div class="translation">Perfectivo (passado/mudança)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 吃了 (Comeu)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="tempo-aspecto">
+            <div>
+              <div class="card-header"><span class="category-badge">Tempo e Aspecto</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">过</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">guo</div>
+                <div class="pronuncia">gwô</div>
+                <div class="translation">Experiencial</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 去过 (Já foi)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="tempo-aspecto">
+            <div>
+              <div class="card-header"><span class="category-badge">Tempo e Aspecto</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">着</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zhe</div>
+                <div class="pronuncia">djuh</div>
+                <div class="translation">Durativo / Estado resultante</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 看着 (Observando)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="tempo-aspecto">
+            <div>
+              <div class="card-header"><span class="category-badge">Tempo e Aspecto</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">曾经</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">céngjīng</div>
+                <div class="pronuncia">tsong-djing</div>
+                <div class="translation">Anteriormente / No passado / Já</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 我曾经去过中国 (Eu já fui à China antes)</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="tempo-aspecto">
+            <div>
+              <div class="card-header"><span class="category-badge">Tempo e Aspecto</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">在 / 正在</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">zài / zhèngzài</div>
+                <div class="pronuncia">dzai</div>
+                <div class="translation">Progressivo / Em andamento</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Exemplo:</strong> 正在学习 (Estudando)</span></div>
+            </div>
+          </div>
+          <div class="card" data-category="tempo-aspecto">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Tempo e Aspecto</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">会</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">huì</div>
+                <div class="pronuncia">rway</div>
+                <div class="translation">Futuro Provável / Previsão</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 明天会下雨 (Amanhã vai chover)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="tempo-aspecto">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Tempo e Aspecto</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">将</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">jiāng</div>
+                <div class="pronuncia">djiāng</div>
+                <div class="translation">Futuro Formal / Irá</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 会议将在十点开始 (A reunião irá começar às 10)</span>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="tempo-aspecto">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Tempo e Aspecto</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">要</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">yào</div>
+                <div class="pronuncia">yào</div>
+                <div class="translation">Futuro Próximo / Intenção</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 我要走了 (Eu vou embora / estou de saída)</span>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="tempo-aspecto">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Tempo e Aspecto</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">快要</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">kuàiyào</div>
+                <div class="pronuncia">kuài-yào</div>
+                <div class="translation">Futuro Iminente (Prestes a)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 快要下雨了 (Está prestes a chover)</span>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-category="tempo-aspecto">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Tempo e Aspecto</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">就要</span>
+                  <button class="audio-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">jiùyào</div>
+                <div class="pronuncia">djiù-yào</div>
+                <div class="translation">Futuro Iminente Definito</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation">
+                <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                <span><strong>Exemplo:</strong> 我们明天就要出发了 (Partiremos amanhã)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TEMPOS VERBAIS ==================== -->
+          <div class="card" data-category="tempos-verbais">
+            <div>
+              <div class="card-header"><span class="category-badge">Tempos Verbais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">吃 (chī)</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Comer</div>
+                <div class="pronuncia">Passado: 吃<span style="color: red;">了</span> | Presente: 吃 | Futuro: <span style="color: red;">要</span>吃</div>
+                <div class="translation">Conjugação por Partículas</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> O verbo base não muda; adiciona-se partículas/auxiliares.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="tempos-verbais">
+            <div>
+              <div class="card-header"><span class="category-badge">Tempos Verbais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">去 (qù)</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Ir</div>
+                <div class="pronuncia">Passado: 去<span style="color: red;">了</span> | Presente: 去 | Futuro: <span style="color: red;">要</span>去</div>
+                <div class="translation">Conjugação por Partículas</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Estrutura fixa com modificadores.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="tempos-verbais">
+            <div>
+              <div class="card-header"><span class="category-badge">Tempos Verbais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">看 (kàn)</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Ver / Olhar</div>
+                <div class="pronuncia">Passado: 看<span style="color: red;">了</span> | Presente: 看 | Futuro: <span style="color: red;">要</span>看</div>
+                <div class="translation">Conjugação por Partículas</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Uso do 了 e 要.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="tempos-verbais">
+            <div>
+              <div class="card-header"><span class="category-badge">Tempos Verbais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">做 (zuò)</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Fazer</div>
+                <div class="pronuncia">Passado: 做<span style="color: red;">了</span> | Presente: 做 | Futuro: <span style="color: red;">要</span>做</div>
+                <div class="translation">Conjugação por Partículas</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Uso:</strong> Ações do dia a dia.</span></div>
+            </div>
+          </div>
+
+          <div class="card" data-category="tempos-verbais">
+            <div>
+              <div class="card-header"><span class="category-badge">Tempos Verbais</span><i class="far fa-star star-icon"></i></div>
+              <div class="card-body">
+                <div class="hanzi-row"><span class="hanzi">学 / 说 / 买 / 来 / 给</span><button class="audio-btn"><i class="fas fa-volume-up"></i></button></div>
+                <div class="pinyin">Outros Verbos Principais</div>
+                <div class="pronuncia">Passado / Presente / Futuro</div>
+                <div class="translation">Padrão Geral de Verbos</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="explanation"><i class="fas fa-info-circle" style="color: var(--primary-red);"></i><span><strong>Regra:</strong> Sujeito + Verbo (+ <span style="color: red;">了</span>/<span style="color: red;">要</span>).</span></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= ABA 2: FLASHCARDS ================= -->
+      <section id="viewFlashcards" class="view-section">
+        <div class="flashcard-container">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <span id="fcProgress" style="font-size: 0.9rem; font-weight: 600; color: var(--text-sub);">Cartão 1 de 50</span>
+            <button class="fc-btn" onclick="speakCurrentFlashcard()"><i class="fas fa-volume-up"></i> Ouvir</button>
+          </div>
+
+          <div class="flashcard" onclick="flipFlashcard()">
+            <div class="flashcard-inner">
+              <div id="fcContentFront">
+                <div class="flashcard-hanzi" id="fcHanzi">爱</div>
+                <div class="flashcard-hint">(Clique para ver a tradução)</div>
+              </div>
+              <div id="fcContentBack" style="display: none;">
+                <div class="flashcard-pinyin" id="fcPinyin">ài</div>
+                <div class="flashcard-translation" id="fcTranslation">Amar</div>
+                <div class="flashcard-hint" id="fcPronuncia">Pronúncia: ai</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-controls">
+            <button class="fc-btn" onclick="prevFlashcard()"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="fc-btn primary" onclick="nextFlashcard()">Próximo <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ABA 3: QUIZ & TREINO ================= -->
+      <section id="viewQuiz" class="view-section">
+        <div class="quiz-container" id="quizCardBox">
+          <div class="quiz-header-bar">
+            <span id="quizCounter">Questão 1 de 10</span>
+            <span id="quizScore">Pontuação: 0</span>
+          </div>
+          <div class="quiz-question" id="quizQuestionText">Carregando pergunta...</div>
+          <div class="quiz-options" id="quizOptionsList">
+            <!-- Opções geradas via JS -->
+          </div>
+          <div class="quiz-footer-actions">
+            <button class="fc-btn primary" id="quizNextBtn" style="display: none;" onclick="nextQuizQuestion()">Próxima Questão <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <script src="js/estudo-cards.js"></script>
+
+  </body>
+
+</html>

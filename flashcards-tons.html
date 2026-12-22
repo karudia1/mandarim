@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Flashcards de Tons - Mandarim</title>
+    <!-- Font Awesome para os ícones de áudio e estrela -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/flashcards.css">
+  </head>
+
+  <body>
+
+    <!-- Cabeçalho Topo Padronizado -->
+    <header class="top-header">
+      <div class="header-container">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - 100 Flashcards de Tons</p>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Barra de Ferramentas e Busca inserida -->
+      <div class="toolbar">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Buscar hanzi, pinyin ou tradução...">
+        </div>
+
+        <div class="controls">
+          <i class="fas fa-globe"></i>
+          <span>Velocidade:</span>
+          <div class="speed-options" id="speedOptions">
+            <span data-speed="0.25">0.25x</span>
+            <span data-speed="0.5">0.5x</span>
+            <span data-speed="0.75">0.75x</span>
+            <span class="active" data-speed="1">1x Padrão</span>
+            <span data-speed="1.25">1.25x ⚡</span>
+          </div>
+        </div>
+
+        <button class="btn-star-filter" id="btnStarFilter">
+          <i class="fas fa-star" style="color: #ffc107;"></i> Favoritos <span id="starCount" style="background: #f0f0f0; padding: 2px 6px; border-radius: 10px; font-size: 0.75rem;">0</span>
+        </button>
+      </div>
+
+      <main id="mainContainer">
+        <!-- Os cartões serão injetados dinamicamente via JavaScript -->
+      </main>
+    </div>
+
+    <footer>
+      <p>Código de cores padrão Pleco: 1º Vermelho &bull; 2º Laranja &bull; 3º Verde &bull; 4º Azul &bull; Neutro Cinza</p>
+    </footer>
+
+    <script src="js/flashcards.js"></script>
+  </body>
+
+</html>

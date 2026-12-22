@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarim Diário - Estruturas Básicas dos Caracteres</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="css/estrutura_caracter.css">
+  </head>
+
+  <body>
+
+    <!-- CABEÇALHO SUPERIOR PADRONIZADO -->
+    <header class="site-header">
+      <div class="header-container">
+        <a href="index.html" class="header-brand">
+          <div class="header-logo font-hanzi">漢</div>
+          <div class="header-titles">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - Estruturas dos Caracteres</p>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <div class="main-wrapper">
+      <!-- Área Principal de Conteúdo -->
+      <main class="content">
+        <div class="page-header">
+          <h2>Estruturas Básicas dos Caracteres (汉字结构)</h2>
+          <p>É muito mais fácil memorizar um caractere por componente do que por traços individuais.</p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 8%; text-align: center;">No.</th>
+                  <th style="width: 32%;">Padrão Estrutural</th>
+                  <th style="width: 15%; text-align: center;">Diagrama</th>
+                  <th style="width: 45%;">Exemplos (Hanzi)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="text-align: center; font-weight: 600;">1</td>
+                  <td>Unitário (Unitary)</td>
+                  <td>
+                    <div class="diagram-container">
+                      <div class="diagram-box diag-unitary"></div>
+                    </div>
+                  </td>
+                  <td class="examples font-hanzi">上 水 人 女 山 长 东</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-weight: 600;">2</td>
+                  <td>Esquerda-Direita (Left-Right)</td>
+                  <td>
+                    <div class="diagram-container">
+                      <div class="diagram-box diag-left-right">
+                        <div></div>
+                        <div></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="examples font-hanzi">忙 唱 便 汉 都 找 汤</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-weight: 600;">3</td>
+                  <td>Cima-Baixo (Top-Bottom)</td>
+                  <td>
+                    <div class="diagram-container">
+                      <div class="diagram-box diag-top-bottom">
+                        <div></div>
+                        <div></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="examples font-hanzi">李 字 念 想 笔 花 紧</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-weight: 600;">4</td>
+                  <td>Semi-Envolto (Semi-Enclosing)</td>
+                  <td>
+                    <div class="diagram-container">
+                      <div class="diagram-box diag-semi"></div>
+                    </div>
+                  </td>
+                  <td class="examples font-hanzi">同 周 问 间 风</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-weight: 600;">5</td>
+                  <td>Envolto (Enclosing)</td>
+                  <td>
+                    <div class="diagram-container">
+                      <div class="diagram-box diag-enclosing"></div>
+                    </div>
+                  </td>
+                  <td class="examples font-hanzi">回 因 国 图 圆</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-weight: 600;">6</td>
+                  <td>Trissecção Horizontal</td>
+                  <td>
+                    <div class="diagram-container">
+                      <div class="diagram-box diag-h-tris">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="examples font-hanzi">班 街 掰 粥</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-weight: 600;">7</td>
+                  <td>Trissecção Vertical</td>
+                  <td>
+                    <div class="diagram-container">
+                      <div class="diagram-box diag-v-tris">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="examples font-hanzi">鼻 幕 曼</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-weight: 600;">8</td>
+                  <td>Envolto Esquerda-Baixo</td>
+                  <td>
+                    <div class="diagram-container">
+                      <div class="diagram-box diag-lb"></div>
+                    </div>
+                  </td>
+                  <td class="examples font-hanzi">这 起 过 道 适 题</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; font-weight: 600;">9</td>
+                  <td>Envolto Esquerda-Cima</td>
+                  <td>
+                    <div class="diagram-container">
+                      <div class="diagram-box diag-lt"></div>
+                    </div>
+                  </td>
+                  <td class="examples font-hanzi">床 麻 病 历 屋</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <p><strong>Dica:</strong> Identificar a estrutura visual ajuda a decompor caracteres complexos em partes menores e mais fáceis de memorizar.</p>
+      <p><small>© Mandarim Diário - Para uso educacional.</small></p>
+    </footer>
+ 
+  </body>
+
+</html>

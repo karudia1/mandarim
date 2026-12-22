@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Estudo de Chinês - Adjetivos</title>
+    <!-- Font Awesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/adjetivos.css">
+  </head>
+
+  <body>
+
+    <!-- Cabeçalho Topo Padronizado alinhado ao container -->
+    <header class="top-header">
+      <div class="header-content">
+        <a href="index.html" class="header-brand">
+          <div class="logo-icon">漢</div>
+          <div class="brand-text">
+            <h1>Mandarim Diário</h1>
+            <p>Guia Prático - Adjetivos</p>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button class="header-btn active" id="btnNavVocab" onclick="switchView('vocab')">
+            <i class="fas fa-book"></i> Vocabulário / Geral
+          </button>
+          <button class="header-btn" id="btnNavFlash" onclick="switchView('flashcards')">
+            <i class="fas fa-layer-group"></i> Flashcards
+          </button>
+          <button class="header-btn" id="btnNavQuiz" onclick="switchView('quiz')">
+            <i class="fas fa-gamepad"></i> Quiz & Treino
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- VIEW 1: VOCABULÁRIO (Conteúdo Original Preservado) -->
+      <div id="viewVocab" class="dynamic-view active-view" style="border: none; background: transparent; padding: 0; box-shadow: none; margin-top: 0;">
+
+        <!-- Barra de Controles e Busca Padronizada -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar hanzi, pinyin ou tradução...">
+          </div>
+
+          <div class="controls">
+            <i class="fas fa-globe"></i>
+            <span>Velocidade:</span>
+            <div class="speed-options" id="speedOptions">
+              <span data-speed="0.5">0.5x</span>
+              <span data-speed="0.75">0.75x</span>
+              <span class="active" data-speed="1">1x Padrão</span>
+              <span data-speed="1.25">1.25x ⚡</span>
+            </div>
+          </div>
+
+          <button class="btn-star-filter" id="btnStarFilter">
+            <i class="fas fa-star" style="color: #ffc107;"></i> Favoritos <span id="starCount" style="background: #f0f0f0; padding: 2px 6px; border-radius: 10px; font-size: 0.75rem;">0</span>
+          </button>
+        </div>
+
+        <!-- Filtros por Categoria (Pílulas) -->
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-category="todas"><i class="fas fa-globe"></i> Todos</button>
+          <button class="pill" data-category="comuns"><i class="fas fa-tag"></i> Comuns</button>
+          <button class="pill" data-category="essenciais"><i class="fas fa-star"></i> Essenciais</button>
+          <button class="pill" data-category="frequentes"><i class="fas fa-fire"></i> Frequentes</button>
+          <button class="pill" data-category="muito-frequentes"><i class="fas fa-bolt"></i> Muito Frequentes</button>
+          <button class="pill" data-category="muito-uteis"><i class="fas fa-thumbs-up"></i> Muito Úteis</button>
+        </div>
+
+        <!-- Listagem em Cards Grid -->
+        <div class="cards-grid" id="cardsGrid">
+
+          <!-- ================= ADJETIVOS COMUNS ================= -->
+          <div class="card" data-category="comuns">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Comuns</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">快乐</span>
+                  <button class="audio-btn" onclick="speakText('快乐')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">kuàilè</div>
+                <div class="translation">Alegre</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> kuai-luh</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="comuns">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Comuns</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">美</span>
+                  <button class="audio-btn" onclick="speakText('美')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">měi</div>
+                <div class="translation">Belo</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> may</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="comuns">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Comuns</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">帅</span>
+                  <button class="audio-btn" onclick="speakText('帅')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">shuài</div>
+                <div class="translation">Bonito (homem)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> shwai</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="comuns">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Comuns</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">胖</span>
+                  <button class="audio-btn" onclick="speakText('胖')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">pàng</div>
+                <div class="translation">Gordo</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> pang</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="comuns">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Comuns</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">瘦</span>
+                  <button class="audio-btn" onclick="speakText('瘦')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">shòu</div>
+                <div class="translation">Magro</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> shoo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="comuns">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Comuns</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">强</span>
+                  <button class="audio-btn" onclick="speakText('强')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">qiáng</div>
+                <div class="translation">Forte</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> chyang</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="comuns">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Comuns</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">弱</span>
+                  <button class="audio-btn" onclick="speakText('弱')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">ruò</div>
+                <div class="translation">Fraco</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> ru-ó</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="comuns">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Comuns</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">真</span>
+                  <button class="audio-btn" onclick="speakText('真')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">zhēn</div>
+                <div class="translation">Verdadeiro</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> djun</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="comuns">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Comuns</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">安静</span>
+                  <button class="audio-btn" onclick="speakText('安静')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">ānjìng</div>
+                <div class="translation">Silencioso</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> an-djing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="comuns">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Comuns</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">吵</span>
+                  <button class="audio-btn" onclick="speakText('吵')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">chǎo</div>
+                <div class="translation">Barulhento</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> tchao</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= ADJETIVOS ESSENCIAIS ================= -->
+          <div class="card" data-category="essenciais">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Essenciais</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">好</span>
+                  <button class="audio-btn" onclick="speakText('好')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">hǎo</div>
+                <div class="translation">Bom</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> hao</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="essenciais">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Essenciais</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">大</span>
+                  <button class="audio-btn" onclick="speakText('大')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">dà</div>
+                <div class="translation">Grande</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> da</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="essenciais">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Essenciais</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">小</span>
+                  <button class="audio-btn" onclick="speakText('小')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">xiǎo</div>
+                <div class="translation">Pequeno</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> shyao</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="essenciais">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Essenciais</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">多</span>
+                  <button class="audio-btn" onclick="speakText('多')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">duō</div>
+                <div class="translation">Muito</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> dwó</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="essenciais">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Essenciais</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">少</span>
+                  <button class="audio-btn" onclick="speakText('少')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">shǎo</div>
+                <div class="translation">Pouco</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> shao</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="essenciais">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Essenciais</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">高</span>
+                  <button class="audio-btn" onclick="speakText('高')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">gāo</div>
+                <div class="translation">Alto</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> gao</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="essenciais">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Essenciais</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">忙</span>
+                  <button class="audio-btn" onclick="speakText('忙')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">máng</div>
+                <div class="translation">Ocupado</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> mang</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="essenciais">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Essenciais</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">累</span>
+                  <button class="audio-btn" onclick="speakText('累')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">lèi</div>
+                <div class="translation">Cansado</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> lay</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="essenciais">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Essenciais</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">快</span>
+                  <button class="audio-btn" onclick="speakText('快')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">kuài</div>
+                <div class="translation">Rápido</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> kuai</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="essenciais">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Essenciais</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">慢</span>
+                  <button class="audio-btn" onclick="speakText('慢')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">màn</div>
+                <div class="translation">Lento</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> man</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= ADJETIVOS FREQUENTES ================= -->
+          <div class="card" data-category="frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">坏</span>
+                  <button class="audio-btn" onclick="speakText('坏')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">huài</div>
+                <div class="translation">Mau</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> hwai</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">近</span>
+                  <button class="audio-btn" onclick="speakText('近')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">jìn</div>
+                <div class="translation">Perto</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> djin</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">远</span>
+                  <button class="audio-btn" onclick="speakText('远')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">yuǎn</div>
+                <div class="translation">Longe</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> yü-an</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">干净</span>
+                  <button class="audio-btn" onclick="speakText('干净')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">gānjìng</div>
+                <div class="translation">Limpo</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> gan-djing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">脏</span>
+                  <button class="audio-btn" onclick="speakText('脏')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">zāng</div>
+                <div class="translation">Sujo</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> dzang</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">长</span>
+                  <button class="audio-btn" onclick="speakText('长')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">cháng</div>
+                <div class="translation">Comprido</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> tchang</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">短</span>
+                  <button class="audio-btn" onclick="speakText('短')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">duǎn</div>
+                <div class="translation">Curto</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> duan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">年轻</span>
+                  <button class="audio-btn" onclick="speakText('年轻')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">niánqīng</div>
+                <div class="translation">Jovem</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> nyen-ching</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">可爱</span>
+                  <button class="audio-btn" onclick="speakText('可爱')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">kě'ài</div>
+                <div class="translation">Fofo</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> kuh-ai</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">重要</span>
+                  <button class="audio-btn" onclick="speakText('重要')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">zhòngyào</div>
+                <div class="translation">Importante</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> djong-yao</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= ADJETIVOS MUITO FREQUENTES ================= -->
+          <div class="card" data-category="muito-frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">热</span>
+                  <button class="audio-btn" onclick="speakText('热')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">rè</div>
+                <div class="translation">Quente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> ruh</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">冷</span>
+                  <button class="audio-btn" onclick="speakText('冷')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">lěng</div>
+                <div class="translation">Frio</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> lung</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">新</span>
+                  <button class="audio-btn" onclick="speakText('新')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">xīn</div>
+                <div class="translation">Novo</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> shin</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">老</span>
+                  <button class="audio-btn" onclick="speakText('老')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">lǎo</div>
+                <div class="translation">Velho</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> lao</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">贵</span>
+                  <button class="audio-btn" onclick="speakText('贵')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">guì</div>
+                <div class="translation">Caro</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> gway</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">便宜</span>
+                  <button class="audio-btn" onclick="speakText('便宜')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">piányi</div>
+                <div class="translation">Barato</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> pyen-ee</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">高兴</span>
+                  <button class="audio-btn" onclick="speakText('高兴')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">gāoxìng</div>
+                <div class="translation">Feliz</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> gao-shing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">难</span>
+                  <button class="audio-btn" onclick="speakText('难')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">nán</div>
+                <div class="translation">Difícil</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> nan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">容易</span>
+                  <button class="audio-btn" onclick="speakText('容易')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">róngyì</div>
+                <div class="translation">Fácil</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> rong-ee</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-frequentes">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Frequentes</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">漂亮</span>
+                  <button class="audio-btn" onclick="speakText('漂亮')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">piàoliang</div>
+                <div class="translation">Bonito(a)</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> pyao-lyang</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= ADJETIVOS MUITO ÚTEIS ================= -->
+          <div class="card" data-category="muito-uteis">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Úteis</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">方便</span>
+                  <button class="audio-btn" onclick="speakText('方便')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">fāngbiàn</div>
+                <div class="translation">Conveniente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> fang-byen</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-uteis">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Úteis</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">麻烦</span>
+                  <button class="audio-btn" onclick="speakText('麻烦')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">máfan</div>
+                <div class="translation">Complicado</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> ma-fan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-uteis">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Úteis</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">健康</span>
+                  <button class="audio-btn" onclick="speakText('健康')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">jiànkāng</div>
+                <div class="translation">Saudável</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> jyen-kang</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-uteis">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Úteis</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">安全</span>
+                  <button class="audio-btn" onclick="speakText('安全')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">ānquán</div>
+                <div class="translation">Seguro</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> an-chüan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-uteis">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Úteis</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">危险</span>
+                  <button class="audio-btn" onclick="speakText('危险')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">wēixiǎn</div>
+                <div class="translation">Perigoso</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> way-shyan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-uteis">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Úteis</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">聪明</span>
+                  <button class="audio-btn" onclick="speakText('聪明')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">cōngmíng</div>
+                <div class="translation">Inteligente</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> tsong-ming</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-uteis">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Úteis</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">认真</span>
+                  <button class="audio-btn" onclick="speakText('认真')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">rènzhēn</div>
+                <div class="translation">Dedicado</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> run-djun</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-uteis">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Úteis</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">简单</span>
+                  <button class="audio-btn" onclick="speakText('简单')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">jiǎndān</div>
+                <div class="translation">Simples</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> jyen-dan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-uteis">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Úteis</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">特别</span>
+                  <button class="audio-btn" onclick="speakText('特别')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">tèbié</div>
+                <div class="translation">Especial</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> tuh-byeh</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-category="muito-uteis">
+            <div>
+              <div class="card-header">
+                <span class="category-badge">Muito Úteis</span>
+                <i class="far fa-star star-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="hanzi-row">
+                  <span class="hanzi">严肃</span>
+                  <button class="audio-btn" onclick="speakText('严肃')" title="Ouvir áudio"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="pinyin">yánsù</div>
+                <div class="translation">Sério</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="pronuncia">
+                <i class="fas fa-comment-dots" style="font-size: 0.75rem;"></i>
+                <span><strong>Pronúncia:</strong> yan-su</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- VIEW 2: FLASHCARDS INTERATIVOS -->
+      <div id="viewFlashcards" class="dynamic-view">
+        <h2 style="margin-bottom: 20px; text-align: center;"><i class="fas fa-layer-group"></i> Flashcards de Adjetivos</h2>
+        <div class="flashcard-container">
+          <div class="flashcard-inner" id="flashcardCard" onclick="flipFlashcard()">
+            <div id="fcContent" style="font-size: 2.5rem; font-weight: bold; margin-bottom: 10px;">快乐</div>
+            <div id="fcSub" style="color: var(--text-sub); font-size: 1.1rem;">Clique para ver a tradução</div>
+          </div>
+          <div class="flashcard-controls">
+            <button class="header-btn" style="background: var(--primary-red);" onclick="prevFlashcard()"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="header-btn" style="background: var(--primary-red);" onclick="nextFlashcard()">Próximo <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: QUIZ & TREINO INTERATIVO -->
+      <div id="viewQuiz" class="dynamic-view">
+        <h2 style="margin-bottom: 20px; text-align: center;"><i class="fas fa-gamepad"></i> Quiz de Adjetivos</h2>
+        <div class="quiz-container">
+          <div id="quizQuestionBox" style="font-size: 1.2rem; font-weight: bold; margin-bottom: 20px; text-align: center;"></div>
+          <div id="quizOptionsBox"></div>
+          <div style="text-align: center; margin-top: 20px;">
+            <button class="header-btn" style="background: var(--primary-red); display: inline-flex;" onclick="loadQuizQuestion()">Próxima Pergunta</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <script src="js/mandarim-estudo.js"></script>
+  </body>
+
+</html>
